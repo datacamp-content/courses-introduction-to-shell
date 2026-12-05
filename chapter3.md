@@ -1,16 +1,17 @@
 ---
-title: Combining tools
+title: Eszközök kombinálása
 description: >-
-  The real power of the Unix shell lies not in the individual commands, but in
-  how easily they can be combined to do new things. This chapter will show you
-  how to use this power to select the data you want, and introduce commands for
-  sorting values and removing duplicates.
+  Az Unix shell igazi ereje nem az egyes parancsokban rejlik, hanem abban, hogy
+  milyen könnyen kombinálhatók új feladatok elvégzéséhez. Ebben a fejezetben
+  megtanulod, hogyan használd ki ezt az erőt a kívánt adatok kiválasztásához, és
+  megismered az értékek rendezésére és az ismétlődések eltávolítására szolgáló
+  parancsokat is.
 lessons:
   - nb_of_exercises: 12
-    title: How can I store a command's output in a file?
+    title: Hogyan menthetem egy parancs kimenetét fájlba?
 ---
 
-## How can I store a command's output in a file?
+## Hogyan menthetem egy parancs kimenetét fájlba?
 
 ```yaml
 type: ConsoleExercise
@@ -18,42 +19,38 @@ key: 07a427d50c
 xp: 100
 ```
 
-All of the tools you have seen so far let you name input files.
-Most don't have an option for naming an output file because they don't need one.
-Instead,
-you can use **redirection** to save any command's output anywhere you want.
-If you run this command:
+Az eddig megismert eszközök mindegyike lehetővé teszi, hogy megadj egy bemeneti fájlt.
+A legtöbbjüknél nincs lehetőség kimeneti fájl megadására, mert nincs is rá szükségük.
+Ehelyett **átirányítással** bármelyik parancs kimenetét elmentheted, ahova csak akarod.
+Ha lefuttatod ezt a parancsot:
 
 ```{shell}
 head -n 5 seasonal/summer.csv
 ```
 
-it prints the first 5 lines of the summer data on the screen.
-If you run this command instead:
+akkor a nyári adatok első 5 sora megjelenik a képernyőn.
+Ha viszont ezt a parancsot futtatod:
 
 ```{shell}
 head -n 5 seasonal/summer.csv > top.csv
 ```
 
-nothing appears on the screen.
-Instead,
-`head`'s output is put in a new file called `top.csv`.
-You can take a look at that file's contents using `cat`:
+akkor semmi sem jelenik meg a képernyőn.
+Ehelyett a `head` kimenete egy új, `top.csv` nevű fájlba kerül.
+Ennek a fájlnak a tartalmát a `cat` segítségével nézheted meg:
 
 ```{shell}
 cat top.csv
 ```
 
-The greater-than sign `>` tells the shell to redirect `head`'s output to a file.
-It isn't part of the `head` command;
-instead,
-it works with every shell command that produces output.
+A nagyobb-jel `>` megmondja a shellnek, hogy irányítsa át a `head` kimenetét egy fájlba.
+Ez nem a `head` parancs része, hanem minden olyan shell paranccsal működik, amely kimenetet hoz létre.
 
 `@instructions`
-Combine `tail` with redirection to save the last 5 lines of `seasonal/winter.csv` in a file called `last.csv`.
+Kombináld a `tail` parancsot átirányítással, hogy a `seasonal/winter.csv` utolsó 5 sorát elmentsd egy `last.csv` nevű fájlba.
 
 `@hint`
-Use `tail -n 5` to get the last 5 lines.
+Használd a `tail -n 5` parancsot az utolsó 5 sor lekéréséhez.
 
 `@pre_exercise_code`
 ```{python}
@@ -67,21 +64,21 @@ tail -n 5 seasonal/winter.csv > last.csv
 
 `@sct`
 ```{python}
-patt = "The line `%s` should be in the file `last.csv`, but it isn't. Redirect the output of `tail -n 5 seasonal/winter.csv` to `last.csv` with `>`."
+patt = "A(z) `%s` sornak szerepelnie kellene a `last.csv` fájlban, de nem szerepel. Irányítsd át a `tail -n 5 seasonal/winter.csv` parancs kimenetét a `last.csv` fájlba a `>` jellel."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/last.csv').multi(
-        check_not(has_code('2017-07-01,incisor'), incorrect_msg='`last.csv` has too many lines. Did you use the flag `-n 5` with `tail`?'),
+        check_not(has_code('2017-07-01,incisor'), incorrect_msg='A `last.csv` fájlban túl sok sor van. Használtad a `-n 5` jelzőt a `tail` paranccsal?'),
         has_code('2017-07-17,canine', incorrect_msg=patt%'2017-07-17,canine'),
         has_code('2017-08-13,canine', incorrect_msg=patt%'2017-08-13,canine')
     )
 )
-Ex().success_msg("Nice! Let's practice some more!")
+Ex().success_msg("Szép munka! Gyakoroljunk még egy kicsit!")
 ```
 
 ---
 
-## How can I use a command's output as an input?
+## Hogyan használhatom egy parancs kimenetét bemenetként?
 
 ```yaml
 type: BulletConsoleExercise
@@ -89,20 +86,19 @@ key: f47d337593
 xp: 100
 ```
 
-Suppose you want to get lines from the middle of a file.
-More specifically,
-suppose you want to get lines 3-5 from one of our data files.
-You can start by using `head` to get the first 5 lines
-and redirect that to a file,
-and then use `tail` to select the last 3:
+Tegyük fel, hogy egy fájl közepéről szeretnél sorokat kinyerni.
+Pontosabban, tegyük fel, hogy az egyik adatfájlunk 3–5. sorát szeretnéd megkapni.
+Kezdhetjük azzal, hogy a `head` paranccsal kinyerjük az első 5 sort,
+és átirányítjuk egy fájlba,
+majd a `tail` paranccsal kiválasztjuk az utolsó 3 sort:
 
 ```{shell}
 head -n 5 seasonal/winter.csv > top.csv
 tail -n 3 top.csv
 ```
 
-A quick check confirms that this is lines 3-5 of our original file,
-because it is the last 3 lines of the first 5.
+Egy gyors ellenőrzéssel megbizonyosodhatunk arról, hogy ez az eredeti fájl 3–5. sora,
+hiszen ez az első 5 sor utolsó 3 sora.
 
 `@pre_exercise_code`
 ```{python}
@@ -118,11 +114,11 @@ xp: 50
 ```
 
 `@instructions`
-Select the last two lines from `seasonal/winter.csv`
-and save them in a file called `bottom.csv`.
+Válaszd ki a `seasonal/winter.csv` fájl utolsó két sorát,
+és mentsd el egy `bottom.csv` nevű fájlba.
 
 `@hint`
-Use `tail` to select lines and `>` to redirect `tail`'s output.
+A sorok kiválasztásához használd a `tail` parancsot, az eredmény átirányításához pedig a `>` jelet.
 
 `@solution`
 ```{shell}
@@ -132,16 +128,15 @@ tail -n 2 seasonal/winter.csv > bottom.csv
 
 `@sct`
 ```{python}
-patt="The line `%s` should be in the file `bottom.csv`, but it isn't. Redirect the output of `tail -n 2 seasonal/winter.csv` to `bottom.csv` with `>`."
+patt="A(z) `%s` sornak szerepelnie kell a `bottom.csv` fájlban, de nem szerepel benne. Irányítsa át a `tail -n 2 seasonal/winter.csv` kimenetét a `bottom.csv` fájlba a `>` jellel."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/bottom.csv').multi(
-        check_not(has_code('2017-08-11,bicuspid'), incorrect_msg = '`bottom.csv` has too many lines. Did you use the flag `-n 2` with `tail`?'),
+        check_not(has_code('2017-08-11,bicuspid'), incorrect_msg = 'A `bottom.csv` fájl túl sok sort tartalmaz. Használta a `-n 2` jelzőt a `tail` paranccsal?'),
         has_code('2017-08-11,wisdom', incorrect_msg=patt%"2017-08-11,wisdom"),
         has_code('2017-08-13,canine', incorrect_msg=patt%"2017-08-13,canine")
     )
 )
-
 ```
 
 ***
@@ -153,11 +148,11 @@ xp: 50
 ```
 
 `@instructions`
-Select the first line from `bottom.csv`
-in order to get the second-to-last line of the original file.
+Válaszd ki a `bottom.csv` fájl első sorát,
+hogy megkapd az eredeti fájl utolsó előtti sorát.
 
 `@hint`
-Use `head` to select the line you want.
+A kívánt sor kiválasztásához használd a `head` parancsot.
 
 `@solution`
 ```{shell}
@@ -169,17 +164,16 @@ head -n 1 bottom.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_file('/home/repl/bottom.csv').has_code('2017-08-11,wisdom', incorrect_msg="There's something wrong with the `bottom.csv` file. Make sure you don't change it!"),
-    has_expr_output(strict=True, incorrect_msg="Have you used `head` correctly on `bottom.csv`? Make sure to use the `-n` flag correctly.")
+    check_file('/home/repl/bottom.csv').has_code('2017-08-11,wisdom', incorrect_msg="Valami nincs rendben a(z) `bottom.csv` fájllal. Ügyeljen rá, hogy ne módosítsa azt!"),
+    has_expr_output(strict=True, incorrect_msg="Helyesen használta a `head` parancsot a(z) `bottom.csv` fájlon? Ügyeljen arra, hogy a `-n` jelzőt megfelelően használja.")
 )
 
-Ex().success_msg("Well done. Head over to the next exercise to find out about better ways to combine commands.")                             
-
+Ex().success_msg("Szép munka! Lépjen a következő gyakorlatra, hogy megismerje a parancsok kombinálásának jobb módjait.")
 ```
 
 ---
 
-## What's a better way to combine commands?
+## Mi a jobb módja a parancsok kombinálásának?
 
 ```yaml
 type: ConsoleExercise
@@ -187,35 +181,33 @@ key: b36aea9a1e
 xp: 100
 ```
 
-Using redirection to combine commands has two drawbacks:
+Az átirányítás használatának a parancsok kombinálására két hátránya van:
 
-1. It leaves a lot of intermediate files lying around (like `top.csv`).
-2. The commands to produce your final result are scattered across several lines of history.
+1. Rengeteg köztes fájlt hagy maga után (például a `top.csv`-t).
+2. A végeredményt létrehozó parancsok szétszóródnak az előzmények több sorában.
 
-The shell provides another tool that solves both of these problems at once called a **pipe**.
-Once again,
-start by running `head`:
+A shell kínál egy másik eszközt is, amely egyszerre oldja meg mindkét problémát: ez a **pipe** (csővezeték).
+Most is kezdd a `head` futtatásával:
 
 ```{shell}
 head -n 5 seasonal/summer.csv
 ```
 
-Instead of sending `head`'s output to a file,
-add a vertical bar and the `tail` command *without* a filename:
+Ahelyett, hogy a `head` kimenetét fájlba küldenéd,
+adj hozzá egy függőleges vonalat és a `tail` parancsot, fájlnév *nélkül*:
 
 ```{shell}
 head -n 5 seasonal/summer.csv | tail -n 3
 ```
 
-The pipe symbol tells the shell to use the output of the command on the left
-as the input to the command on the right.
+A pipe szimbólum arra utasítja a shellt, hogy a bal oldali parancs kimenetét használja a jobb oldali parancs bemeneteként.
 
 `@instructions`
-Use `cut` to select all of the tooth names from column 2 of the comma delimited file `seasonal/summer.csv`, then pipe the result to `grep`, with an inverted match, to exclude the header line containing the word "Tooth". *`cut` and `grep` were covered in detail in Chapter 2, exercises 8 and 11 respectively.*
+Használd a `cut` parancsot, hogy kiválaszd a vesszővel tagolt `seasonal/summer.csv` fájl 2. oszlopában található összes fog nevét, majd pipe-pal továbbítsd az eredményt a `grep` parancsnak, fordított találati móddal, hogy kizárd a „Tooth" szót tartalmazó fejléc sort. *A `cut` és a `grep` parancsot részletesen a 2. fejezet 8., illetve 11. gyakorlatában ismertettük.*
 
 `@hint`
-- The first part of the command takes the form `cut -d field_delimiter -f column_number filename`.
-- The second part of the command takes the form `grep -v thing_to_match`.
+- A parancs első része a `cut -d field_delimiter -f column_number filename` formát követi.
+- A parancs második része a `grep -v thing_to_match` formát követi.
 
 `@pre_exercise_code`
 ```{python}
@@ -231,15 +223,15 @@ cut -d , -f 2 seasonal/summer.csv | grep -v Tooth
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg = 'Have you piped the result of `cut -d , -f 2 seasonal/summer.csv` into `grep -v Tooth` with `|`?'),
-    check_not(has_output("Tooth"), incorrect_msg = 'Did you exclude the `"Tooth"` header line using `grep`?')
+    has_expr_output(incorrect_msg = 'Átirányította a `cut -d , -f 2 seasonal/summer.csv` parancs eredményét a `grep -v Tooth` parancsba a `|` segítségével?'),
+    check_not(has_output("Tooth"), incorrect_msg = 'Kizárta a `"Tooth"` fejlécsort a `grep` segítségével?')
 )
-Ex().success_msg("Perfect piping! This may be the first time you used `|`, but it's definitely not the last!")
+Ex().success_msg("Tökéletes csövezés! Lehet, hogy most használta először a `|` jelet, de biztosan nem ez lesz az utolsó alkalom!")
 ```
 
 ---
 
-## How can I combine many commands?
+## Hogyan kombinálhatok több parancsot?
 
 ```yaml
 type: ConsoleExercise
@@ -247,31 +239,31 @@ key: b8753881d6
 xp: 100
 ```
 
-You can chain any number of commands together.
-For example,
-this command:
+Tetszőleges számú parancsot összekapcsolhatsz egymás után.
+Például
+ez a parancs:
 
 ```{shell}
 cut -d , -f 1 seasonal/spring.csv | grep -v Date | head -n 10
 ```
 
-will:
+a következőket teszi:
 
-1. select the first column from the spring data;
-2. remove the header line containing the word "Date"; and
-3. select the first 10 lines of actual data.
+1. kiválasztja a tavaszi adatok első oszlopát;
+2. eltávolítja a „Date" szót tartalmazó fejlécsort; majd
+3. kiválasztja a tényleges adatok első 10 sorát.
 
 `@instructions`
-In the previous exercise, you used the following command to select all the tooth names from column 2 of `seasonal/summer.csv`:
+Az előző gyakorlatban a következő paranccsal választottad ki a `seasonal/summer.csv` fájl 2. oszlopából az összes fogtípus nevét:
 
 ```
 cut -d , -f 2 seasonal/summer.csv | grep -v Tooth
 ```
 
-Extend this pipeline with a `head` command to only select the very first tooth name.
+Bővítsd ki ezt a parancssort egy `head` paranccsal, hogy csak a legelső fogtípus nevét válaszd ki.
 
 `@hint`
-Copy and paste the code in the instructions, append a pipe, then call `head` with the `-n` flag.
+Másold be az útmutatóban szereplő kódot, fűzz hozzá egy csővezetéket, majd hívd meg a `head` parancsot a `-n` kapcsolóval.
 
 `@pre_exercise_code`
 ```{python}
@@ -288,16 +280,16 @@ cut -d , -f 2 seasonal/summer.csv | grep -v Tooth | head -n 1
 Ex().multi(
     has_cwd('/home/repl'),
     # for some reason has_expr_output with strict=True does not work here...
-    has_output('^\s*canine\s*$', incorrect_msg = "Have you used `|` to extend the pipeline with a `head` command? Make sure to set the `-n` flag correctly."),
+    has_output('^\s*canine\s*$', incorrect_msg = "Használta a `|` jelet a folyamat kiterjesztéséhez egy `head` paranccsal? Győződjön meg róla, hogy a `-n` kapcsolót helyesen állította be."),
     # by coincidence, tail -n 1 returns the same as head -n 1, so check that head was called
-    has_code("head", "Have you used `|` to extend the pipeline with a `head` command?")
+    has_code("head", "Használta a `|` jelet a folyamat kiterjesztéséhez egy `head` paranccsal?")
 )
-Ex().success_msg("Cheerful chaining! By chaining several commands together, you can build powerful data manipulation pipelines.")
+Ex().success_msg("Remek láncolás! Több parancs összekapcsolásával hatékony adatfeldolgozási folyamatokat építhet fel.")
 ```
 
 ---
 
-## How can I count the records in a file?
+## Hogyan számolhatom meg egy fájl rekordjait?
 
 ```yaml
 type: ConsoleExercise
@@ -305,17 +297,17 @@ key: ae6a48d6aa
 xp: 100
 ```
 
-The command `wc` (short for "word count") prints the number of **c**haracters, **w**ords, and **l**ines in a file.
-You can make it print only one of these using `-c`, `-w`, or `-l` respectively.
+A `wc` parancs (a „word count", azaz szószámlálás rövidítése) kiírja egy fájl karaktereinek (**c**haracters), szavainak (**w**ords) és sorainak (**l**ines) számát.
+A `-c`, `-w` vagy `-l` kapcsolóval elérheted, hogy csak ezek közül az egyiket írja ki.
 
 `@instructions`
-Count how many records in `seasonal/spring.csv` have dates in July 2017 (`2017-07`). 
-- To do this, use `grep` with a partial date to select the lines and pipe this result into `wc` with an appropriate flag to count the lines.
+Számold meg, hány rekordnak van 2017 júliusára eső dátuma (`2017-07`) a `seasonal/spring.csv` fájlban. 
+- Ehhez használj `grep`-et egy részleges dátummal a sorok kiválasztásához, majd az eredményt csővel továbbítsd a `wc` parancsnak a megfelelő kapcsolóval, hogy megszámold a sorokat.
 
 `@hint`
-- Use `head seasonal/spring.csv` to remind yourself of the date format.
-- The first part of the command takes the form `grep thing_to_match filename`.
-- After the pipe, `|`, call `wc` with the `-l` flag.
+- Használd a `head seasonal/spring.csv` parancsot, hogy felidézd a dátum formátumát.
+- A parancs első része ilyen formájú: `grep thing_to_match filename`.
+- A `|` cső után hívd meg a `wc` parancsot a `-l` kapcsolóval.
 
 `@pre_exercise_code`
 ```{python}
@@ -334,21 +326,21 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("2017-07", incorrect_msg = "Did you search for `2017-07`?"),
-      has_code("seasonal/spring.csv", incorrect_msg = "Did you search the `seasonal/spring.csv` file?"),
-      has_code("|", incorrect_msg = "Did you pipe to `wc` using `|`?"),      
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count lines with `-l`?")
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("2017-07", incorrect_msg = "Rákeresett a `2017-07`-re?"),
+      has_code("seasonal/spring.csv", incorrect_msg = "A `seasonal/spring.csv` fájlban keresett?"),
+      has_code("|", incorrect_msg = "Továbbította a kimenetet a `wc` parancsnak a `|` segítségével?"),      
+      has_code("wc", incorrect_msg = "Meghívta a `wc` parancsot?"),
+      has_code("-l", incorrect_msg = "Megszámolta a sorokat a `-l` kapcsolóval?")
     )
   )
 )
-Ex().success_msg("Careful counting! Determining how much data you have is a great first step in any data analysis.")
+Ex().success_msg("Gondos számolás! Annak meghatározása, hogy mennyi adattal rendelkezik, remek első lépés minden adatelemzésben.")
 ```
 
 ---
 
-## How can I specify many files at once?
+## Hogyan adhatok meg egyszerre több fájlt?
 
 ```yaml
 type: ConsoleExercise
@@ -356,41 +348,36 @@ key: 602d47e70c
 xp: 100
 ```
 
-Most shell commands will work on multiple files if you give them multiple filenames.
-For example,
-you can get the first column from all of the seasonal data files at once like this:
+A legtöbb shell-parancs több fájlon is működik, ha egyszerre több fájlnevet adsz meg neki.
+Például így kérheted le egyszerre az összes szezonális adatfájl első oszlopát:
 
 ```{shell}
 cut -d , -f 1 seasonal/winter.csv seasonal/spring.csv seasonal/summer.csv seasonal/autumn.csv
 ```
 
-But typing the names of many files over and over is a bad idea:
-it wastes time,
-and sooner or later you will either leave a file out or repeat a file's name.
-To make your life better,
-the shell allows you to use **wildcards** to specify a list of files with a single expression.
-The most common wildcard is `*`,
-which means "match zero or more characters".
-Using it,
-we can shorten the `cut` command above to this:
+Sok fájl nevének újra és újra begépelése viszont rossz ötlet: időt pazarolsz, és előbb-utóbb vagy kihagysz egy fájlt, vagy duplán megadod valamelyiket.
+Hogy ezt elkerüld, a shell lehetővé teszi, hogy **helyettesítő karakterekkel** (wildcard) egyetlen kifejezéssel adj meg egy listát a fájlokról.
+A leggyakoribb helyettesítő karakter a `*`,
+ami azt jelenti: „nulla vagy több karakter illesztése".
+Ennek segítségével a fenti `cut` parancsot lerövidíthetjük így:
 
 ```{shell}
 cut -d , -f 1 seasonal/*
 ```
 
-or:
+vagy így:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv
 ```
 
 `@instructions`
-Write a single command using `head` to get the first three lines from both `seasonal/spring.csv` and `seasonal/summer.csv`, a total of six lines of data, but *not* from the autumn or winter data files.
-Use a wildcard instead of spelling out the files' names in full.
+Írj egyetlen `head` parancsot, amely lekéri a `seasonal/spring.csv` és a `seasonal/summer.csv` fájlok első három sorát, összesen hat sornyi adatot, de *ne* az őszi vagy a téli adatfájlokból.
+Használj helyettesítő karaktert ahelyett, hogy kiírnád a fájlok nevét teljes egészében.
 
 `@hint`
-- The command takes the form `head -n number_of_lines filename_pattern`.
-- You could match files in directory `a`, starting with `b`, using `a/b*`, for example.
+- A parancs felépítése: `head -n number_of_lines filename_pattern`.
+- Az `a` könyvtárban lévő, `b` betűvel kezdődő fájlokat például az `a/b*` mintával illesztheted.
 
 `@pre_exercise_code`
 ```{python}
@@ -406,16 +393,16 @@ head -n 3 seasonal/s* # ...or seasonal/s*.csv, or even s*/s*.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg = "You can use `seasonal/s*` to select `seasonal/spring.csv` and `seasonal/summer.csv`. Make sure to only include the first three lines of each file with the `-n` flag!"),
-    check_not(has_output('==> seasonal/autumn.csv <=='), incorrect_msg = "Don't include the output for `seasonal/autumn.csv`. You can use `seasonal/s*` to select `seasonal/spring.csv` and `seasonal/summer.csv`"),
-    check_not(has_output('==> seasonal/winter.csv <=='), incorrect_msg = "Don't include the output for `seasonal/winter.csv`. You can use `seasonal/s*` to select `seasonal/spring.csv` and `seasonal/summer.csv`")
+    has_expr_output(incorrect_msg = "A `seasonal/s*` segéddel kiválaszthatod a `seasonal/spring.csv` és `seasonal/summer.csv` fájlokat. Ügyelj arra, hogy a `-n` kapcsolóval csak az egyes fájlok első három sorát add meg!"),
+    check_not(has_output('==> seasonal/autumn.csv <=='), incorrect_msg = "Ne add meg a `seasonal/autumn.csv` kimenetét. A `seasonal/s*` segítségével kiválaszthatod a `seasonal/spring.csv` és `seasonal/summer.csv` fájlokat"),
+    check_not(has_output('==> seasonal/winter.csv <=='), incorrect_msg = "Ne add meg a `seasonal/winter.csv` kimenetét. A `seasonal/s*` segítségével kiválaszthatod a `seasonal/spring.csv` és `seasonal/summer.csv` fájlokat")
 )
-Ex().success_msg("Wild wildcard work! This becomes even more important if your directory contains hundreds or thousands of files.")
+Ex().success_msg("Remek helyettesítőkarakter-használat! Ez még fontosabbá válik, ha a könyvtárad több száz vagy több ezer fájlt tartalmaz.")
 ```
 
 ---
 
-## What other wildcards can I use?
+## Milyen egyéb helyettesítő karaktereket használhatok?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -423,19 +410,19 @@ key: f8feeacd8c
 xp: 50
 ```
 
-The shell has other wildcards as well,
-though they are less commonly used:
+A shell más helyettesítő karaktereket is ismer,
+bár ezeket ritkábban használjuk:
 
-- `?` matches a single character, so `201?.txt` will match `2017.txt` or `2018.txt`, but not `2017-01.txt`.
-- `[...]` matches any one of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`, but not `2016.txt`.
-- `{...}` matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`, but not files whose names end with `.pdf`.
+- A `?` egyetlen karakterre illeszkedik, így a `201?.txt` illeszkedik a `2017.txt`-re vagy a `2018.txt`-re, de a `2017-01.txt`-re nem.
+- A `[...]` a szögletes zárójelben felsorolt karakterek bármelyikére illeszkedik, így a `201[78].txt` illeszkedik a `2017.txt`-re vagy a `2018.txt`-re, de a `2016.txt`-re nem.
+- A `{...}` a kapcsos zárójelben vesszővel elválasztott minták bármelyikére illeszkedik, így a `{*.txt, *.csv}` illeszkedik bármely olyan fájlra, amelynek neve `.txt`-re vagy `.csv`-re végződik, de nem illeszkedik azokra, amelyek neve `.pdf`-re végződik.
 
 <hr/>
 
-Which expression would match `singh.pdf` and `johel.txt` but *not* `sandhu.pdf` or `sandhu.txt`?
+Melyik kifejezés illeszkedik a `singh.pdf`-re és a `johel.txt`-re, de *nem* illeszkedik a `sandhu.pdf`-re vagy a `sandhu.txt`-re?
 
 `@hint`
-Match each expression against each filename in turn.
+Illeszd rá sorban az egyes kifejezéseket az egyes fájlnevekre.
 
 `@possible_answers`
 - `[sj]*.{.pdf, .txt}`
@@ -444,14 +431,14 @@ Match each expression against each filename in turn.
 - [`{singh.pdf, j*.txt}`]
 
 `@feedback`
-- No: `.pdf` and `.txt` are not filenames.
-- No: this will match `sandhu.pdf`.
-- No: the expression in square brackets matches only one character, not entire words.
-- Correct!
+- Nem: a `.pdf` és a `.txt` nem fájlnevek.
+- Nem: ez illeszkedik a `sandhu.pdf`-re is.
+- Nem: a szögletes zárójelben lévő kifejezés csak egyetlen karakterre illeszkedik, nem egész szavakra.
+- Helyes!
 
 ---
 
-## How can I sort lines of text?
+## Hogyan rendezhetem sorba a szöveg sorait?
 
 ```yaml
 type: ConsoleExercise
@@ -459,26 +446,26 @@ key: f06d9e310e
 xp: 100
 ```
 
-As its name suggests,
-`sort` puts data in order.
-By default it does this in ascending alphabetical order,
-but the flags `-n` and `-r` can be used to sort numerically and reverse the order of its output,
-while `-b` tells it to ignore leading blanks
-and `-f` tells it to **f**old case (i.e., be case-insensitive).
-Pipelines often use `grep` to get rid of unwanted records
-and then `sort` to put the remaining records in order.
+Ahogy a neve is sugallja,
+a `sort` parancs sorba rendezi az adatokat.
+Alapértelmezés szerint ezt növekvő ábécésorrendben teszi,
+de a `-n` és `-r` kapcsolókkal számok szerint rendezhetsz, illetve megfordíthatod a kimenet sorrendjét,
+a `-b` kapcsoló a kezdő szóközöket hagyja figyelmen kívül,
+a `-f` kapcsoló pedig azt jelzi, hogy **f**igyelmen kívül kell hagyni a kis- és nagybetűk közti különbséget.
+A csővezetékek gyakran használják a `grep` parancsot a nem kívánt rekordok eltávolítására,
+majd a `sort` parancsot a megmaradt rekordok sorba rendezésére.
 
 `@instructions`
-Remember the combination of `cut` and `grep` to select all the tooth names from column 2 of `seasonal/summer.csv`?
+Emlékszel még a `cut` és a `grep` kombinációjára, amivel kiválasztottuk a fogak nevét a `seasonal/summer.csv` fájl 2. oszlopából?
 
 ```
 cut -d , -f 2 seasonal/summer.csv | grep -v Tooth
 ```
 
-Starting from this recipe, sort the names of the teeth in `seasonal/winter.csv` (not `summer.csv`) in descending alphabetical order. To do this, extend the pipeline with a `sort` step.
+Ebből a receptből kiindulva rendezd csökkenő ábécésorrendbe a `seasonal/winter.csv` fájlban (nem a `summer.csv`-ben) szereplő fogak neveit. Ehhez bővítsd a csővezetéket egy `sort` lépéssel.
 
 `@hint`
-Copy and paste the command in the instructions, change the filename, append a pipe, then call `sort` with the `-r` flag.
+Másold be az útmutatóban szereplő parancsot, változtasd meg a fájlnevet, fűzz hozzá egy csővezetéket, majd hívd meg a `sort` parancsot a `-r` kapcsolóval.
 
 `@pre_exercise_code`
 ```{python}
@@ -497,24 +484,24 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("cut", incorrect_msg = "Did you call `cut`?"),
-      has_code("-d", incorrect_msg = "Did you specify a field delimiter with `-d`?"),
-      has_code("seasonal/winter.csv", incorrect_msg = "Did you get data from the `seasonal/winter.csv` file?"),
-      has_code("|", incorrect_msg = "Did you pipe from `cut` to `grep` to `sort` using `|`?"),      
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("Tooth", incorrect_msg = "Did you search for `Tooth`?"),
-      has_code("sort", incorrect_msg = "Did you call `sort`?"),
-      has_code("-r", incorrect_msg = "Did you reverse the sort order with `-r`?")
+      has_code("cut", incorrect_msg = "Meghívta a `cut` parancsot?"),
+      has_code("-d", incorrect_msg = "Megadta a mezőhatárolót a `-d` kapcsolóval?"),
+      has_code("seasonal/winter.csv", incorrect_msg = "Lekérte az adatokat a `seasonal/winter.csv` fájlból?"),
+      has_code("|", incorrect_msg = "Összekötötte csővezetékkel (`|`) a `cut`, `grep` és `sort` parancsokat?"),      
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("-v", incorrect_msg = "Megfordította a találatot a `-v` kapcsolóval?"),
+      has_code("Tooth", incorrect_msg = "Rákeresett a `Tooth` szóra?"),
+      has_code("sort", incorrect_msg = "Meghívta a `sort` parancsot?"),
+      has_code("-r", incorrect_msg = "Megfordította a rendezési sorrendet a `-r` kapcsolóval?")
     )
   )
 )
-Ex().success_msg("Sorted! `sort` has many uses. For example, piping `sort -n` to `head` shows you the largest values.")
+Ex().success_msg("Sikerült a rendezés! A `sort` parancsnak sokféle felhasználása van. Például, ha a `sort -n` parancsot a `head` parancshoz csövezi, megmutatja a legnagyobb értékeket.")
 ```
 
 ---
 
-## How can I remove duplicate lines?
+## Hogyan távolíthatom el az ismétlődő sorokat?
 
 ```yaml
 type: ConsoleExercise
@@ -522,11 +509,11 @@ key: ed77aed337
 xp: 100
 ```
 
-Another command that is often used with `sort` is `uniq`,
-whose job is to remove duplicated lines.
-More specifically,
-it removes *adjacent* duplicated lines.
-If a file contains:
+A `sort` mellett gyakran használt másik parancs a `uniq`,
+aminek az a feladata, hogy eltávolítsa az ismétlődő sorokat.
+Pontosabban,
+csak az *egymás melletti* ismétlődő sorokat távolítja el.
+Ha egy fájl a következőket tartalmazza:
 
 ```
 2017-07-03
@@ -535,14 +522,14 @@ If a file contains:
 2017-08-03
 ```
 
-then `uniq` will produce:
+akkor a `uniq` a következőt adja eredményül:
 
 ```
 2017-07-03
 2017-08-03
 ```
 
-but if it contains:
+de ha ez a tartalma:
 
 ```
 2017-07-03
@@ -551,33 +538,33 @@ but if it contains:
 2017-08-03
 ```
 
-then `uniq` will print all four lines.
-The reason is that `uniq` is built to work with very large files.
-In order to remove non-adjacent lines from a file,
-it would have to keep the whole file in memory
-(or at least,
-all the unique lines seen so far).
-By only removing adjacent duplicates,
-it only has to keep the most recent unique line in memory.
+akkor a `uniq` mind a négy sort kiírja.
+Ennek az az oka, hogy a `uniq` úgy lett megtervezve, hogy nagyon nagy fájlokkal is tudjon dolgozni.
+Ahhoz, hogy a nem egymás melletti ismétlődő sorokat is eltávolítsa,
+a teljes fájlt a memóriában kellene tartania
+(vagy legalább
+minden eddig látott egyedi sort).
+Azzal, hogy csak az egymás melletti ismétlődéseket távolítja el,
+elég, ha csak a legutóbb látott egyedi sort tartja a memóriában.
 
 `@instructions`
-Write a pipeline to:
+Írj egy csővezetéket, ami a következőket végzi el:
 
-- get the second column from `seasonal/winter.csv`,
-- remove the word "Tooth" from the output so that only tooth names are displayed,
-- sort the output so that all occurrences of a particular tooth name are adjacent; and
-- display each tooth name once along with a count of how often it occurs.
+- kinyeri a `seasonal/winter.csv` fájl második oszlopát,
+- eltávolítja a „Tooth" szót az eredményből, hogy csak a fogak nevei jelenjenek meg,
+- rendezi az eredményt úgy, hogy egy adott fog nevének összes előfordulása egymás mellé kerüljön; és
+- minden fognevet egyszer jelenít meg, az előfordulások számával együtt.
 
-The start of your pipeline is the same as the previous exercise:
+A csővezeték eleje megegyezik az előző gyakorlatéval:
 
 ```
 cut -d , -f 2 seasonal/winter.csv | grep -v Tooth
 ```
 
-Extend it with a `sort` command, and use `uniq -c` to display unique lines with a count of how often each occurs rather than using `uniq` and `wc`.
+Egészítsd ki egy `sort` paranccsal, és használj `uniq -c` parancsot, hogy az egyedi sorokat az előfordulásuk számával együtt jelenítsd meg, a `uniq` és `wc` páros helyett.
 
 `@hint`
-Copy and paste the command in the instructions, pipe to `sort` without flags, then pipe again to `uniq` with a `-c` flag.
+Másold be a parancsot az útmutatóból, irányítsd a `sort` parancshoz jelzők nélkül, majd irányítsd tovább a `uniq` parancshoz egy `-c` kapcsolóval.
 
 `@pre_exercise_code`
 ```{python}
@@ -597,19 +584,19 @@ Ex().multi(
         has_expr_output(),
         multi(
             has_code('cut\s+-d\s+,\s+-f\s+2\s+seasonal/winter.csv\s+\|\s+grep\s+-v\s+Tooth',
-                     incorrect_msg="You should start from this command: `cut -d , -f 2 seasonal/winter.csv | grep -v Tooth`. Now extend it!"),
-            has_code('\|\s+sort', incorrect_msg="Have you extended the command with `| sort`?"),
-            has_code('\|\s+uniq', incorrect_msg="Have you extended the command with `| uniq`?"),
-            has_code('-c', incorrect_msg="Have you included counts with `-c`?")
+                     incorrect_msg="Ebből a parancsból kellene kiindulnod: `cut -d , -f 2 seasonal/winter.csv | grep -v Tooth`. Most bővítsd ki!"),
+            has_code('\|\s+sort', incorrect_msg="Kibővítette a parancsot a `| sort` résszel?"),
+            has_code('\|\s+uniq', incorrect_msg="Kibővítette a parancsot a `| uniq` résszel?"),
+            has_code('-c', incorrect_msg="Beillesztette a számlálást a `-c` kapcsolóval?")
         )
     )
 )
-Ex().success_msg("Great! After all of this work on a pipe, it would be nice if we could store the result, no?")
+Ex().success_msg("Nagyszerű! Miután ennyit dolgoztunk a csővezetékkel, jó lenne, ha el tudnánk tárolni az eredményt, nem igaz?")
 ```
 
 ---
 
-## How can I save the output of a pipe?
+## Hogyan menthetem el egy csővezeték kimenetét?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -617,38 +604,38 @@ key: 4115aa25b2
 xp: 50
 ```
 
-The shell lets us redirect the output of a sequence of piped commands:
+A shell lehetővé teszi, hogy átirányítsuk egy csővezetékbe kapcsolt parancssorozat kimenetét:
 
 ```{shell}
 cut -d , -f 2 seasonal/*.csv | grep -v Tooth > teeth-only.txt
 ```
 
-However, `>` must appear at the end of the pipeline:
-if we try to use it in the middle, like this:
+A `>` jelnek azonban a csővezeték végén kell szerepelnie:
+ha megpróbáljuk középen használni, mint itt:
 
 ```{shell}
 cut -d , -f 2 seasonal/*.csv > teeth-only.txt | grep -v Tooth
 ```
 
-then all of the output from `cut` is written to `teeth-only.txt`,
-so there is nothing left for `grep`
-and it waits forever for some input.
+akkor a `cut` teljes kimenete a `teeth-only.txt` fájlba kerül,
+így semmi sem marad a `grep` számára,
+és az örökre bemenetre vár.
 
 <hr>
 
-What happens if we put redirection at the front of a pipeline as in:
+Mi történik, ha az átirányítást a csővezeték elejére tesszük, mint itt:
 
 ```{shell}
 > result.txt head -n 3 seasonal/winter.csv
 ```
 
 `@possible_answers`
-- [The command's output is redirected to the file as usual.]
-- The shell reports it as an error.
-- The shell waits for input forever.
+- [A parancs kimenete a szokásos módon átirányításra kerül a fájlba.]
+- A shell hibaként jelzi.
+- A shell örökre bemenetre vár.
 
 `@hint`
-Try it out in the shell.
+Próbáld ki a parancssorban!
 
 `@pre_exercise_code`
 ```{python}
@@ -657,12 +644,12 @@ Try it out in the shell.
 
 `@sct`
 ```{python}
-Ex().has_chosen(1, ['Correct!', 'No; the shell can actually execute this.', 'No; the shell can actually execute this.'])
+Ex().has_chosen(1, ['Helyes!', 'Nem; a shell valójában képes ezt végrehajtani.', 'Nem; a shell valójában képes ezt végrehajtani.'])
 ```
 
 ---
 
-## How can I stop a running program?
+## Hogyan állíthatok le egy futó programot?
 
 ```yaml
 type: ConsoleExercise
@@ -670,27 +657,27 @@ key: d1694dbdcd
 xp: 100
 ```
 
-The commands and scripts that you have run so far have all executed quickly,
-but some tasks will take minutes, hours, or even days to complete.
-You may also mistakenly put redirection in the middle of a pipeline,
-causing it to hang up.
-If you decide that you don't want a program to keep running,
-you can type `Ctrl` + `C` to end it.
-This is often written `^C` in Unix documentation;
-note that the 'c' can be lower-case.
+Az eddig futtatott parancsok és szkriptek mind gyorsan lefutottak,
+de egyes feladatok elvégzése perceket, órákat vagy akár napokat is igénybe vehet.
+Az is előfordulhat, hogy tévedésből egy átirányítást helyezel egy csővezeték közepére,
+aminek hatására a program leáll, és nem reagál.
+Ha úgy döntesz, hogy nem szeretnéd tovább futtatni a programot,
+a `Ctrl` + `C` billentyűkombinációval leállíthatod.
+Ezt a Unix dokumentációjában gyakran `^C` formában jelölik;
+érdemes megjegyezni, hogy a „c" lehet kisbetű is.
 
 `@instructions`
-Run the command:
+Futtasd a következő parancsot:
 
 ```{shell}
 head
 ```
 
-with no arguments (so that it waits for input that will never come)
-and then stop it by typing `Ctrl` + `C`.
+argumentumok nélkül (így a program vár egy olyan bemenetre, ami sosem érkezik meg),
+majd állítsd le a `Ctrl` + `C` billentyűkombinációval.
 
 `@hint`
-Simply type head, hit Enter and exit the running program with `Ctrl` + `C`.
+Egyszerűen gépeld be, hogy head, nyomj Entert, majd a `Ctrl` + `C` billentyűkombinációval lépj ki a futó programból.
 
 `@pre_exercise_code`
 ```{python}
@@ -704,12 +691,12 @@ Simply type head, hit Enter and exit the running program with `Ctrl` + `C`.
 
 `@sct`
 ```{python}
-Ex().has_code(r'\s*head\s*', fixed=False, incorrect_msg="Have you used `head`?")
+Ex().has_code(r'\s*head\s*', fixed=False, incorrect_msg="Használta a `head` függvényt?")
 ```
 
 ---
 
-## Wrapping up
+## Zárásként
 
 ```yaml
 type: BulletConsoleExercise
@@ -717,8 +704,8 @@ key: 659d3caa48
 xp: 100
 ```
 
-To wrap up,
-you will build a pipeline to find out how many records are in the shortest of the seasonal data files.
+Zárásként
+készíts egy csővezetéket (pipeline), amellyel kiderítheted, hány rekord található a legrövidebb szezonális adatfájlban.
 
 `@pre_exercise_code`
 ```{python}
@@ -734,11 +721,11 @@ xp: 35
 ```
 
 `@instructions`
-Use `wc` with appropriate parameters to list the number of lines in all of the seasonal data files.
-(Use a wildcard for the filenames instead of typing them all in by hand.)
+Használd a `wc` parancsot a megfelelő paraméterekkel, hogy listázd az összes szezonális adatfájl sorainak számát.
+(Használj helyettesítő karaktert a fájlnevekhez, ahelyett hogy mindet kézzel begépelnéd.)
 
 `@hint`
-Use `-l` to list only the lines and `*` to match filenames.
+Használd a `-l` kapcsolót, hogy csak a sorokat listázza, és a `*` jelet a fájlnevek illesztéséhez.
 
 `@solution`
 ```{shell}
@@ -753,13 +740,12 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count the number of lines with `-l`?"),
-      has_code("seasonal/\*", incorrect_msg = "Did you get data from all `seasonal/*` files?")
+      has_code("wc", incorrect_msg = "Meghívta a `wc` parancsot?"),
+      has_code("-l", incorrect_msg = "Megszámolta a sorok számát a `-l` kapcsolóval?"),
+      has_code("seasonal/\*", incorrect_msg = "Lekérte az adatokat az összes `seasonal/*` fájlból?")
     )
   )
 )
-
 ```
 
 ***
@@ -771,7 +757,7 @@ xp: 35
 ```
 
 `@instructions`
-Add another command to the previous one using a pipe to remove the line containing the word "total".
+Adj hozzá egy újabb parancsot az előzőhöz egy cső (pipe) segítségével, hogy eltávolítsd a „total" szót tartalmazó sort.
 
 `@hint`
 
@@ -789,17 +775,16 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count the number of lines with `-l`?"),
-      has_code("seasonal/\*", incorrect_msg = "Did you get data from all `seasonal/*` files?"),
-      has_code("|", incorrect_msg = "Did you pipe from `wc` to `grep` using `|`?"),      
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("total", incorrect_msg = "Did you search for `total`?")
+      has_code("wc", incorrect_msg = "Meghívta a `wc` parancsot?"),
+      has_code("-l", incorrect_msg = "Megszámolta a sorok számát a `-l` kapcsolóval?"),
+      has_code("seasonal/\*", incorrect_msg = "Lekérdezte az adatokat az összes `seasonal/*` fájlból?"),
+      has_code("|", incorrect_msg = "Átirányította a kimenetet a `wc`-ből a `grep`-be a `|` segítségével?"),      
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("-v", incorrect_msg = "Megfordította a találatot a `-v` kapcsolóval?"),
+      has_code("total", incorrect_msg = "Rákeresett a `total` szóra?")
     )
   )
 )
-
 ```
 
 ***
@@ -811,11 +796,11 @@ xp: 30
 ```
 
 `@instructions`
-Add two more stages to the pipeline that use `sort -n` and `head -n 1` to find the file containing the fewest lines.
+Adj hozzá még két lépést a csővezetékhez a `sort -n` és a `head -n 1` használatával, hogy megtaláld a legkevesebb sort tartalmazó fájlt.
 
 `@hint`
-- Use `sort`'s `-n` flag to sort numerically.
-- Use `head`'s `-n` flag to limit to keeping 1 line.
+- Használd a `sort` `-n` kapcsolóját a numerikus rendezéshez.
+- Használd a `head` `-n` kapcsolóját, hogy csak 1 sort tarts meg.
 
 `@solution`
 ```{shell}
@@ -830,19 +815,18 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count the number of lines with `-l`?"),
-      has_code("seasonal/\*", incorrect_msg = "Did you get data from all `seasonal/*` files?"),
-      has_code("|", incorrect_msg = "Did you pipe from `wc` to `grep` to `sort` to `head` using `|`?"),      
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("total", incorrect_msg = "Did you search for `total`?"),
-      has_code("sort", incorrect_msg = "Did you call `sort`?"),
-      has_code("-n", incorrect_msg = "Did you specify the number of lines to keep with `-n`?"),
-      has_code("1", incorrect_msg = "Did you specify 1 line to keep with `-n 1`?")
+      has_code("wc", incorrect_msg = "Meghívta a `wc` parancsot?"),
+      has_code("-l", incorrect_msg = "Megszámolta a sorok számát a `-l` használatával?"),
+      has_code("seasonal/\*", incorrect_msg = "Lekérte az adatokat az összes `seasonal/*` fájlból?"),
+      has_code("|", incorrect_msg = "Átvezette az adatokat a `wc`-ből a `grep`-be, majd a `sort`-ba, majd a `head`-be a `|` használatával?"),      
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("-v", incorrect_msg = "Megfordította az egyezést a `-v` használatával?"),
+      has_code("total", incorrect_msg = "Rákeresett a `total` szóra?"),
+      has_code("sort", incorrect_msg = "Meghívta a `sort` parancsot?"),
+      has_code("-n", incorrect_msg = "Megadta a megtartandó sorok számát a `-n` használatával?"),
+      has_code("1", incorrect_msg = "Megadta, hogy 1 sort kell megtartani a `-n 1` használatával?")
     )
   )
 )
-Ex().success_msg("Great! It turns out `autumn.csv` is the file with the fewest lines. Rush over to chapter 4 to learn more about batch processing!")
-
+Ex().success_msg("Remek! Kiderült, hogy az `autumn.csv` a legkevesebb sort tartalmazó fájl. Siessen a 4. fejezetre, hogy többet tudjon meg a kötegelt feldolgozásról!")
 ```

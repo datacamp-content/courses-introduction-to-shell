@@ -1,15 +1,15 @@
 ---
-title: Batch processing
+title: Kötegelt feldolgozás
 description: >-
-  Most shell commands will process many files at once. This chapter shows you
-  how to make your own pipelines do that. Along the way, you will see how the
-  shell uses variables to store information.
+  A legtöbb shell parancs egyszerre több fájlt is feldolgoz. Ebben a fejezetben
+  megtanulod, hogyan érd el ugyanezt a saját pipeline-jaidban is. Közben azt is
+  megnézzük, hogyan tárolja a shell az információkat változók segítségével.
 lessons:
   - nb_of_exercises: 10
-    title: How does the shell store information?
+    title: Hogyan tárolja a shell az információkat?
 ---
 
-## How does the shell store information?
+## Hogyan tárolja az információkat a shell?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -17,37 +17,34 @@ key: e4d5f4adea
 xp: 50
 ```
 
-Like other programs, the shell stores information in variables.
-Some of these,
-called **environment variables**,
-are available all the time.
-Environment variables' names are conventionally written in upper case,
-and a few of the more commonly-used ones are shown below.
+A shell, más programokhoz hasonlóan, változókban tárolja az információkat.
+Ezek közül néhányat **környezeti változóknak** nevezünk, és ezek mindig elérhetők.
+A környezeti változók nevét hagyományosan nagybetűkkel írjuk,
+az alábbi táblázatban pedig néhány gyakran használt példát láthatsz.
 
-| Variable | Purpose                           | Value                 |
-|----------|-----------------------------------|-----------------------|
-| `HOME`   | User's home directory             | `/home/repl`          |
-| `PWD `   | Present working directory         | Same as `pwd` command |
-| `SHELL`  | Which shell program is being used | `/bin/bash`           |
-| `USER`   | User's ID                         | `repl`                |
+| Változó | Cél                                | Érték                  |
+|---------|-------------------------------------|-------------------------|
+| `HOME`  | A felhasználó saját könyvtára       | `/home/repl`            |
+| `PWD `  | Az aktuális munkakönyvtár           | Megegyezik a `pwd` parancs eredményével |
+| `SHELL` | A használt shell program            | `/bin/bash`             |
+| `USER`  | A felhasználó azonosítója           | `repl`                  |
 
-To get a complete list (which is quite long),
-you can type `set` in the shell.
+A teljes (meglehetősen hosszú) lista megjelenítéséhez írd be a `set` parancsot a shellbe.
 
 <hr>
 
-Use `set` and `grep` with a pipe to display the value of `HISTFILESIZE`,
-which determines how many old commands are stored in your command history.
-What is its value?
+Használd a `set` és a `grep` parancsokat egy pipe-pal összekötve, hogy megjelenítsd a `HISTFILESIZE` értékét,
+amely meghatározza, hány régi parancsot tárol a parancstörténeted.
+Mi az értéke?
 
 `@possible_answers`
 - 10
 - 500
 - [2000]
-- The variable is not there.
+- A változó nem létezik.
 
 `@hint`
-Use `set | grep HISTFILESIZE` to get the line you need.
+A szükséges sor megjelenítéséhez használd a `set | grep HISTFILESIZE` parancsot.
 
 `@pre_exercise_code`
 ```{python}
@@ -56,16 +53,16 @@ Use `set | grep HISTFILESIZE` to get the line you need.
 
 `@sct`
 ```{python}
-err1 = "No: the shell records more history than that."
-err2 = "No: the shell records more history than that."
-correct3 = "Correct: the shell saves 2000 old commands by default on this system."
-err4 = "No: the variable `HISTFILESIZE` is there."
+err1 = "Nem: a shell ennél több előzményt rögzít."
+err2 = "Nem: a shell ennél több előzményt rögzít."
+correct3 = "Helyes: a shell alapértelmezés szerint 2000 régi parancsot ment el ezen a rendszeren."
+err4 = "Nem: a(z) `HISTFILESIZE` változó ott van."
 Ex().has_chosen(3, [err1, err2, correct3, err4])
 ```
 
 ---
 
-## How can I print a variable's value?
+## Hogyan írathatom ki egy változó értékét?
 
 ```yaml
 type: ConsoleExercise
@@ -73,50 +70,46 @@ key: afae0f33a7
 xp: 100
 ```
 
-A simpler way to find a variable's value is to use a command called `echo`, which prints its arguments. Typing
+Egy egyszerűbb módja annak, hogy megtudd egy változó értékét, az `echo` nevű parancs használata, amely kiírja az argumentumait. Ha ezt írod be:
 
 ```{shell}
 echo hello DataCamp!
 ```
 
-prints
+akkor ez jelenik meg:
 
 ```
 hello DataCamp!
 ```
 
-If you try to use it to print a variable's value like this:
+Ha viszont így próbálod kiíratni egy változó értékét:
 
 ```{shell}
 echo USER
 ```
 
-it will print the variable's name, `USER`.
+akkor a változó nevét írja ki, vagyis azt, hogy `USER`.
 
-To get the variable's value, you must put a dollar sign `$` in front of it. Typing 
+Ahhoz, hogy a változó értékét kapd meg, egy dollárjelet (`$`) kell elé tenned. Ha ezt írod be:
 
 ```{shell}
 echo $USER
 ```
 
-prints
+akkor ez jelenik meg:
 
 ```
 repl
 ```
 
-This is true everywhere:
-to get the value of a variable called `X`,
-you must write `$X`.
-(This is so that the shell can tell whether you mean "a file named X"
-or "the value of a variable named X".)
+Ez mindig így működik: ha egy `X` nevű változó értékét szeretnéd megkapni, `$X` formában kell leírnod. (Így tudja megkülönböztetni a shell, hogy egy „X nevű fájlra" vagy egy „X nevű változó értékére" gondolsz-e.)
 
 `@instructions`
-The variable `OSTYPE` holds the name of the kind of operating system you are using.
-Display its value using `echo`.
+Az `OSTYPE` változó tárolja az általad használt operációs rendszer típusának nevét.
+Írasd ki az értékét az `echo` paranccsal.
 
 `@hint`
-Call `echo` with the variable `OSTYPE` prepended by `$`.
+Hívd meg az `echo` parancsot az `OSTYPE` változóval, elé írva egy `$` jelet.
 
 `@pre_exercise_code`
 ```{python}
@@ -135,18 +128,18 @@ Ex().multi(
     check_correct(
         has_expr_output(strict = True),
         multi(
-            has_code('echo', incorrect_msg="Did you call `echo`?"),
-            has_code('OSTYPE', incorrect_msg="Did you print the `OSTYPE` environment variable?"),
-            has_code(r'\$OSTYPE', incorrect_msg="Make sure to prepend `OSTYPE` by a `$`.")
+            has_code('echo', incorrect_msg="Meghívta az `echo` parancsot?"),
+            has_code('OSTYPE', incorrect_msg="Kiíratta az `OSTYPE` környezeti változót?"),
+            has_code(r'\$OSTYPE', incorrect_msg="Ügyeljen arra, hogy az `OSTYPE` elé egy `$` jelet tegyen.")
         )
     )
 )
-Ex().success_msg("Excellent echoing of environment variables! You're off to a good start. Let's carry on!")
+Ex().success_msg("Kiváló munka a környezeti változók kiíratásával! Remekül kezdte, folytassa így!")
 ```
 
 ---
 
-## How else does the shell store information?
+## Hogyan tárolja még az információkat a shell?
 
 ```yaml
 type: BulletConsoleExercise
@@ -154,19 +147,19 @@ key: e925da48e4
 xp: 100
 ```
 
-The other kind of variable is called a **shell variable**,
-which is like a local variable in a programming language.
+A másik fajta változót **shell változónak** nevezzük,
+ami olyan, mint egy helyi változó egy programozási nyelvben.
 
-To create a shell variable,
-you simply assign a value to a name:
+Ahhoz, hogy létrehozz egy shell változót,
+egyszerűen csak hozzárendelsz egy értéket egy névhez:
 
 ```{shell}
 training=seasonal/summer.csv
 ```
 
-*without* any spaces before or after the `=` sign.
-Once you have done this,
-you can check the variable's value with:
+*anélkül*, hogy szóközt tennél az `=` jel elé vagy mögé.
+Ha ezzel megvagy,
+az alábbi móddal ellenőrizheted a változó értékét:
 
 ```{shell}
 echo $training
@@ -189,10 +182,10 @@ xp: 50
 ```
 
 `@instructions`
-Define a variable called `testing` with the value `seasonal/winter.csv`.
+Hozz létre egy `testing` nevű változót `seasonal/winter.csv` értékkel.
 
 `@hint`
-There should *not* be spaces between the variable's name and its value.
+*Ne* legyen szóköz a változó neve és az értéke között.
 
 `@solution`
 ```{shell}
@@ -208,18 +201,17 @@ testing=seasonal/winter.csv
 #     has_expr_output(
 #         expr='echo $testing',
 #         output='seasonal/winter.csv',
-#         incorrect_msg="Have you used `testing=seasonal/winter.csv` to define the `testing` variable?"
+#         incorrect_msg="Használta a `testing=seasonal/winter.csv` kifejezést a `testing` változó definiálásához?"
 #     )
 # )
 Ex().multi(
     has_cwd('/home/repl'),
     multi(
-        has_code('testing', incorrect_msg='Did you define a shell variable named `testing`?'),
-        has_code('testing=', incorrect_msg='Did you write `=` directly after testing, with no spaces?'),
-        has_code('=seasonal/winter\.csv', incorrect_msg='Did you set the value of `testing` to `seasonal/winter.csv`?')
+        has_code('testing', incorrect_msg='Definiált egy `testing` nevű shell változót?'),
+        has_code('testing=', incorrect_msg='Közvetlenül a testing után írta be a `=` jelet, szóközök nélkül?'),
+        has_code('=seasonal/winter\.csv', incorrect_msg='Beállította a `testing` értékét `seasonal/winter.csv`-re?')
     )
 )
-
 ```
 
 ***
@@ -231,12 +223,12 @@ xp: 50
 ```
 
 `@instructions`
-Use `head -n 1 SOMETHING` to get the first line from `seasonal/winter.csv`
-using the value of the variable `testing` instead of the name of the file.
+Használd a `head -n 1 VALAMI` parancsot, hogy megkapd a `seasonal/winter.csv` első sorát,
+de a fájl neve helyett a `testing` változó értékét add meg.
 
 `@hint`
-Remember to use `$testing` rather than just `testing`
-(the `$` is needed to get the value of the variable).
+Ne feledd, hogy `$testing` formát kell használnod, nem csak `testing`-et
+(a `$` jelre azért van szükség, hogy megkapd a változó értékét).
 
 `@solution`
 ```{shell}
@@ -251,23 +243,22 @@ head -n 1 $testing
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_code(r'\$testing', incorrect_msg="Did you reference the shell variable using `$testing`?"),
+    has_code(r'\$testing', incorrect_msg="Hivatkoztál a shell változóra a `$testing` használatával?"),
     check_correct(
         has_output('^Date,Tooth\s*$'),
         multi(
-            has_code('head', incorrect_msg="Did you call `head`?"),
-            has_code('-n', incorrect_msg="Did you limit the number of lines with `-n`?"),
-            has_code(r'-n\s+1', incorrect_msg="Did you elect to keep 1 line with `-n 1`?")     
+            has_code('head', incorrect_msg="Meghívtad a `head` parancsot?"),
+            has_code('-n', incorrect_msg="Korlátoztad a sorok számát a `-n` használatával?"),
+            has_code(r'-n\s+1', incorrect_msg="1 sor megtartása mellett döntöttél a `-n 1` használatával?")     
         )
     )
 )
-Ex().success_msg("Stellar! Let's see how you can repeat commands easily.")
-
+Ex().success_msg("Remek! Nézzük meg, hogyan ismételhetsz meg parancsokat egyszerűen.")
 ```
 
 ---
 
-## How can I repeat a command many times?
+## Hogyan ismételhetek meg egy parancsot többször?
 
 ```yaml
 type: ConsoleExercise
@@ -275,15 +266,15 @@ key: 920d1887e3
 xp: 100
 ```
 
-Shell variables are also used in **loops**,
-which repeat commands many times.
-If we run this command:
+A shell változókat **ciklusokban** is használjuk,
+amelyekkel parancsokat ismételhetünk meg többször.
+Ha lefuttatjuk ezt a parancsot:
 
 ```{shell}
 for filetype in gif jpg png; do echo $filetype; done
 ```
 
-it produces:
+az eredménye ez lesz:
 
 ```
 gif
@@ -291,21 +282,21 @@ jpg
 png
 ```
 
-Notice these things about the loop:
+Figyeld meg a ciklus felépítését:
 
-1. The structure is `for` ...variable... `in` ...list... `; do` ...body... `; done`
-2. The list of things the loop is to process (in our case, the words `gif`, `jpg`, and `png`).
-3. The variable that keeps track of which thing the loop is currently processing (in our case, `filetype`).
-4. The body of the loop that does the processing (in our case, `echo $filetype`).
+1. A szerkezet: `for` ...változó... `in` ...lista... `; do` ...törzs... `; done`
+2. A lista azokat az elemeket tartalmazza, amelyeket a ciklusnak fel kell dolgoznia (esetünkben a `gif`, `jpg` és `png` szavakat).
+3. A változó nyomon követi, hogy a ciklus éppen melyik elemet dolgozza fel (esetünkben a `filetype`).
+4. A ciklus törzse végzi a tényleges feldolgozást (esetünkben az `echo $filetype`).
 
-Notice that the body uses `$filetype` to get the variable's value instead of just `filetype`,
-just like it does with any other shell variable.
-Also notice where the semi-colons go:
-the first one comes between the list and the keyword `do`,
-and the second comes between the body and the keyword `done`.
+Figyeld meg, hogy a törzs a `$filetype` formát használja a változó értékének lekérdezéséhez, nem csak a `filetype`-ot,
+épp úgy, mint bármely más shell változó esetében.
+Arra is figyelj, hova kerülnek a pontosvesszők:
+az első a lista és a `do` kulcsszó közé,
+a második pedig a törzs és a `done` kulcsszó közé.
 
 `@instructions`
-Modify the loop so that it prints:
+Módosítsd a ciklust úgy, hogy ezt írja ki:
 
 ```
 docx
@@ -313,10 +304,10 @@ odt
 pdf
 ```
 
-Please use `filetype` as the name of the loop variable.
+A ciklusváltozó neve `filetype` legyen.
 
 `@hint`
-Use the code structure in the introductory text, swapping the image file types for document file types.
+Használd a bevezető szövegben szereplő kódszerkezetet, de a képfájl-típusokat cseréld le dokumentumfájl-típusokra.
 
 `@pre_exercise_code`
 ```{python}
@@ -335,25 +326,25 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code('for', incorrect_msg='Did you call `for`?'),
-      has_code('filetype', incorrect_msg='Did you use `filetype` as the loop variable?'),
-      has_code('in', incorrect_msg='Did you use `in` before the list of file types?'),
-      has_code('docx odt pdf', incorrect_msg='Did you loop over `docx`, `odt` and `pdf` in that order?'),
-      has_code(r'pdf\s*;', incorrect_msg='Did you put a semi-colon after the last loop element?'),
-      has_code(r';\s*do', incorrect_msg='Did you use `do` after the first semi-colon?'),
-      has_code('echo', incorrect_msg='Did you call `echo`?'),
-      has_code(r'\$filetype', incorrect_msg='Did you echo `$filetype`?'),
-      has_code(r'filetype\s*;', incorrect_msg='Did you put a semi-colon after the loop body?'),
-      has_code('; done', incorrect_msg='Did you finish with `done`?')
+      has_code('for', incorrect_msg='Meghívta a `for` parancsot?'),
+      has_code('filetype', incorrect_msg='Használta a `filetype` nevet ciklusváltozóként?'),
+      has_code('in', incorrect_msg='Használta az `in` kulcsszót a fájltípusok listája előtt?'),
+      has_code('docx odt pdf', incorrect_msg='Végigment a `docx`, `odt` és `pdf` elemeken ebben a sorrendben?'),
+      has_code(r'pdf\s*;', incorrect_msg='Tett pontosvesszőt az utolsó ciklusbeli elem után?'),
+      has_code(r';\s*do', incorrect_msg='Használta a `do` kulcsszót az első pontosvessző után?'),
+      has_code('echo', incorrect_msg='Meghívta az `echo` parancsot?'),
+      has_code(r'\$filetype', incorrect_msg='Kiírta a `$filetype` értékét echo-val?'),
+      has_code(r'filetype\s*;', incorrect_msg='Tett pontosvesszőt a ciklus törzse után?'),
+      has_code('; done', incorrect_msg='A `done` szóval fejezte be?')
     )
   )
 )
-Ex().success_msg("First-rate for looping! Loops are brilliant if you want to do the same thing hundreds or thousands of times.")
+Ex().success_msg("Kiváló munka a ciklusokkal! A ciklusok remekül használhatók, ha ugyanazt a dolgot százszor vagy ezerszer el kell végezni.")
 ```
 
 ---
 
-## How can I repeat a command once for each file?
+## Hogyan ismételhetek meg egy parancsot minden egyes fájlra?
 
 ```yaml
 type: ConsoleExercise
@@ -361,15 +352,15 @@ key: 8468b70a71
 xp: 100
 ```
 
-You can always type in the names of the files you want to process when writing the loop,
-but it's usually better to use wildcards.
-Try running this loop in the console:
+A ciklus megírásakor mindig kiírhatod a feldolgozni kívánt fájlok nevét,
+de általában jobb megoldás helyettesítő karaktereket (wildcard) használni.
+Próbáld ki ezt a ciklust a konzolban:
 
 ```{shell}
 for filename in seasonal/*.csv; do echo $filename; done
 ```
 
-It prints:
+Ez a következőt írja ki:
 
 ```
 seasonal/autumn.csv
@@ -378,14 +369,14 @@ seasonal/summer.csv
 seasonal/winter.csv
 ```
 
-because the shell expands `seasonal/*.csv` to be a list of four filenames
-before it runs the loop.
+mivel a shell a `seasonal/*.csv` kifejezést négy fájlnévből álló listává bővíti ki,
+mielőtt lefuttatná a ciklust.
 
 `@instructions`
-Modify the wildcard expression to `people/*`
-so that the loop prints the names of the files in the `people` directory
-regardless of what suffix they do or don't have.
-Please use `filename` as the name of your loop variable.
+Módosítsd a helyettesítő karakteres kifejezést `people/*`-ra,
+hogy a ciklus kiírja a `people` könyvtárban lévő fájlok nevét,
+függetlenül attól, hogy van-e kiterjesztésük, és ha igen, milyen.
+A ciklusváltozó neveként használd a `filename`-et.
 
 `@hint`
 
@@ -407,25 +398,25 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code('for', incorrect_msg='Did you call `for`?'),
-      has_code('filename', incorrect_msg='Did you use `filename` as the loop variable?'),
-      has_code('in', incorrect_msg='Did you use `in` before the list of file types?'),
-      has_code('people/\*', incorrect_msg='Did you specify a list of files with `people/*`?'),
-      has_code(r'people/\*\s*;', incorrect_msg='Did you put a semi-colon after the list of files?'),
-      has_code(r';\s*do', incorrect_msg='Did you use `do` after the first semi-colon?'),
-      has_code('echo', incorrect_msg='Did you call `echo`?'),
-      has_code(r'\$filename', incorrect_msg='Did you echo `$filename`?'),
-      has_code(r'filename\s*;', incorrect_msg='Did you put a semi-colon after the loop body?'),
-      has_code('; done', incorrect_msg='Did you finish with `done`?')
+      has_code('for', incorrect_msg='Meghívta a `for` parancsot?'),
+      has_code('filename', incorrect_msg='Használta a `filename` kifejezést ciklusváltozóként?'),
+      has_code('in', incorrect_msg='Használta az `in` kulcsszót a fájltípusok listája előtt?'),
+      has_code('people/\*', incorrect_msg='Megadott egy fájllistát a `people/*` segítségével?'),
+      has_code(r'people/\*\s*;', incorrect_msg='Tett pontosvesszőt a fájllista után?'),
+      has_code(r';\s*do', incorrect_msg='Használta a `do` kulcsszót az első pontosvessző után?'),
+      has_code('echo', incorrect_msg='Meghívta az `echo` parancsot?'),
+      has_code(r'\$filename', incorrect_msg='Kiírta az `$filename` értékét az echo paranccsal?'),
+      has_code(r'filename\s*;', incorrect_msg='Tett pontosvesszőt a ciklustörzs után?'),
+      has_code('; done', incorrect_msg='A `done` kulcsszóval fejezte be?')
     )
   )
 )
-Ex().success_msg("Loopy looping! Wildcards and loops make a powerful combination.")
+Ex().success_msg("Hurkolás a javából! A helyettesítő karakterek és a ciklusok erős kombinációt alkotnak.")
 ```
 
 ---
 
-## How can I record the names of a set of files?
+## Hogyan rögzíthetem egy fájlcsoport neveit?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -433,26 +424,25 @@ key: 153ca10317
 xp: 50
 ```
 
-People often set a variable using a wildcard expression to record a list of filenames.
-For example,
-if you define `datasets` like this:
+A fájlnevek listájának rögzítéséhez gyakran helyettesítő karakteres kifejezéssel állítanak be egy változót.
+Ha például a `datasets` nevű változót így adod meg:
 
 ```{shell}
 datasets=seasonal/*.csv
 ```
 
-you can display the files' names later using:
+a fájlok neveit később így jelenítheted meg:
 
 ```{shell}
 for filename in $datasets; do echo $filename; done
 ```
 
-This saves typing and makes errors less likely.
+Ezzel kevesebbet kell gépelned, és kisebb az esély a hibákra.
 
 <hr>
 
-If you run these two commands in your home directory,
-how many lines of output will they print?
+Ha ezt a két parancsot futtatod a saját mappádban,
+hány sornyi kimenetet fognak nyomtatni?
 
 ```{shell}
 files=seasonal/*.csv
@@ -460,12 +450,12 @@ for f in $files; do echo $f; done
 ```
 
 `@possible_answers`
-- None: since `files` is defined on a separate line, it has no value in the second line.
-- One: the word "files".
-- Four: the names of all four seasonal data files.
+- Egyet sem: mivel a `files` külön sorban van megadva, a második sorban nincs értéke.
+- Egyet: a „files" szót.
+- Négyet: mind a négy szezonális adatfájl nevét.
 
 `@hint`
-Remember that `X` on its own is just "X", while `$X` is the value of the variable `X`.
+Ne feledd: az `X` önmagában csak annyit jelent, hogy „X", míg a `$X` az `X` nevű változó értékét jelenti.
 
 `@pre_exercise_code`
 ```{python}
@@ -474,15 +464,15 @@ Remember that `X` on its own is just "X", while `$X` is the value of the variabl
 
 `@sct`
 ```{python}
-err1 = "No: you do not have to define a variable on the same line you use it."
-err2 = "No: this example defines and uses the variable `files` in the same shell."
-correct3 = "Correct. The command is equivalent to `for f in seasonal/*.csv; do echo $f; done`."
+err1 = "Nem: nem kell ugyanazon a soron definiálnod egy változót, amelyen használod is."
+err2 = "Nem: ez a példa ugyanabban a shellben definiálja és használja a `files` változót."
+correct3 = "Helyes. A parancs egyenértékű a következővel: `for f in seasonal/*.csv; do echo $f; done`."
 Ex().has_chosen(3, [err1, err2, correct3])
 ```
 
 ---
 
-## A variable's name versus its value
+## A változó neve és az értéke közötti különbség
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -490,56 +480,54 @@ key: 4fcfb63c4f
 xp: 50
 ```
 
-A common mistake is to forget to use `$` before the name of a variable.
-When you do this,
-the shell uses the name you have typed
-rather than the value of that variable.
+Gyakori hiba, ha elfelejted kitenni a `$` jelet a változó neve elé.
+Ha ezt teszed,
+a shell a beírt nevet fogja használni
+a változó értéke helyett.
 
-A more common mistake for experienced users is to mis-type the variable's name.
-For example,
-if you define `datasets` like this:
+Tapasztaltabb felhasználóknál gyakoribb hiba a változó nevének elgépelése.
+Ha például így definiálod a `datasets` változót:
 
 ```{shell}
 datasets=seasonal/*.csv
 ```
 
-and then type:
+majd ezt írod be:
 
 ```{shell}
 echo $datsets
 ```
 
-the shell doesn't print anything,
-because `datsets` (without the second "a") isn't defined.
+a shell nem ír ki semmit,
+mert a `datsets` (a második „a" nélkül) nincs definiálva.
 
 <hr>
 
-If you were to run these two commands in your home directory,
-what output would be printed?
+Mi lenne a kimenet, ha ezt a két parancsot a saját könyvtáradban futtatnád?
 
 ```{shell}
 files=seasonal/*.csv
 for f in files; do echo $f; done
 ```
 
-(Read the first part of the loop carefully before answering.)
+(A válaszadás előtt figyelmesen olvasd el a ciklus első részét.)
 
 `@hint`
-Remember that `X` on its own is just "X", while `$X` is the value of the variable `X`.
+Ne feledd: önmagában az `X` csak annyit jelent, hogy „X", míg a `$X` az `X` nevű változó értékét jelenti.
 
 `@possible_answers`
-- [One line: the word "files".]
-- Four lines: the names of all four seasonal data files.
-- Four blank lines: the variable `f` isn't assigned a value.
+- [Egy sor: a „files" szó.]
+- Négy sor: mind a négy szezonális adatfájl neve.
+- Négy üres sor: az `f` változóhoz nem rendelődik érték.
 
 `@feedback`
-- Correct: the loop uses `files` instead of `$files`, so the list consists of the word "files".
-- No: the loop uses `files` instead of `$files`, so the list consists of the word "files" rather than the expansion of `files`.
-- No: the variable `f` is defined automatically by the `for` loop.
+- Helyes: a ciklus a `files`-t használja a `$files` helyett, így a lista a „files" szóból áll.
+- Nem: a ciklus a `files`-t használja a `$files` helyett, így a lista a „files" szóból áll, nem pedig a `files` kifejtéséből.
+- Nem: az `f` változót a `for` ciklus automatikusan létrehozza.
 
 ---
 
-## How can I run many commands in a single loop?
+## Hogyan futtathatok több parancsot egyetlen ciklusban?
 
 ```yaml
 type: ConsoleExercise
@@ -547,28 +535,26 @@ key: 39b5dcf81a
 xp: 100
 ```
 
-Printing filenames is useful for debugging,
-but the real purpose of loops is to do things with multiple files.
-This loop prints the second line of each data file:
+A fájlnevek kiíratása hasznos hibakereséshez, de a ciklusok igazi célja, hogy több fájlon is elvégezhess egy adott műveletet.
+Ez a ciklus minden adatfájl második sorát írja ki:
 
 ```{shell}
 for file in seasonal/*.csv; do head -n 2 $file | tail -n 1; done
 ```
 
-It has the same structure as the other loops you have already seen:
-all that's different is that its body is a pipeline of two commands instead of a single command.
+Ugyanolyan felépítésű, mint a korábban már látott ciklusok: az egyetlen különbség, hogy a törzse két parancsból álló pipeline, nem pedig egyetlen parancs.
 
 `@instructions`
-Write a loop that prints the last entry from July 2017 (`2017-07`) in every seasonal file. It should produce a similar output to:
+Írj egy ciklust, amely minden szezonális fájlban kiírja a 2017 júliusából (`2017-07`) származó utolsó bejegyzést. A ciklus kimenete hasonlítson a következőhöz:
 
 ```{shell}
 grep 2017-07 seasonal/winter.csv | tail -n 1
 ```
 
-but for **_each_** seasonal file separately. Please use `file` as the name of the loop variable, and remember to loop through the list of files `seasonal/*.csv` (_instead of 'seasonal/winter.csv' as in the example_).
+de **_minden egyes_** szezonális fájlra külön-külön. Használd a `file` nevet a ciklusváltozóhoz, és ne feledd, hogy végig kell menned a `seasonal/*.csv` fájllistán (_a 'seasonal/winter.csv' helyett, mint a példában_).
 
 `@hint`
-The loop body is the grep command shown in the instructions, with `seasonal/winter.csv` replaced by `$file`.
+A ciklus törzse az útmutatóban szereplő grep parancs, amelyben a `seasonal/winter.csv` helyett `$file` szerepel.
 
 `@pre_exercise_code`
 ```{python}
@@ -585,31 +571,31 @@ for file in seasonal/*.csv; do grep 2017-07 $file | tail -n 1; done
 Ex().multi(
   has_cwd('/home/repl'),
   # Enforce use of for loop, so students can't just use grep -h 2017-07 seasonal/*.csv
-  has_code('for', incorrect_msg='Did you call `for`?'),
+  has_code('for', incorrect_msg='Meghívta a `for` parancsot?'),
   check_correct(
     has_expr_output(),
     multi(
-      has_code('file', incorrect_msg='Did you use `file` as the loop variable?'),
-      has_code('in', incorrect_msg='Did you use `in` before the list of files?'),
-      has_code('seasonal/\*', incorrect_msg='Did you specify a list of files with `seasonal/*`?'),
-      has_code(r'seasonal\/\*\.csv\s*;', incorrect_msg='Did you put a semi-colon after the list of files?'),
-      has_code(r';\s*do', incorrect_msg='Did you use `do` after the first semi-colon?'),
-      has_code('grep', incorrect_msg='Did you call `grep`?'),
-      has_code('2017-07', incorrect_msg='Did you match on `2017-07`?'),
-      has_code(r'\$file', incorrect_msg='Did you use `$file` as the name of the loop variable?'),
-      has_code(r'file\s*|', incorrect_msg='Did you use a pipe to connect your second command?'),
-      has_code(r'tail\s*-n\s*1', incorrect_msg='Did you use `tail -n 1` to print the last entry of each search in your second command?'),
-      has_code('; done', incorrect_msg='Did you finish with `done`?')
+      has_code('file', incorrect_msg='A `file` változót használta ciklusváltozóként?'),
+      has_code('in', incorrect_msg='Az `in` kulcsszót használta a fájlok listája előtt?'),
+      has_code('seasonal/\*', incorrect_msg='Megadta a fájlok listáját a `seasonal/*` segítségével?'),
+      has_code(r'seasonal\/\*\.csv\s*;', incorrect_msg='Pontosvesszőt tett a fájlok listája után?'),
+      has_code(r';\s*do', incorrect_msg='A `do` kulcsszót használta az első pontosvessző után?'),
+      has_code('grep', incorrect_msg='Meghívta a `grep` parancsot?'),
+      has_code('2017-07', incorrect_msg='A `2017-07` mintára illesztett?'),
+      has_code(r'\$file', incorrect_msg='A `$file` nevet használta a ciklusváltozó neveként?'),
+      has_code(r'file\s*|', incorrect_msg='Csővezetéket (pipe) használt a második parancs összekapcsolásához?'),
+      has_code(r'tail\s*-n\s*1', incorrect_msg='A `tail -n 1` parancsot használta a második parancsban, hogy kiírja az egyes keresések utolsó találatát?'),
+      has_code('; done', incorrect_msg='A `done` kulcsszóval fejezte be?')
     )
   )
 )
 
-Ex().success_msg("Loopy looping! Wildcards and loops make a powerful combination.")
+Ex().success_msg("Hurkonként hurkolva! A helyettesítő karakterek és a ciklusok erőteljes kombinációt alkotnak.")
 ```
 
 ---
 
-## Why shouldn't I use spaces in filenames?
+## Miért ne használjak szóközt a fájlnevekben?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -617,24 +603,17 @@ key: b974b7f45a
 xp: 50
 ```
 
-It's easy and sensible to give files multi-word names like `July 2017.csv`
-when you are using a graphical file explorer.
-However,
-this causes problems when you are working in the shell.
-For example,
-suppose you wanted to rename `July 2017.csv` to be `2017 July data.csv`.
-You cannot type:
+Grafikus fájlkezelőben kényelmes és praktikus lehet több szóból álló fájlneveket adni, például `July 2017.csv`.
+Azonban ez problémát okoz, ha a parancssorban dolgozol.
+Tegyük fel például, hogy a `July 2017.csv` fájlt át szeretnéd nevezni `2017 July data.csv` névre.
+Ezt nem írhatod be:
 
 ```{shell}
 mv July 2017.csv 2017 July data.csv
 ```
 
-because it looks to the shell as though you are trying to move
-four files called `July`, `2017.csv`, `2017`, and `July` (again)
-into a directory called `data.csv`.
-Instead,
-you have to quote the files' names
-so that the shell treats each one as a single parameter:
+mert a shell számára úgy tűnik, mintha négy fájlt – `July`, `2017.csv`, `2017` és (ismét) `July` – próbálnál áthelyezni egy `data.csv` nevű könyvtárba.
+Ehelyett idézőjelbe kell tenned a fájlneveket, hogy a shell mindegyiket egyetlen paraméterként kezelje:
 
 ```{shell}
 mv 'July 2017.csv' '2017 July data.csv'
@@ -642,34 +621,32 @@ mv 'July 2017.csv' '2017 July data.csv'
 
 <hr>
 
-If you have two files called `current.csv` and `last year.csv`
-(with a space in its name)
-and you type:
+Ha van két fájlod, `current.csv` és `last year.csv` (ez utóbbi nevében szóköz van), és beírod a következőt:
 
 ```{shell}
 rm current.csv last year.csv
 ```
 
-what will happen:
+mi fog történni:
 
 `@hint`
-What would you think was going to happen if someone showed you the command and you didn't know what files existed?
+Mit gondolnál, mi történne, ha valaki megmutatná neked ezt a parancsot, és nem tudnád, milyen fájlok léteznek?
 
 `@possible_answers`
-- The shell will print an error message because `last` and `year.csv` do not exist.
-- The shell will delete `current.csv`.
-- [Both of the above.]
-- Nothing.
+- A shell hibaüzenetet ír ki, mert a `last` és a `year.csv` nem létezik.
+- A shell törli a `current.csv` fájlt.
+- [Mindkettő a fentiek közül.]
+- Semmi.
 
 `@feedback`
-- Yes, but that's not all.
-- Yes, but that's not all.
-- Correct. You can use single quotes, `'`, or double quotes, `"`, around the file names.
-- Unfortunately not.
+- Igen, de ez nem minden.
+- Igen, de ez nem minden.
+- Helyes. A fájlneveket aposztróffal (`'`) vagy idézőjellel (`"`) is körülveheted.
+- Sajnos nem.
 
 ---
 
-## How can I do many things in a single loop?
+## Hogyan hajthatok végre több műveletet egyetlen ciklusban?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -677,10 +654,10 @@ key: f6d0530991
 xp: 50
 ```
 
-The loops you have seen so far all have a single command or pipeline in their body,
-but a loop can contain any number of commands.
-To tell the shell where one ends and the next begins,
-you must separate them with semi-colons:
+Az eddig látott ciklusok törzsében mindig egyetlen parancs vagy folyamat szerepelt,
+de egy ciklus akárhány parancsot tartalmazhat.
+Ahhoz, hogy a shell tudja, hol ér véget az egyik és hol kezdődik a következő,
+pontosvesszővel kell elválasztanod őket:
 
 ```{shell}
 for f in seasonal/*.csv; do echo $f; head -n 2 $f | tail -n 1; done
@@ -699,23 +676,23 @@ seasonal/winter.csv
 
 <hr>
 
-Suppose you forget the semi-colon between the `echo` and `head` commands in the previous loop,
-so that you ask the shell to run:
+Tegyük fel, hogy az előző ciklusban elfelejted a pontosvesszőt az `echo` és a `head` parancs közé tenni,
+tehát a shellnek ezt a parancsot adod ki:
 
 ```{shell}
 for f in seasonal/*.csv; do echo $f head -n 2 $f | tail -n 1; done
 ```
 
-What will the shell do?
+Mit fog ekkor tenni a shell?
 
 `@possible_answers`
-- Print an error message.
-- Print one line for each of the four files.
-- Print one line for `autumn.csv` (the first file).
-- Print the last line of each file.
+- Hibaüzenetet ír ki.
+- Kiír egy-egy sort mind a négy fájlhoz.
+- Kiír egy sort az `autumn.csv` fájlhoz (az első fájlhoz).
+- Kiírja az egyes fájlok utolsó sorát.
 
 `@hint`
-You can pipe the output of `echo` to `tail`.
+Az `echo` kimenetét át tudod vezetni a `tail`-nek.
 
 `@pre_exercise_code`
 ```{python}
@@ -724,9 +701,9 @@ You can pipe the output of `echo` to `tail`.
 
 `@sct`
 ```{python}
-err1 = "No: the loop will run, it just won't do something sensible."
-correct2 = "Yes: `echo` produces one line that includes the filename twice, which `tail` then copies."
-err3 = "No: the loop runs one for each of the four filenames."
-err4 = "No: the input of `tail` is the output of `echo` for each filename."
+err1 = "Nem: a ciklus lefut, csak épp nem csinál semmi értelmeset."
+correct2 = "Igen: az `echo` egy olyan sort hoz létre, amely kétszer tartalmazza a fájlnevet, amit a `tail` ezután lemásol."
+err3 = "Nem: a ciklus egyszer fut le a négy fájlnév mindegyikére."
+err4 = "Nem: a `tail` bemenete az `echo` kimenete minden egyes fájlnévre."
 Ex().has_chosen(2, [err1, correct2, err3, err4])
 ```

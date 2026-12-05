@@ -1,19 +1,20 @@
-title: Introduction to Shell
+title: Bevezetés a Shellbe
 description: >-
-  The Unix command line has survived and thrived for almost 50 years because it
-  lets people do complex things with just a few keystrokes. Sometimes called
-  "the universal glue of programming," it helps users combine existing programs
-  in new ways, automate repetitive tasks, and run programs on clusters and
-  clouds that may be halfway around the world. This course will introduce its
-  key elements and show you how to use them efficiently.
+  Az Unix parancssor már közel 50 éve létezik és virágzik, mert néhány
+  billentyűleütéssel is bonyolult feladatokat tesz lehetővé. Gyakran „a
+  programozás univerzális ragasztóanyagának" is nevezik, mivel segítségével a
+  meglévő programok új módokon kombinálhatók, az ismétlődő feladatok
+  automatizálhatók, a programok pedig akár a világ túlsó felén lévő klasztereken
+  és felhőkben is futtathatók. Ezen a tanfolyamon megismered a legfontosabb
+  elemeit, és megtanulod, hogyan használd őket hatékonyan.
 
 
-  The course glossary can be found on the right in the resources section.
+  A tanfolyam szószedete a jobb oldali Források részben található.
 
-  To obtain CPE credits you need to complete the course and reach a score of 70%
-  on the qualified assessment. You can navigate to the assessment by clicking on
-  the CPE credits callout on the right.
+  A CPE-kreditek megszerzéséhez el kell végezned a tanfolyamot, és el kell érned
+  legalább 70%-os eredményt a minősített felmérésen. A felméréshez a jobb
+  oldalon található CPE-kreditek jelölőre kattintva navigálhatsz.
 programming_language: shell
-from: 'shell-base-prod:v1.1.3'
+from: shell-base-prod:v1.1.3
 datasets:
   Introduction to Shell.pdf: Course Glossary

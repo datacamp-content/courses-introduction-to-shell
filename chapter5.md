@@ -1,15 +1,16 @@
 ---
-title: Creating new tools
+title: Új eszközök létrehozása
 description: >-
-  History lets you repeat things with just a few keystrokes, and pipes let you
-  combine existing commands to create new ones. In this chapter, you will see
-  how to go one step further and create new commands of your own.
+  Az előzmények (history) segítségével néhány billentyűleütéssel megismételhetsz
+  dolgokat, a pipe-okkal pedig meglévő parancsokat kombinálhatsz új parancsok
+  létrehozásához. Ebben a fejezetben megnézzük, hogyan léphetsz egy lépéssel
+  tovább, és hozhatsz létre saját, új parancsokat.
 lessons:
   - nb_of_exercises: 9
-    title: How can I edit a file?
+    title: Hogyan szerkeszthetek egy fájlt?
 ---
 
-## How can I edit a file?
+## Hogyan szerkeszthetek egy fájlt?
 
 ```yaml
 type: ConsoleExercise
@@ -17,24 +18,24 @@ key: 39eee3cfc0
 xp: 100
 ```
 
-Unix has a bewildering variety of text editors.
-For this course,
-we will use a simple one called Nano.
-If you type `nano filename`,
-it will open `filename` for editing
-(or create it if it doesn't already exist).
-You can move around with the arrow keys,
-delete characters using backspace,
-and do other operations with control-key combinations:
+A Unixban zavarba ejtően sokféle szövegszerkesztő létezik.
+Ezen a tanfolyamon
+egy egyszerű szerkesztőt, a Nanót fogjuk használni.
+Ha beírod, hogy `nano filename`,
+megnyitja a `filename` fájlt szerkesztésre
+(vagy létrehozza, ha még nem létezik).
+A nyílbillentyűkkel mozoghatsz,
+a backspace-szel törölhetsz karaktereket,
+egyéb műveleteket pedig billentyűkombinációkkal végezhetsz:
 
-- `Ctrl` + `K`: delete a line.
-- `Ctrl` + `U`: un-delete a line.
-- `Ctrl` + `O`: save the file ('O' stands for 'output'). _You will also need to press Enter to confirm the filename!_
-- `Ctrl` + `X`: exit the editor.
+- `Ctrl` + `K`: sor törlése.
+- `Ctrl` + `U`: sor törlésének visszavonása.
+- `Ctrl` + `O`: fájl mentése (az „O" az angol „output" szóra utal). _A fájlnév megerősítéséhez az Enter billentyűt is le kell nyomnod!_
+- `Ctrl` + `X`: kilépés a szerkesztőből.
 
 `@instructions`
-Run `nano names.txt` to edit a new file in your home directory
-and enter the following four lines:
+Futtasd a `nano names.txt` parancsot, hogy megnyiss egy új fájlt szerkesztésre a saját mappádban,
+és írd bele a következő négy sort:
 
 ```
 Lovelace
@@ -43,10 +44,10 @@ Johnson
 Wilson
 ```
 
-To save what you have written,
-type `Ctrl` + `O` to write the file out,
-then Enter to confirm the filename,
-then `Ctrl` + `X` to exit the editor.
+A leírtak mentéséhez
+nyomd meg a `Ctrl` + `O` kombinációt a fájl kiírásához,
+majd az Enter billentyűt a fájlnév megerősítéséhez,
+végül a `Ctrl` + `X` kombinációt a szerkesztőből való kilépéshez.
 
 `@hint`
 
@@ -65,7 +66,7 @@ cp /solutions/names.txt /home/repl
 
 `@sct`
 ```{python}
-patt = "Have you included the line `%s` in the `names.txt` file? Use `nano names.txt` again to update your file. Use `Ctrl` + `O` to save and `Ctrl` + `X` to exit."
+patt = "Belefoglalta a(z) `%s` sort a `names.txt` fájlba? Használja újra a `nano names.txt` parancsot a fájl frissítéséhez. A mentéshez használja a `Ctrl` + `O`, a kilépéshez pedig a `Ctrl` + `X` billentyűkombinációt."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/names.txt').multi(
@@ -75,12 +76,12 @@ Ex().multi(
         has_code(r'Wilson', incorrect_msg=patt%'Wilson')
     )
 )
-Ex().success_msg("Well done! Off to the next one!")
+Ex().success_msg("Szép munka! Irány a következő!")
 ```
 
 ---
 
-## How can I record what I just did?
+## Hogyan rögzíthetem, hogy mit csináltam az imént?
 
 ```yaml
 type: BulletConsoleExercise
@@ -88,20 +89,20 @@ key: 80c3532985
 xp: 100
 ```
 
-When you are doing a complex analysis,
-you will often want to keep a record of the commands you used.
-You can do this with the tools you have already seen:
+Amikor egy bonyolultabb elemzést végzel,
+gyakran szeretnéd feljegyezni, hogy milyen parancsokat használtál.
+Ezt a már megismert eszközökkel teheted meg:
 
-1. Run `history`.
-2. Pipe its output to `tail -n 10` (or however many recent steps you want to save).
-3. Redirect that to a file called something like `figure-5.history`.
+1. Futtasd le a `history` parancsot.
+2. Vezesd át az eredményét a `tail -n 10` parancsnak (vagy annyi utolsó lépésnek, amennyit meg szeretnél őrizni).
+3. Irányítsd ezt át egy fájlba, amelynek neve legyen például `figure-5.history`.
 
-This is better than writing things down in a lab notebook
-because it is guaranteed not to miss any steps.
-It also illustrates the central idea of the shell:
-simple tools that produce and consume lines of text
-can be combined in a wide variety of ways
-to solve a broad range of problems.
+Ez jobb megoldás, mint papírra vagy egy laborfüzetbe jegyzetelni,
+mert garantáltan egyetlen lépés sem marad ki.
+Ugyanakkor remekül szemlélteti a parancssor egyik alapgondolatát is:
+egyszerű eszközök, amelyek szövegsorokat állítanak elő és dolgoznak fel,
+nagyon sokféleképpen kombinálhatók,
+hogy sokféle problémát megoldj velük.
 
 `@pre_exercise_code`
 ```{python}
@@ -117,10 +118,10 @@ xp: 35
 ```
 
 `@instructions`
-Copy the files `seasonal/spring.csv` and `seasonal/summer.csv` to your home directory.
+Másold a `seasonal/spring.csv` és a `seasonal/summer.csv` fájlokat a saját mappádba.
 
 `@hint`
-Use `cp` to copy and `~` as a shortcut for the path to your home directory.
+Használd a `cp` parancsot a másoláshoz, a `~` jelet pedig a saját mappád elérési útjának rövidítéseként.
 
 `@solution`
 ```{shell}
@@ -130,7 +131,7 @@ cp seasonal/s* ~
 
 `@sct`
 ```{python}
-msg="Have you used `cp seasonal/s* ~` to copy the required files to your home directory?"
+msg="Használta a `cp seasonal/s* ~` parancsot a szükséges fájlok másolásához a saját könyvtárába?"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/spring.csv', missing_msg=msg).\
@@ -138,8 +139,7 @@ Ex().multi(
     check_file('/home/repl/summer.csv', missing_msg=msg).\
         has_code(r'2017-01-11,canine', incorrect_msg=msg)
 )
-Ex().success_msg("Remarkable record-keeping! If you mistyped any commands, you can always use `nano` to clean up the saves history file afterwards.")
-
+Ex().success_msg("Figyelemre méltó nyilvántartás! Ha elgépelt valamelyik parancsot, mindig használhatja a `nano` parancsot, hogy utólag megtisztítsa az elmentett előzményfájlt.")
 ```
 
 ***
@@ -151,13 +151,13 @@ xp: 35
 ```
 
 `@instructions`
-Use `grep` with the `-h` flag (to stop it from printing filenames)
-and `-v Tooth` (to select lines that *don't* match the header line)
-to select the data records from `spring.csv` and `summer.csv` in that order
-and redirect the output to `temp.csv`.
+Használd a `grep` parancsot a `-h` kapcsolóval (hogy ne írja ki a fájlneveket),
+és a `-v Tooth` kapcsolóval (hogy kiválaszd azokat a sorokat, amelyek *nem* egyeznek a fejléccel)
+az adatrekordok kiválasztásához a `spring.csv` és a `summer.csv` fájlokból, ebben a sorrendben,
+és irányítsd az eredményt a `temp.csv` fájlba.
 
 `@hint`
-Put the flags before the filenames.
+A kapcsolókat a fájlnevek elé írd.
 
 `@solution`
 ```{shell}
@@ -167,8 +167,8 @@ grep -h -v Tooth spring.csv summer.csv > temp.csv
 
 `@sct`
 ```{python}
-msg1 = "Make sure you redirect the output of the `grep` command to `temp.csv` with `>`!"
-msg2 = "Have you used `grep -h -v ___ ___ ___` (fill in the blanks) to populate `temp.csv`?"
+msg1 = "Győződjön meg róla, hogy a `grep` parancs kimenetét a `>` segítségével a `temp.csv` fájlba irányítja!"
+msg2 = "Használta a `grep -h -v ___ ___ ___` parancsot (töltse ki az üres helyeket) a `temp.csv` feltöltéséhez?"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/temp.csv', missing_msg=msg1).multi(
@@ -177,7 +177,6 @@ Ex().multi(
         has_code(r'2017-03-12,wisdom', incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -189,14 +188,14 @@ xp: 30
 ```
 
 `@instructions`
-Pipe `history` into `tail -n 3`
-and redirect the output to `steps.txt`
-to save the last three commands in a file.
-(You need to save three instead of just two
-because the `history` command itself will be in the list.)
+Vezesd át a `history` parancs kimenetét a `tail -n 3` parancsnak,
+és irányítsd az eredményt a `steps.txt` fájlba,
+hogy elmentsd az utolsó három parancsot egy fájlba.
+(Három parancsot kell elmentened, nem csak kettőt,
+mert maga a `history` parancs is bekerül a listába.)
 
 `@hint`
-Remember that redirection with `>` comes at the end of the sequence of piped commands.
+Ne feledd, az átirányítás `>` jellel mindig az egymásba vezetett parancsok sorozatának a végén áll.
 
 `@solution`
 ```{shell}
@@ -206,8 +205,8 @@ history | tail -n 3 > steps.txt
 
 `@sct`
 ```{python}
-msg1="Make sure to redirect the output of your command to `steps.txt`."
-msg2="Have you used `history | tail ___ ___` (fill in the blanks) to populate `steps.txt`?"
+msg1="Győződjön meg róla, hogy a parancs kimenetét a `steps.txt` fájlba irányítja át."
+msg2="Használta a `history | tail ___ ___` parancsot (töltse ki a hiányzó részeket) a `steps.txt` feltöltéséhez?"
 Ex().multi(
     has_cwd('/home/repl'),
     # When run by the validator, solution3 doesn't pass, so including a has_code for that
@@ -219,13 +218,12 @@ Ex().multi(
         has_code(r'history\s+|\s+tail\s+-n\s+4\s+>\s+steps\.txt')
     )
 )
-Ex().success_msg("Well done! Let's step it up!")
-
+Ex().success_msg("Szép munka! Lépjünk egy szinttel feljebb!")
 ```
 
 ---
 
-## How can I save commands to re-run later?
+## Hogyan menthetem el a parancsokat, hogy később újra lefuttathassam őket?
 
 ```yaml
 type: BulletConsoleExercise
@@ -233,27 +231,27 @@ key: 4507a0dbd8
 xp: 100
 ```
 
-You have been using the shell interactively so far.
-But since the commands you type in are just text,
-you can store them in files for the shell to run over and over again.
-To start exploring this powerful capability,
-put the following command in a file called `headers.sh`:
+Eddig interaktívan használtad a shellt.
+Mivel azonban a begépelt parancsok egyszerű szövegek,
+elmentheted őket fájlokba, hogy a shell újra és újra lefuttathassa azokat.
+Ahhoz, hogy felfedezd ezt a hasznos lehetőséget,
+írd be a következő parancsot egy `headers.sh` nevű fájlba:
 
 ```{shell}
 head -n 1 seasonal/*.csv
 ```
 
-This command selects the first row from each of the CSV files in the `seasonal` directory.
-Once you have created this file,
-you can run it by typing:
+Ez a parancs kiválasztja az első sort a `seasonal` könyvtár összes CSV-fájljából.
+Miután létrehoztad a fájlt,
+a következő beírásával futtathatod:
 
 ```{shell}
 bash headers.sh
 ```
 
-This tells the shell (which is just a program called `bash`)
-to run the commands contained in the file `headers.sh`,
-which produces the same output as running the commands directly.
+Ezzel megmondod a shellnek (amely valójában egy `bash` nevű program),
+hogy futtassa a `headers.sh` fájlban található parancsokat,
+ami ugyanazt az eredményt adja, mintha közvetlenül futtatnád a parancsokat.
 
 `@pre_exercise_code`
 ```{python}
@@ -269,17 +267,17 @@ xp: 50
 ```
 
 `@instructions`
-Use `nano dates.sh` to create a file called `dates.sh`
-that contains this command:
+A `nano dates.sh` paranccsal hozz létre egy `dates.sh` nevű fájlt,
+amely a következő parancsot tartalmazza:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv
 ```
 
-to extract the first column from all of the CSV files in `seasonal`.
+Ezzel kinyerheted az első oszlopot a `seasonal` könyvtár összes CSV-fájljából.
 
 `@hint`
-Put the commands shown into the file without extra blank lines or spaces.
+Illeszd be a megadott parancsot a fájlba extra üres sorok vagy szóközök nélkül.
 
 `@solution`
 ```{shell}
@@ -291,13 +289,12 @@ cp /solutions/dates.sh ~
 
 `@sct`
 ```{python}
-msg = "Have you included the line `cut -d , -f 1 seasonal/*.csv` in the `dates.sh` file? Use `nano dates.sh` again to update your file. Use `Ctrl` + `O` to save and `Ctrl` + `X` to exit."
+msg = "Belefoglalta a `cut -d , -f 1 seasonal/*.csv` sort a `dates.sh` fájlba? Használja újra a `nano dates.sh` parancsot a fájl frissítéséhez. A mentéshez használja a `Ctrl` + `O`, a kilépéshez a `Ctrl` + `X` billentyűkombinációt."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/dates.sh').\
         has_code('cut -d *, *-f +1 +seasonal\/\*\.csv', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -309,10 +306,10 @@ xp: 50
 ```
 
 `@instructions`
-Use `bash` to run the file `dates.sh`.
+A `dates.sh` fájl futtatásához használd a `bash` parancsot.
 
 `@hint`
-Use `bash filename` to run the file.
+A fájl futtatásához használd a `bash filename` parancsot.
 
 `@solution`
 ```{shell}
@@ -327,17 +324,16 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("dates.sh", incorrect_msg = 'Did you specify the `dates.sh` file?')
+      has_code("bash", incorrect_msg = 'Meghívta a `bash` parancsot?'),
+      has_code("dates.sh", incorrect_msg = 'Megadta a `dates.sh` fájlt?')
     )
   )
 )
-
 ```
 
 ---
 
-## How can I re-use pipes?
+## Hogyan használhatom újra a csöveket?
 
 ```yaml
 type: BulletConsoleExercise
@@ -345,27 +341,27 @@ key: da13667750
 xp: 100
 ```
 
-A file full of shell commands is called a ***shell script**,
-or sometimes just a "script" for short. Scripts don't have to have names ending in `.sh`,
-but this lesson will use that convention
-to help you keep track of which files are scripts.
+Egy parancsokkal teli fájlt ***shell szkriptnek**,
+vagy röviden csak „szkriptnek" hívunk.
+A szkripteknek nem kötelező `.sh` végződésű nevet adni,
+de ebben a leckében ezt a szokást követjük,
+hogy könnyebben megkülönböztesd, mely fájlok szkriptek.
 
-Scripts can also contain pipes.
-For example,
-if `all-dates.sh` contains this line:
+A szkriptek csöveket is tartalmazhatnak.
+Ha például az `all-dates.sh` a következő sort tartalmazza:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv | grep -v Date | sort | uniq
 ```
 
-then:
+akkor:
 
 ```{shell}
 bash all-dates.sh > dates.out
 ```
 
-will extract the unique dates from the seasonal data files
-and save them in `dates.out`.
+kinyeri az egyedi dátumokat a szezonális adatfájlokból,
+és elmenti őket a `dates.out` fájlba.
 
 `@pre_exercise_code`
 ```{python}
@@ -382,13 +378,13 @@ xp: 35
 ```
 
 `@instructions`
-A file `teeth.sh` in your home directory has been prepared for you, but contains some blanks.
-Use Nano to edit the file and replace the two `____` placeholders
-with `seasonal/*.csv` and `-c` so that this script prints a count of the
-number of times each tooth name appears in the CSV files in the `seasonal` directory.
+A saját mappádban már elkészítettünk neked egy `teeth.sh` fájlt, amely néhány hiányos részt tartalmaz.
+Nyisd meg a fájlt a Nanóval, és cseréld ki a két `____` helyőrzőt
+`seasonal/*.csv`-re és `-c`-re, hogy a szkript kiírja, hányszor fordul elő
+mindegyik fognév a `seasonal` könyvtár CSV-fájljaiban.
 
 `@hint`
-Use `nano teeth.sh` to edit the file.
+A fájl szerkesztéséhez használd a `nano teeth.sh` parancsot.
 
 `@solution`
 ```{shell}
@@ -400,13 +396,12 @@ cp /solutions/teeth.sh ~
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `teeth.sh` reads `cut -d , -f 2 seasonal/*.csv | grep -v Tooth | sort | uniq -c`? Use `nano teeth.sh` again to make the required changes."
+msg="Kicserélte megfelelően az üres helyeket, hogy a `teeth.sh` fájlban szereplő parancs így nézzen ki: `cut -d , -f 2 seasonal/*.csv | grep -v Tooth | sort | uniq -c`? Használja ismét a `nano teeth.sh` parancsot a szükséges módosítások elvégzéséhez."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/teeth.sh').\
         has_code(r'cut\s+-d\s+,\s+-f\s+2\s+seasonal/\*\.csv\s+\|\s+grep\s+-v\s+Tooth\s+\|\s+sort\s+\|\s+uniq\s+-c', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -418,10 +413,10 @@ xp: 35
 ```
 
 `@instructions`
-Use `bash` to run `teeth.sh` and `>` to redirect its output to `teeth.out`.
+Futtasd le a `teeth.sh` fájlt a `bash` paranccsal, majd a `>` jellel irányítsd az eredményt a `teeth.out` fájlba.
 
 `@hint`
-Remember that `> teeth.out` must come *after* the command that is producing output.
+Ne feledd, a `> teeth.out` résznek *azután* kell állnia, hogy a parancs, amely az eredményt előállítja.
 
 `@solution`
 ```{shell}
@@ -434,7 +429,7 @@ bash teeth.sh > teeth.out
 
 `@sct`
 ```{python}
-msg="Have you correctly redirected the result of `bash teeth.sh` to `teeth.out` with the `>`?"
+msg="Helyesen irányította-e át a `bash teeth.sh` parancs eredményét a `teeth.out` fájlba a `>` jel segítségével?"
 Ex().multi(
   has_cwd('/home/repl'),
   check_correct(
@@ -443,13 +438,12 @@ Ex().multi(
       has_code(r'17 wisdom', incorrect_msg=msg)
     ),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+teeth.sh", incorrect_msg = 'Did you run the `teeth.sh` file?'),
-      has_code(">\s+teeth.out", incorrect_msg = 'Did you redirect to the `teeth.out` file?')
+      has_code("bash", incorrect_msg = 'Meghívta a `bash` parancsot?'),
+      has_code("bash\s+teeth.sh", incorrect_msg = 'Futtatta a `teeth.sh` fájlt?'),
+      has_code(">\s+teeth.out", incorrect_msg = 'Átirányította az eredményt a `teeth.out` fájlba?')
     )
   )
 )
-
 ```
 
 ***
@@ -461,10 +455,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `cat teeth.out` to inspect your results.
+Futtasd le a `cat teeth.out` parancsot, hogy megnézd az eredményt.
 
 `@hint`
-Remember, you can type the first few characters of a filename and then press the tab key to auto-complete.
+Ne feledd, beírhatod egy fájlnév első néhány karakterét, majd a Tab billentyűvel automatikusan kiegészítheted.
 
 `@solution`
 ```{shell}
@@ -479,18 +473,17 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("cat", incorrect_msg = 'Did you call `cat`?'),
-      has_code("teeth.out", incorrect_msg = 'Did you specify the `teeth.out` file?')
+      has_code("cat", incorrect_msg = 'Hívta a `cat` függvényt?'),
+      has_code("teeth.out", incorrect_msg = 'Megadta a `teeth.out` fájlt?')
     )
   )
 )
-Ex().success_msg("Nice! This all may feel contrived at first, but the nice thing is that you are automating parts of your workflow step by step. Something that comes in really handy as a data scientist!")
-
+Ex().success_msg("Szép munka! Ez eleinte talán mesterkéltnek tűnhet, de az a jó benne, hogy lépésről lépésre automatizálod a munkafolyamatod egyes részeit. Ez adattudósként nagyon hasznos tud lenni!")
 ```
 
 ---
 
-## How can I pass filenames to scripts?
+## Hogyan adhatok át fájlneveket a szkripteknek?
 
 ```yaml
 type: BulletConsoleExercise
@@ -498,26 +491,25 @@ key: c2623b9c14
 xp: 100
 ```
 
-A script that processes specific files is useful as a record of what you did, but one that allows you to process any files you want is more useful.
-To support this,
-you can use the special expression `$@` (dollar sign immediately followed by at-sign)
-to mean "all of the command-line parameters given to the script".
+Egy olyan szkript, amely meghatározott fájlokat dolgoz fel, hasznos emlékeztetőül szolgál arra, hogy mit csináltál, de egy olyan szkript, amely bármilyen fájl feldolgozását lehetővé teszi, még hasznosabb.
+Ehhez használhatod a `$@` speciális kifejezést (dollárjel, közvetlenül utána kukac),
+amely azt jelenti: „a szkriptnek átadott összes parancssori paraméter".
 
-For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
+Ha például a `unique-lines.sh` tartalma `sort $@ | uniq`, és a következőt futtatod:
 
 ```{shell}
 bash unique-lines.sh seasonal/summer.csv
 ```
 
-the shell replaces `$@` with `seasonal/summer.csv` and processes one file. If you run this:
+a parancsértelmező a `$@` helyére a `seasonal/summer.csv` szöveget helyettesíti, és egy fájlt dolgoz fel. Ha a következőt futtatod:
 
 ```{shell}
 bash unique-lines.sh seasonal/summer.csv seasonal/autumn.csv
 ```
 
-it processes two data files, and so on.
+akkor két adatfájlt dolgoz fel, és így tovább.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Emlékeztetőül: ha a Nanóban írt tartalmat el szeretnéd menteni, nyomd meg a `Ctrl` + `O` billentyűkombinációt a fájl kiírásához, majd az Entert a fájlnév megerősítéséhez, végül a `Ctrl` + `X` billentyűkombinációt a szerkesztőből való kilépéshez._
 
 `@pre_exercise_code`
 ```{python}
@@ -534,13 +526,12 @@ xp: 50
 ```
 
 `@instructions`
-Edit the script `count-records.sh` with Nano and fill in the two `____` placeholders
-with `$@` and `-l` (_the letter_) respectively so that it counts the number of lines in one or more files,
-excluding the first line of each.
+Szerkeszd meg a `count-records.sh` szkriptet a Nanóval, és töltsd ki a két `____` helyőrzőt a `$@` és a `-l` (_a betű_) kifejezésekkel úgy, hogy a szkript megszámolja egy vagy több fájl sorainak számát,
+az egyes fájlok első sora nélkül.
 
 `@hint`
-* Use `nano count-records.sh` to edit the filename.
-* Make sure you are specifying the _letter_ `-l`, and not the number one.
+* A fájlnév szerkesztéséhez használd a `nano count-records.sh` parancsot.
+* Ügyelj rá, hogy az `-l` _betűt_ add meg, ne az egyes számjegyet.
 
 `@solution`
 ```{shell}
@@ -552,13 +543,12 @@ cp /solutions/count-records.sh ~
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `count-records.sh` reads `tail -q -n +2 $@ | wc -l`? Use `nano count-records.sh` again to make the required changes."
+msg="Kicserélte megfelelően az üres részeket, hogy a `count-records.sh` fájlban szereplő parancs így nézzen ki: `tail -q -n +2 $@ | wc -l`? Használja ismét a `nano count-records.sh` parancsot a szükséges módosítások elvégzéséhez."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/count-records.sh').\
         has_code('tail\s+-q\s+-n\s+\+2\s+\$\@\s+\|\s+wc\s+-l', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -570,11 +560,11 @@ xp: 50
 ```
 
 `@instructions`
-Run `count-records.sh` on `seasonal/*.csv`
-and redirect the output to `num-records.out` using `>`.
+Futtasd a `count-records.sh` szkriptet a `seasonal/*.csv` fájlokon,
+és irányítsd át a kimenetet a `num-records.out` fájlba a `>` jel segítségével.
 
 `@hint`
-Use `>` to redirect the output.
+Az átirányításhoz használd a `>` jelet.
 
 `@solution`
 ```{shell}
@@ -589,20 +579,19 @@ Ex().multi(
   check_correct(
     check_file('/home/repl/num-records.out').has_code(r'92'),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+count-records.sh", incorrect_msg = 'Did you run the `count-records.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-      has_code(">\s+num-records.out", incorrect_msg = 'Did you redirect to the `num-records.out` file?')
+      has_code("bash", incorrect_msg = 'Meghívta a `bash` parancsot?'),
+      has_code("bash\s+count-records.sh", incorrect_msg = 'Lefuttatta a `count-records.sh` fájlt?'),
+      has_code("seasonal/\*", incorrect_msg = 'Megadta a feldolgozandó fájlokat a `seasonal/*` segítségével?'),
+      has_code(">\s+num-records.out", incorrect_msg = 'Átirányította a kimenetet a `num-records.out` fájlba?')
     )
   )
 )
-Ex().success_msg("A job well done! Your shell power is ever-expanding!")
-
+Ex().success_msg("Szép munka! A héjprogramozási tudása egyre bővül!")
 ```
 
 ---
 
-## How can I process a single argument?
+## Hogyan dolgozhatok fel egyetlen argumentumot?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -610,42 +599,39 @@ key: 4092cb4cda
 xp: 50
 ```
 
-As well as `$@`,
-the shell lets you use `$1`, `$2`, and so on to refer to specific command-line parameters.
-You can use this to write commands that feel simpler or more natural than the shell's.
-For example,
-you can create a script called `column.sh` that selects a single column from a CSV file
-when the user provides the filename as the first parameter and the column as the second:
+A `$@` mellett a parancsértelmező lehetővé teszi, hogy a `$1`, `$2` stb. jelölésekkel hivatkozz egy-egy konkrét parancssori paraméterre.
+Ezzel egyszerűbbnek vagy természetesebbnek ható parancsokat írhatsz, mint amilyeneket a shell önmagában kínál.
+Például létrehozhatsz egy `column.sh` nevű szkriptet, amely egyetlen oszlopot választ ki egy CSV-fájlból,
+ha a felhasználó első paraméterként megadja a fájlnevet, másodikként pedig az oszlopot:
 
 ```{shell}
 cut -d , -f $2 $1
 ```
 
-and then run it using:
+majd futtathatod a következőképpen:
 
 ```{shell}
 bash column.sh seasonal/autumn.csv 1
 ```
 
-Notice how the script uses the two parameters in reverse order.
+Figyeld meg, hogy a szkript fordított sorrendben használja a két paramétert.
 
 <hr>
 
-The script `get-field.sh` is supposed to take a filename,
-the number of the row to select,
-the number of the column to select,
-and print just that field from a CSV file.
-For example:
+A `get-field.sh` szkriptnek egy fájlnevet,
+a kiválasztandó sor számát,
+a kiválasztandó oszlop számát kell fogadnia bemenetként,
+majd ki kell íratnia a CSV-fájl adott mezőjét. Például:
 
 ```
 bash get-field.sh seasonal/summer.csv 4 2
 ```
 
-should select the second field from line 4 of `seasonal/summer.csv`.
-Which of the following commands should be put in `get-field.sh` to do that?
+ennek a `seasonal/summer.csv` fájl 4. sorának második mezőjét kell kiválasztania.
+Az alábbi parancsok közül melyiket kellene elhelyezni a `get-field.sh` szkriptben ehhez?
 
 `@hint`
-Remember that command-line parameters are numbered left to right.
+Ne feledd, hogy a parancssori paraméterek számozása balról jobbra történik.
 
 `@possible_answers`
 - `head -n $1 $2 | tail -n 1 | cut -d , -f $3`
@@ -654,14 +640,14 @@ Remember that command-line parameters are numbered left to right.
 - `head -n $2 $3 | tail -n 1 | cut -d , -f $1`
 
 `@feedback`
-- No: that will try to use the filename as the number of lines to select with `head`.
-- Correct!
-- No: that will try to use the column number as the line number and vice versa.
-- No: that will use the field number as the filename and vice versa.
+- Nem: ez a fájlnevet próbálná a `head` paranccsal kiválasztandó sorok számaként használni.
+- Helyes!
+- Nem: ez az oszlopszámot próbálná sorszámként használni, és fordítva.
+- Nem: ez a mezőszámot próbálná fájlnévként használni, és fordítva.
 
 ---
 
-## How can one shell script do many things?
+## Hogyan végezhet el egy shell script sok mindent?
 
 ```yaml
 type: TabConsoleExercise
@@ -669,11 +655,11 @@ key: 846bc70e9d
 xp: 100
 ```
 
-Our shells scripts so far have had a single command or pipe, but a script can contain many lines of commands. For example, you can create one that tells you how many records are in the shortest and longest of your data files, i.e., the range of your datasets' lengths.
+Az eddigi shell scriptjeink egyetlen parancsból vagy pipe-ból álltak, de egy script sok parancssort is tartalmazhat. Létrehozhatsz például egyet, amely megmondja, hány rekord van a legrövidebb és a leghosszabb adatfájlodban, vagyis megadja az adatkészleteid hosszának tartományát.
 
-Note that in Nano, "copy and paste" is achieved by navigating to the line you want to copy, pressing `CTRL` + `K` to cut the line, then `CTRL` + `U` twice to paste two copies of it.
+Ne feledd, hogy Nanóban a „másolás és beillesztés" úgy végezhető el, hogy a másolni kívánt sorhoz navigálsz, a `CTRL` + `K` billentyűkombinációval kivágod a sort, majd a `CTRL` + `U` billentyűkombinációt kétszer megnyomva beilleszted belőle két példányt.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Emlékeztetőül: ahhoz, hogy elmentsd, amit Nanóban írtál, nyomd meg a `Ctrl` + `O` billentyűkombinációt a fájl kiírásához, majd az Entert a fájlnév megerősítéséhez, végül a `Ctrl` + `X` billentyűkombinációt a szerkesztőből való kilépéshez._
 
 `@pre_exercise_code`
 ```{python}
@@ -690,15 +676,15 @@ xp: 25
 ```
 
 `@instructions`
-Use Nano to edit the script `range.sh`
-and replace the two `____` placeholders
-with `$@` and `-v`
-so that it lists the names and number of lines in all of the files given on the command line
-*without* showing the total number of lines in all files.
-(Do not try to subtract the column header lines from the files.)
+Nyisd meg a `range.sh` scriptet Nanóban,
+és cseréld ki a két `____` helyőrzőt
+`$@`-ra és `-v`-re,
+hogy a script kiírja a parancssorban megadott összes fájl nevét és sorainak számát,
+*anélkül*, hogy megjelenítené az összes fájl sorainak teljes számát.
+(Ne próbáld kivonni a fejlécsorokat a fájlokból.)
 
 `@hint`
-Use `wc -l $@` to count lines in all the files given on the command line.
+A `wc -l $@` paranccsal megszámolhatod a sorokat a parancssorban megadott összes fájlban.
 
 `@solution`
 ```{shell}
@@ -710,13 +696,12 @@ cp /solutions/range-1.sh range.sh
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `range.sh` reads `wc -l $@ | grep -v total`? Use `nano range.sh` again to make the required changes."
+msg="Kicserélte megfelelően az üres helyeket úgy, hogy a `range.sh` fájlban szereplő parancs `wc -l $@ | grep -v total` legyen? Használja ismét a `nano range.sh` parancsot a szükséges módosítások elvégzéséhez."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').\
         has_code(r'wc\s+-l\s+\$@\s+\|\s+grep\s+-v\s+total', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -728,9 +713,9 @@ xp: 25
 ```
 
 `@instructions`
-Use Nano again to add `sort -n` and `head -n 1` in that order
-to the pipeline in `range.sh`
-to display the name and line count of the shortest file given to it.
+Nyisd meg újra Nanóban, és add hozzá a `sort -n`, majd a `head -n 1` parancsot ebben a sorrendben
+a `range.sh` pipeline-jához,
+hogy megjelenítse a neki átadott legrövidebb fájl nevét és sorainak számát.
 
 `@hint`
 
@@ -745,13 +730,12 @@ cp /solutions/range-2.sh range.sh
 
 `@sct`
 ```{python}
-msg="Have you added `sort -n` and `head -n 1` with pipes to the `range.sh` file? Use `nano range.sh` again to make the required changes."
+msg="Hozzáadta a `sort -n` és `head -n 1` parancsokat csővezetékekkel (pipe-okkal) a `range.sh` fájlhoz? Használja ismét a `nano range.sh` parancsot a szükséges módosítások elvégzéséhez."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').\
         has_code(r'wc\s+-l\s+\$@\s+\|\s+grep\s+-v\s+total\s+\|\s+sort\s+-n\s+|\s+head\s+-n\s+1', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -763,13 +747,13 @@ xp: 25
 ```
 
 `@instructions`
-Again using Nano, add a second line to `range.sh` to print the name and record count of
-the *longest* file in the directory *as well as* the shortest.
-This line should be a duplicate of the one you have already written,
-but with `sort -n -r` rather than `sort -n`.
+Ismét Nanóban adj hozzá egy második sort a `range.sh` fájlhoz, amely a legrövidebb mellett
+a könyvtár *leghosszabb* fájljának nevét és rekordszámát is kiírja.
+Ez a sor legyen a már megírt sor másolata,
+de `sort -n -r` szerepeljen benne `sort -n` helyett.
 
 `@hint`
-Copy the first line and modify the sorting order.
+Másold le az első sort, és módosítsd a rendezési sorrendet.
 
 `@solution`
 ```{shell}
@@ -781,8 +765,8 @@ cp /solutions/range-3.sh range.sh
 
 `@sct`
 ```{python}
-msg1="Keep the first line in the `range.sh` file: `wc -l $@ | grep -v total | sort -n | head -n 1`"
-msg2="Have you duplicated the first line in `range.sh` and made a small change? `sort -n -r` instead of `sort -n`!"
+msg1="Tartsa meg az első sort a `range.sh` fájlban: `wc -l $@ | grep -v total | sort -n | head -n 1`"
+msg2="Lemásolta az első sort a `range.sh` fájlban, és végzett rajta egy apró módosítást? `sort -n -r` a `sort -n` helyett!"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').multi(
@@ -790,7 +774,6 @@ Ex().multi(
         has_code(r'wc\s+-l\s+\$@\s+\|\s+grep\s+-v\s+total\s+\|\s+sort\s+-n\s+-r\s+|\s+head\s+-n\s+1', incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -802,13 +785,13 @@ xp: 25
 ```
 
 `@instructions`
-Run the script on the files in the `seasonal` directory
-using `seasonal/*.csv` to match all of the files
-and redirect the output using `>`
-to a file called `range.out` in your home directory.
+Futtasd a scriptet a `seasonal` könyvtárban lévő fájlokon
+a `seasonal/*.csv` mintával, amely az összes fájlra illeszkedik,
+majd irányítsd át a kimenetet a `>` jellel
+a saját könyvtáradban található `range.out` nevű fájlba.
 
 `@hint`
-Use `bash range.sh` to run your script, `seasonal/*.csv` to specify files, and `> range.out` to redirect the output.
+A `bash range.sh` paranccsal futtathatod a scriptet, a `seasonal/*.csv` mintával adhatod meg a fájlokat, a `> range.out` résszel pedig átirányíthatod a kimenetet.
 
 `@solution`
 ```{shell}
@@ -818,24 +801,23 @@ bash range.sh seasonal/*.csv > range.out
 
 `@sct`
 ```{python}
-msg="Have you correctly redirected the result of `bash range.sh seasonal/*.csv` to `range.out` with the `>`?"
+msg="Átirányította-e helyesen a `bash range.sh seasonal/*.csv` parancs eredményét a `range.out` fájlba a `>` segítségével?"
 Ex().multi(
 has_cwd('/home/repl'),
 multi(
-has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-has_code("bash\s+range.sh", incorrect_msg = 'Did you run the `range.sh` file?'),
-has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-has_code(">\s+range.out", incorrect_msg = 'Did you redirect to the `range.out` file?')
+has_code("bash", incorrect_msg = 'Meghívta a `bash` parancsot?'),
+has_code("bash\s+range.sh", incorrect_msg = 'Lefuttatta a `range.sh` fájlt?'),
+has_code("seasonal/\*", incorrect_msg = 'Megadta a feldolgozandó fájlokat a `seasonal/*` használatával?'),
+has_code(">\s+range.out", incorrect_msg = 'Átirányította az eredményt a `range.out` fájlba?')
 )
 )
 
-Ex().success_msg("This is going well. Head over to the next exercise to learn about writing loops!")
-
+Ex().success_msg("Szépen halad! Lépjen tovább a következő gyakorlatra, ahol a ciklusok írásáról tanulhat!")
 ```
 
 ---
 
-## How can I write loops in a shell script?
+## Hogyan írhatok ciklusokat egy shell szkriptben?
 
 ```yaml
 type: BulletConsoleExercise
@@ -843,7 +825,7 @@ key: 6be8ca6009
 xp: 100
 ```
 
-Shell scripts can also contain loops. You can write them using semi-colons, or split them across lines without semi-colons to make them more readable:
+A shell szkriptek ciklusokat is tartalmazhatnak. Ezeket pontosvesszőkkel is megírhatod, vagy sortörésekkel tagolhatod pontosvessző nélkül, hogy olvashatóbbak legyenek:
 
 ```{shell}
 # Print the first and last data records of each file.
@@ -854,11 +836,11 @@ do
 done
 ```
 
-(You don't have to indent the commands inside the loop, but doing so makes things clearer.)
+(Nem kötelező behúzni a parancsokat a cikluson belül, de ettől átláthatóbb lesz a kód.)
 
-The first line of this script is a **comment** to tell readers what the script does. Comments start with the `#` character and run to the end of the line. Your future self will thank you for adding brief explanations like the one shown here to every script you write.
+A szkript első sora egy **megjegyzés**, amely elárulja az olvasóknak, mit csinál a szkript. A megjegyzések a `#` karakterrel kezdődnek, és a sor végéig tartanak. A jövőbeli éned hálás lesz, ha minden általad írt szkripthez fűzöl egy ilyen rövid magyarázatot.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Emlékeztetőül: a Nanóban írt szöveg mentéséhez nyomd meg a `Ctrl` + `O` billentyűkombinációt a fájl kiírásához, majd az Entert a fájlnév megerősítéséhez, végül a `Ctrl` + `X` billentyűkombinációt a szerkesztő bezárásához._
 
 `@pre_exercise_code`
 ```{python}
@@ -875,12 +857,12 @@ xp: 35
 ```
 
 `@instructions`
-Fill in the placeholders in the script `date-range.sh`
-with `$filename` (twice), `head`, and `tail`
-so that it prints the first and last date from one or more files.
+Töltsd ki a `date-range.sh` szkript helykitöltőit
+a `$filename` (kétszer), a `head` és a `tail` használatával,
+hogy kiírja egy vagy több fájl első és utolsó dátumát.
 
 `@hint`
-Remember to use `$filename` to get the current value of the loop variable.
+Ne feledd, a `$filename` segítségével kaphatod meg a ciklusváltozó aktuális értékét.
 
 `@solution`
 ```{shell}
@@ -892,7 +874,7 @@ cp /solutions/date-range.sh date-range.sh
 
 `@sct`
 ```{python}
-msgpatt="In `date-range.sh`, have you changed the %s line in the loop to be `%s`? Use `nano date-range.sh` to make changes."
+msgpatt="A(z) `date-range.sh` fájlban módosította-e a ciklus %s sorát úgy, hogy az `%s` legyen? Használja a `nano date-range.sh` parancsot a módosításokhoz."
 cmdpatt = 'cut -d , -f 1 $filename | grep -v Date | sort | %s -n 1'
 msg1=msgpatt%('first', cmdpatt%'head')
 msg2=msgpatt%('second', cmdpatt%'tail')
@@ -906,7 +888,6 @@ Ex().multi(
         has_code(patt2, incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -918,11 +899,10 @@ xp: 35
 ```
 
 `@instructions`
-Run `date-range.sh` on all four of the seasonal data files
-using `seasonal/*.csv` to match their names.
+Futtasd le a `date-range.sh` szkriptet mind a négy szezonális adatfájlon úgy, hogy a `seasonal/*.csv` kifejezéssel illeszted a fájlneveket.
 
 `@hint`
-The wildcard expression should start with the directory name.
+A helyettesítő karakteres kifejezésnek a könyvtár nevével kell kezdődnie.
 
 `@solution`
 ```{shell}
@@ -937,13 +917,12 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+date-range.sh", incorrect_msg = 'Did you run the `date-range.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?')
+      has_code("bash", incorrect_msg = 'Meghívta a `bash` parancsot?'),
+      has_code("bash\s+date-range.sh", incorrect_msg = 'Lefuttatta a `date-range.sh` fájlt?'),
+      has_code("seasonal/\*", incorrect_msg = 'Megadta a feldolgozandó fájlokat a `seasonal/*` használatával?')
     )
   )
 )
-
 ```
 
 ***
@@ -955,11 +934,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `date-range.sh` on all four of the seasonal data files using `seasonal/*.csv` to match their names,
-and pipe its output to `sort` to see that your scripts can be used just like Unix's built-in commands.
+Futtasd le a `date-range.sh` szkriptet mind a négy szezonális adatfájlon úgy, hogy a `seasonal/*.csv` kifejezéssel illeszted a fájlneveket, majd irányítsd a kimenetét a `sort` parancsba, hogy lásd: a saját szkriptjeid ugyanúgy használhatók, mint a Unix beépített parancsai.
 
 `@hint`
-Use the same wildcard expression you used earlier.
+Használd ugyanazt a helyettesítő karakteres kifejezést, amit korábban is használtál.
 
 `@solution`
 ```{shell}
@@ -974,21 +952,20 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+date-range.sh", incorrect_msg = 'Did you run the `date-range.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-      has_code("|", incorrect_msg = 'Did you pipe from the script output to `sort`?'),
-      has_code("sort", incorrect_msg = 'Did you call `sort`?')
+      has_code("bash", incorrect_msg = 'Meghívta a `bash` parancsot?'),
+      has_code("bash\s+date-range.sh", incorrect_msg = 'Futtatta a `date-range.sh` fájlt?'),
+      has_code("seasonal/\*", incorrect_msg = 'Megadta a feldolgozandó fájlokat a `seasonal/*` segítségével?'),
+      has_code("|", incorrect_msg = 'Továbbította a szkript kimenetét a `sort` parancsnak egy pipe segítségével?'),
+      has_code("sort", incorrect_msg = 'Meghívta a `sort` parancsot?')
     )
   )
 )
-Ex().success_msg("Magic! Notice how composable all the things we've learned are.")
-
+Ex().success_msg("Lenyűgöző! Figyelje meg, mennyire jól összeilleszthető mindaz, amit eddig megtanultunk.")
 ```
 
 ---
 
-## What happens when I don't provide filenames?
+## Mi történik, ha nem adok meg fájlnevet?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -996,42 +973,41 @@ key: 8a162c4d54
 xp: 50
 ```
 
-A common mistake in shell scripts (and interactive commands) is to put filenames in the wrong place.
-If you type:
+Shell szkriptekben (és interaktív parancsok esetén) gyakori hiba, hogy a fájlneveket rossz helyre írjuk.
+Ha ezt írod be:
 
 ```{shell}
 tail -n 3
 ```
 
-then since `tail` hasn't been given any filenames,
-it waits to read input from your keyboard.
-This means that if you type:
+akkor mivel a `tail` nem kapott fájlnevet, a billentyűzetről vár bemenetet.
+Ez azt jelenti, hogy ha ezt írod be:
 
 ```{shell}
 head -n 5 | tail -n 3 somefile.txt
 ```
 
-then `tail` goes ahead and prints the last three lines of `somefile.txt`,
-but `head` waits forever for keyboard input,
-since it wasn't given a filename and there isn't anything ahead of it in the pipeline.
+akkor a `tail` kiírja a `somefile.txt` utolsó három sorát,
+de a `head` örökké a billentyűzetről érkező bemenetre vár,
+mivel nem kapott fájlnevet, és nincs előtte semmi a csővezetékben.
 
 <hr>
 
-Suppose you do accidentally type:
+Tegyük fel, hogy véletlenül ezt írod be:
 
 ```{shell}
 head -n 5 | tail -n 3 somefile.txt
 ```
 
-What should you do next?
+Mit kell ezután tenned?
 
 `@possible_answers`
-- Wait 10 seconds for `head` to time out.
-- Type `somefile.txt` and press Enter to give `head` some input.
-- Use `Ctrl` + `C` to stop the running `head` program.
+- Várj 10 másodpercet, amíg a `head` túllépi az időkorlátot.
+- Írd be, hogy `somefile.txt`, majd nyomj Entert, hogy bemenetet adj a `head`-nek.
+- Használd a `Ctrl` + `C` billentyűkombinációt a futó `head` program leállításához.
 
 `@hint`
-What does `head` do if it doesn't have a filename and nothing is upstream from it?
+Mit csinál a `head`, ha nem kap fájlnevet, és nincs előtte semmi a csővezetékben?
 
 `@pre_exercise_code`
 ```{python}
@@ -1040,8 +1016,8 @@ What does `head` do if it doesn't have a filename and nothing is upstream from i
 
 `@sct`
 ```{python}
-a1 = 'No, commands will not time out.'
-a2 = 'No, that will give `head` the text `somefile.txt` to process, but then it will hang up waiting for still more input.'
-a3 = "Yes! You should use `Ctrl` + `C` to stop a running program. This concludes this introductory course! If you're interested to learn more command line tools, we thoroughly recommend taking our free intro to Git course!"
+a1 = 'Nem, a parancsok nem futnak le időtúllépéssel.'
+a2 = 'Nem, ez azt eredményezi, hogy a `head` a `somefile.txt` szöveget fogja feldolgozni, de utána várakozni fog további bemenetre.'
+a3 = "Igen! A `Ctrl` + `C` billentyűkombinációt kell használnod egy futó program leállításához. Ezzel véget ért ez a bevezető kurzus! Ha szeretnél többet megtudni a parancssori eszközökről, mindenképp ajánljuk, hogy végezd el ingyenes Git bevezető kurzusunkat!"
 Ex().has_chosen(3, [a1, a2, a3])
 ```

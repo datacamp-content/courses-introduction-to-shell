@@ -1,16 +1,16 @@
 ---
-title: Manipulating data
+title: Adatok kezelése
 description: >-
-  The commands you saw in the previous chapter allowed you to move things around
-  in the filesystem. This chapter will show you how to work with the data in
-  those files. The tools we’ll use are fairly simple, but are solid building
-  blocks.
+  Az előző fejezetben megismert parancsokkal a fájlrendszerben mozgathattad a
+  dolgokat. Ebben a fejezetben megtanulod, hogyan dolgozz az ezekben a fájlokban
+  található adatokkal. A használt eszközök egyszerűek, de szilárd alapot adnak a
+  további munkához.
 lessons:
   - nb_of_exercises: 12
-    title: How can I view a file's contents?
+    title: Hogyan tekinthetem meg egy fájl tartalmát?
 ---
 
-## How can I view a file's contents?
+## Hogyan nézhetem meg egy fájl tartalmát?
 
 ```yaml
 type: ConsoleExercise
@@ -18,12 +18,12 @@ key: 8acc09ede3
 xp: 100
 ```
 
-Before you rename or delete files,
-you may want to have a look at their contents.
-The simplest way to do this is with `cat`,
-which just prints the contents of files onto the screen.
-(Its name is short for "concatenate", meaning "to link things together",
-since it will print all the files whose names you give it, one after the other.)
+Mielőtt átnevezel vagy törölsz fájlokat,
+érdemes lehet megnézni a tartalmukat.
+Ennek legegyszerűbb módja a `cat` parancs,
+ami egyszerűen kiírja a fájlok tartalmát a képernyőre.
+(A neve a „concatenate" szó rövidítése, ami azt jelenti: „összefűzni",
+mivel a parancs egymás után kiírja az összes megadott nevű fájl tartalmát.)
 
 ```{shell}
 cat agarwal.txt
@@ -36,7 +36,7 @@ benefits: full
 ```
 
 `@instructions`
-Print the contents of `course.txt` to the screen.
+Írasd ki a `course.txt` fájl tartalmát a képernyőre.
 
 `@hint`
 
@@ -55,14 +55,14 @@ cat course.txt
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg="Your command didn't generate the right output. Have you used `cat` followed by the name of the file, `course.txt`?")
+    has_expr_output(incorrect_msg="A parancsod nem a megfelelő kimenetet eredményezte. Használtad a `cat` parancsot a `course.txt` fájl nevével együtt?")
 )
-Ex().success_msg("Nice! Let's look at other ways to view a file's contents.")
+Ex().success_msg("Szép munka! Nézzük meg, milyen más módon tekinthetjük meg egy fájl tartalmát.")
 ```
 
 ---
 
-## How can I view a file's contents piece by piece?
+## Hogyan nézhetem meg egy fájl tartalmát darabonként?
 
 ```yaml
 type: ConsoleExercise
@@ -70,27 +70,27 @@ key: d8a30a3f81
 xp: 100
 ```
 
-You can use `cat` to print large files and then scroll through the output,
-but it is usually more convenient to **page** the output.
-The original command for doing this was called `more`,
-but it has been superseded by a more powerful command called `less`.
-(This kind of naming is what passes for humor in the Unix world.)
-When you `less` a file,
-one page is displayed at a time;
-you can press spacebar to page down or type `q` to quit.
+A `cat` paranccsal kiírathatod nagyobb fájlok tartalmát, majd végiggörgetheted a kimenetet,
+de általában kényelmesebb, ha **lapozva** jeleníted meg.
+Erre eredetileg a `more` parancs szolgált,
+de ezt felváltotta egy fejlettebb parancs, a `less`.
+(Az ilyen elnevezés számít humornak a Unix világában.)
+Ha a `less` paranccsal nyitsz meg egy fájlt,
+egyszerre egy oldal jelenik meg;
+a szóköz billentyűvel lapozhatsz tovább, a `q` beírásával pedig kiléphetsz.
 
-If you give `less` the names of several files,
-you can type `:n` (colon and a lower-case 'n') to move to the next file,
-`:p` to go back to the previous one,
-or `:q` to quit.
+Ha a `less` parancsnak több fájl nevét is megadod,
+a `:n` (kettőspont és kisbetűs „n") beírásával a következő fájlra léphetsz,
+a `:p` paranccsal visszaléphetsz az előzőre,
+vagy a `:q` paranccsal kiléphetsz.
 
-Note: If you view solutions to exercises that use `less`,
-you will see an extra command at the end that turns paging *off*
-so that we can test your solutions efficiently.
+Megjegyzés: Ha megnézed a `less` parancsot használó gyakorlatok megoldásait,
+a végén egy extra parancsot is látni fogsz, amely *kikapcsolja* a lapozást,
+hogy hatékonyan tudjuk tesztelni a megoldásaidat.
 
 `@instructions`
-Use `less seasonal/spring.csv seasonal/summer.csv` to view those two files in that order.
-Press spacebar to page down, `:n` to go to the second file, and `:q` to quit.
+A `less seasonal/spring.csv seasonal/summer.csv` paranccsal nézd meg ezt a két fájlt ebben a sorrendben.
+Nyomj szóközt a lapozáshoz, írd be a `:n` parancsot a második fájlra lépéshez, majd a `:q` paranccsal lépj ki.
 
 `@hint`
 
@@ -112,7 +112,7 @@ Ex().multi(
     has_cwd('/home/repl'),
     check_or(
         has_code(r'\s*less\s+seasonal/spring\.csv\s+seasonal/summer\.csv\s*',
-                 incorrect_msg='Use `less` and the filenames. Remember that `:n` moves you to the next file.'),
+                 incorrect_msg='Használja a `less` parancsot és a fájlneveket. Ne feledje, hogy a `:n` a következő fájlra lépteti.'),
         has_code(r'\s*less\s+seasonal/summer\.csv\s+seasonal/spring\.csv\s*')
     )
 )
@@ -120,7 +120,7 @@ Ex().multi(
 
 ---
 
-## How can I look at the start of a file?
+## Hogyan nézhetem meg egy fájl elejét?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -131,23 +131,22 @@ skills:
   - 1
 ```
 
-The first thing most data scientists do when given a new dataset to analyze is
-figure out what fields it contains and what values those fields have.
-If the dataset has been exported from a database or spreadsheet,
-it will often be stored as **comma-separated values** (CSV).
-A quick way to figure out what it contains is to look at the first few rows.
+Amikor egy adattudós új adatkészletet kap elemzésre, az első dolga általában az, hogy kiderítse, milyen mezőket tartalmaz, és azoknak milyen értékei vannak.
+Ha az adatkészletet egy adatbázisból vagy táblázatkezelőből exportálták,
+gyakran **vesszővel elválasztott értékek** (CSV) formátumban tárolják.
+Az egyik gyors módja annak, hogy kiderítsd, mit tartalmaz, ha megnézed az első néhány sort.
 
-We can do this in the shell using a command called `head`.
-As its name suggests,
-it prints the first few lines of a file
-(where "a few" means 10),
-so the command:
+Ezt a shellben a `head` nevű paranccsal tehetjük meg.
+Ahogy a neve is sugallja,
+kiírja egy fájl első néhány sorát
+(ahol a „néhány" 10 sort jelent),
+tehát a következő parancs:
 
 ```{shell}
 head seasonal/summer.csv
 ```
 
-displays:
+a következőt jeleníti meg:
 
 ```
 Date,Tooth
@@ -164,16 +163,16 @@ Date,Tooth
 
 <hr>
 
-What does `head` do if there aren't 10 lines in the file?
-(To find out, use it to look at the top of `people/agarwal.txt`.)
+Mit csinál a `head`, ha a fájlban nincs 10 sor?
+(Hogy kiderítsd, nézd meg vele a `people/agarwal.txt` elejét.)
 
 `@possible_answers`
-- Print an error message because the file is too short.
-- Display as many lines as there are.
-- Display enough blank lines to bring the total to 10.
+- Hibaüzenetet ír ki, mert a fájl túl rövid.
+- Annyi sort jelenít meg, amennyi van.
+- Annyi üres sort jelenít meg, hogy összesen 10 legyen.
 
 `@hint`
-What is the most useful thing it could do?
+Mi lenne a leghasznosabb dolog, amit tehetne?
 
 `@pre_exercise_code`
 ```{python}
@@ -182,14 +181,14 @@ What is the most useful thing it could do?
 
 `@sct`
 ```{shell}
-Ex().has_chosen(2, ["Incorrect: that isn't the most useful thing it could do.",
-                    "Correct!",
-                    "Incorrect: that would be impossible to distinguish from a file that ended with a bunch of blank lines."])
+Ex().has_chosen(2, ["Helytelen: ez nem a leghasznosabb dolog, amit tehetne.",
+                    "Helyes!",
+                    "Helytelen: ezt lehetetlen lenne megkülönböztetni egy olyan fájltól, amely egy csomó üres sorral ért véget."])
 ```
 
 ---
 
-## How can I type less?
+## Hogyan gépelhetsz kevesebbet?
 
 ```yaml
 type: BulletConsoleExercise
@@ -197,21 +196,20 @@ key: 0b7b8ca8f7
 xp: 100
 ```
 
-One of the shell's power tools is **tab completion**.
-If you start typing the name of a file and then press the tab key,
-the shell will do its best to auto-complete the path.
-For example,
-if you type `sea` and press tab,
-it will fill in the directory name `seasonal/` (with a trailing slash).
-If you then type `a` and tab,
-it will complete the path as `seasonal/autumn.csv`.
+A parancssor egyik leghasznosabb eszköze a **tab-kiegészítés**.
+Ha elkezded begépelni egy fájl nevét, majd megnyomod a tab billentyűt,
+a parancssor megpróbálja automatikusan kiegészíteni az elérési utat.
+Ha például beírod, hogy `sea`, és megnyomod a tabot,
+kiegészíti a `seasonal/` könyvtárnevet (záró perjellel).
+Ha ezután beírod az `a` karaktert, és újra lenyomod a tabot,
+kiegészíti az elérési utat `seasonal/autumn.csv`-re.
 
-If the path is ambiguous,
-such as `seasonal/s`,
-pressing tab a second time will display a list of possibilities.
-Typing another character or two to make your path more specific
-and then pressing tab
-will fill in the rest of the name.
+Ha az elérési út nem egyértelmű,
+mint például a `seasonal/s`,
+a tab másodszori lenyomása megjeleníti a lehetséges folytatásokat.
+Ha beírsz még egy-két karaktert, hogy pontosítsd az elérési utat,
+majd újra lenyomod a tabot,
+a rendszer kiegészíti a név hátralévő részét.
 
 `@pre_exercise_code`
 ```{python}
@@ -227,10 +225,10 @@ xp: 50
 ```
 
 `@instructions`
-Run `head seasonal/autumn.csv` without typing the full filename.
+Futtasd a `head seasonal/autumn.csv` parancsot anélkül, hogy begépelnéd a teljes fájlnevet.
 
 `@hint`
-Type as much of the path as you need to, then press tab, and repeat.
+Gépeld be az elérési út annyi részét, amennyire szükséged van, majd nyomd meg a tab billentyűt, és ismételd meg a folyamatot.
 
 `@solution`
 ```{shell}
@@ -242,9 +240,8 @@ head seasonal/autumn.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg="The checker couldn't find the right output in your command. Are you sure you called `head` on `seasonal/autumn.csv`?")
+    has_expr_output(incorrect_msg="Az ellenőrző nem találta meg a helyes kimenetet a parancsában. Biztos, hogy a `head` parancsot futtatta a `seasonal/autumn.csv` fájlon?")
 )
-
 ```
 
 ***
@@ -256,10 +253,10 @@ xp: 50
 ```
 
 `@instructions`
-Run `head seasonal/spring.csv` without typing the full filename.
+Futtasd a `head seasonal/spring.csv` parancsot anélkül, hogy begépelnéd a teljes fájlnevet.
 
 `@hint`
-Type as much of the path as you need to, then press tab, and repeat.
+Gépeld be az elérési út annyi részét, amennyire szükséged van, majd nyomd meg a tab billentyűt, és ismételd meg a folyamatot.
 
 `@solution`
 ```{shell}
@@ -271,15 +268,14 @@ head seasonal/spring.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg="The checker couldn't find the right output in your command. Are you sure you called `head` on `seasonal/spring.csv`?")
+    has_expr_output(incorrect_msg="Az ellenőrző nem találta a megfelelő kimenetet a parancsodban. Biztos, hogy a `head` parancsot futtattad a `seasonal/spring.csv` fájlon?")
 )
-Ex().success_msg("Good work! Once you get used to using tab completion, it will save you a lot of time!")
-
+Ex().success_msg("Szép munka! Ha megszokod a tabulátoros kiegészítés használatát, rengeteg időt fogsz vele megtakarítani!")
 ```
 
 ---
 
-## How can I control what commands do?
+## Hogyan szabályozhatom, mit csinálnak a parancsok?
 
 ```yaml
 type: ConsoleExercise
@@ -287,31 +283,29 @@ key: 9eb608f6c9
 xp: 100
 ```
 
-You won't always want to look at the first 10 lines of a file,
-so the shell lets you change `head`'s behavior
-by giving it a **command-line flag** (or just "flag" for short).
-If you run the command:
+Nem mindig szeretnéd megnézni egy fájl első 10 sorát, ezért a shell lehetővé teszi, hogy megváltoztasd a `head` viselkedését egy **parancssori kapcsoló** (vagy röviden csak „kapcsoló") megadásával.
+Ha lefuttatod ezt a parancsot:
 
 ```{shell}
 head -n 3 seasonal/summer.csv
 ```
 
-`head` will only display the first three lines of the file.
-If you run `head -n 100`,
-it will display the first 100 (assuming there are that many),
-and so on.
+A `head` ekkor csak a fájl első három sorát jeleníti meg.
+Ha a `head -n 100` parancsot futtatod,
+az első 100 sort jeleníti meg (feltéve, hogy van ennyi),
+és így tovább.
 
-A flag's name usually indicates its purpose
-(for example, `-n` is meant to signal "**n**umber of lines").
-Command flags don't have to be a `-` followed by a single letter,
-but it's a widely-used convention.
+Egy kapcsoló neve általában utal a céljára
+(például a `-n` a „**n**umber of lines", azaz a sorok számára utal).
+A parancsok kapcsolóinak nem feltétlenül kell egy `-` jelből és egyetlen betűből állniuk,
+de ez egy széles körben elterjedt konvenció.
 
-Note: it's considered good style to put all flags *before* any filenames,
-so in this course,
-we only accept answers that do that.
+Megjegyzés: jó stílusnak számít, ha minden kapcsolót a fájlnevek *elé* teszel,
+ezért ezen a tanfolyamon
+csak az ilyen válaszokat fogadjuk el.
 
 `@instructions`
-Display the first 5 lines of `winter.csv` in the `seasonal` directory.
+Jelenítsd meg a `seasonal` könyvtárban található `winter.csv` fájl első 5 sorát.
 
 `@hint`
 
@@ -331,17 +325,17 @@ head -n 5 seasonal/winter.csv
 Ex().multi(
     has_cwd('/home/repl'),
     check_correct(
-        has_expr_output(incorrect_msg="Are you sure you're calling `head` on the `seasonal/winter.csv` file?"),
-        has_expr_output(strict=True, incorrect_msg="Are you sure you used the flag `-n 5`?")
+        has_expr_output(incorrect_msg="Biztos vagy benne, hogy a `head` parancsot a `seasonal/winter.csv` fájlon hívod meg?"),
+        has_expr_output(strict=True, incorrect_msg="Biztos vagy benne, hogy a `-n 5` jelzőt használtad?")
     ),
-    check_not(has_output("2017-02-17,incisor"), incorrect_msg = "Are you sure you used the flag `-n 5`?")
+    check_not(has_output("2017-02-17,incisor"), incorrect_msg = "Biztos vagy benne, hogy a `-n 5` jelzőt használtad?")
 )
-Ex().success_msg("Nice! With this technique, you can avoid your shell from blowing up if you want to have a look at larger text files.")
+Ex().success_msg("Szép munka! Ezzel a technikával elkerülheted, hogy a shelled összeomoljon, ha nagyobb szöveges fájlokat szeretnél megnézni.")
 ```
 
 ---
 
-## How can I list everything below a directory?
+## Hogyan listázhatok ki mindent egy könyvtár alatt?
 
 ```yaml
 type: ConsoleExercise
@@ -349,12 +343,12 @@ key: f830d46419
 xp: 100
 ```
 
-In order to see everything underneath a directory,
-no matter how deeply nested it is,
-you can give `ls` the flag `-R`
-(which means "recursive").
-If you use `ls -R` in your home directory,
-you will see something like this:
+Ahhoz, hogy egy könyvtár alatt mindent láss,
+bármilyen mélyen is legyen beágyazva,
+megadhatod az `ls` parancsnak a `-R` kapcsolót
+(ez azt jelenti: „rekurzív").
+Ha az `ls -R` parancsot futtatod a saját könyvtáradban,
+valami ilyesmit fogsz látni:
 
 ```
 backup          course.txt      people          seasonal
@@ -368,20 +362,20 @@ agarwal.txt
 autumn.csv      spring.csv      summer.csv      winter.csv
 ```
 
-This shows every file and directory in the current level,
-then everything in each sub-directory,
-and so on.
+Ez megmutatja az aktuális szint minden fájlját és könyvtárát,
+aztán az egyes alkönyvtárak tartalmát,
+és így tovább.
 
 `@instructions`
-To help you know what is what,
-`ls` has another flag `-F` that prints a `/` after the name of every directory
-and a `*` after the name of every runnable program.
-Run `ls` with the two flags, `-R` and `-F`, and the absolute path to your home directory
-to see everything it contains.
-(The order of the flags doesn't matter, but the directory name must come last.)
+Hogy könnyebben eligazodj abban, mi micsoda,
+az `ls` parancsnak van egy másik kapcsolója is, a `-F`, amely minden könyvtár neve után kiír egy `/` jelet,
+és minden futtatható program neve után egy `*` jelet.
+Futtasd az `ls` parancsot a két kapcsolóval, a `-R` és a `-F` kapcsolóval, valamint a saját könyvtárad teljes elérési útjával,
+hogy lásd mindazt, amit tartalmaz.
+(A kapcsolók sorrendje nem számít, de a könyvtár nevének a végén kell állnia.)
 
 `@hint`
-Your home directory can be specified using `~` or `.` or its absolute path.
+A saját könyvtáradat megadhatod a `~` jellel, a `.` jellel vagy a teljes elérési útjával.
 
 `@pre_exercise_code`
 ```{python}
@@ -396,15 +390,15 @@ ls -R -F /home/repl
 `@sct`
 ```{python}
 Ex().check_or(
-  has_expr_output(incorrect_msg='Use either `ls -R -F` or `ls -F -R` and the path `/home/repl`.'),
-  has_expr_output(expr = "ls -R -F .", incorrect_msg='Use either `ls -R -F` or `ls -F -R` and the path `/home/repl`.')
+  has_expr_output(incorrect_msg='Használja a `ls -R -F` vagy a `ls -F -R` parancsot a `/home/repl` elérési úttal.'),
+  has_expr_output(expr = "ls -R -F .", incorrect_msg='Használja a `ls -R -F` vagy a `ls -F -R` parancsot a `/home/repl` elérési úttal.')
 )
-Ex().success_msg("That's a pretty neat overview, isn't it?")
+Ex().success_msg("Ez egy remek áttekintés, nem igaz?")
 ```
 
 ---
 
-## How can I get help for a command?
+## Hogyan kaphatok segítséget egy paranccsal kapcsolatban?
 
 ```yaml
 type: BulletConsoleExercise
@@ -412,11 +406,10 @@ key: 7b90b8a7cd
 xp: 100
 ```
 
-To find out what commands do,
-people used to use the `man` command
-(short for "manual").
-For example,
-the command `man head` brings up this information:
+Régen az emberek a `man` paranccsal (a „manual", azaz kézikönyv rövidítése) tudták meg,
+hogy az egyes parancsok mit csinálnak.
+Például
+a `man head` parancs a következő információt jeleníti meg:
 
 ```
 HEAD(1)               BSD General Commands Manual              HEAD(1)
@@ -440,24 +433,24 @@ SEE ALSO
      tail(1)
 ```
 
-`man` automatically invokes `less`,
-so you may need to press spacebar to page through the information
-and `:q` to quit.
+A `man` automatikusan meghívja a `less` parancsot,
+ezért előfordulhat, hogy a szóközzel kell lapoznod az információk között,
+a kilépéshez pedig a `:q` parancsot kell használnod.
 
-The one-line description under `NAME` tells you briefly what the command does,
-and the summary under `SYNOPSIS` lists all the flags it understands.
-Anything that is optional is shown in square brackets `[...]`,
-either/or alternatives are separated by `|`,
-and things that can be repeated are shown by `...`,
-so `head`'s manual page is telling you that you can *either* give a line count with `-n`
-or a byte count with `-c`,
-and that you can give it any number of filenames.
+A `NAME` alatti egysoros leírás röviden elmagyarázza, mit csinál a parancs,
+a `SYNOPSIS` alatti összefoglaló pedig felsorolja az összes kapcsolót, amit a parancs ismer.
+A szögletes zárójelben `[...]` szereplő részek opcionálisak,
+a `|` jel a vagylagos lehetőségeket választja el egymástól,
+az ismételhető elemeket pedig `...` jelzi,
+így a `head` kézikönyvoldala azt mondja neked, hogy *vagy* a `-n` kapcsolóval adhatsz meg sorok számát,
+*vagy* a `-c` kapcsolóval bájtok számát,
+és tetszőleges számú fájlnevet megadhatsz neki.
 
-The problem with the Unix manual is that you have to know what you're looking for.
-If you don't,
-you can search [Stack Overflow](https://stackoverflow.com/),
-ask a question on DataCamp's Slack channels,
-or look at the `SEE ALSO` sections of the commands you already know.
+A Unix kézikönyvvel az a baj, hogy tudnod kell, mit keresel.
+Ha nem tudod,
+kereshetsz a [Stack Overflow-n](https://stackoverflow.com/),
+kérdezhetsz a DataCamp Slack-csatornáin,
+vagy megnézheted a már ismert parancsok `SEE ALSO` részét.
 
 `@pre_exercise_code`
 ```{python}
@@ -473,12 +466,12 @@ xp: 50
 ```
 
 `@instructions`
-Read the manual page for the `tail` command to find out
-what putting a `+` sign in front of the number used with the `-n` flag does.
-(Remember to press spacebar to page down and/or type `q` to quit.)
+Olvasd el a `tail` parancs kézikönyvoldalát, hogy megtudd,
+mit csinál, ha a `-n` kapcsolóval megadott szám elé egy `+` jelet teszel.
+(Ne feledd, hogy a lapozáshoz a szóközt, a kilépéshez pedig a `q` billentyűt kell használnod.)
 
 `@hint`
-Remember: `man` is short for "manual".
+Ne feledd: a `man` a „manual" (kézikönyv) rövidítése.
 
 `@solution`
 ```{shell}
@@ -489,8 +482,7 @@ man tail | cat
 
 `@sct`
 ```{python}
-Ex().has_code(r'\s*man\s+tail.*', incorrect_msg='Use `man` and the command name.')
-
+Ex().has_code(r'\s*man\s+tail.*', incorrect_msg='Használja a `man` parancsot és a parancs nevét.')
 ```
 
 ***
@@ -502,10 +494,10 @@ xp: 50
 ```
 
 `@instructions`
-Use `tail` with the flag `-n +7` to display all *but* the first six lines of `seasonal/spring.csv`.
+Használd a `tail` parancsot a `-n +7` kapcsolóval, hogy megjelenítsd a `seasonal/spring.csv` fájl összes sorát, az első hat *kivételével*.
 
 `@hint`
-Use a plus sign '+' in front of the number of lines you want displayed.
+Tegyél egy plusz jelet (+) a megjelenítendő sorok száma elé.
 
 `@solution`
 ```{shell}
@@ -517,15 +509,14 @@ tail -n +7 seasonal/spring.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_output('2017-09-07,molar', incorrect_msg="Are you calling `tail` on `seasonal/spring.csv`?"),
-    has_expr_output(strict=True, incorrect_msg="Are you share you used the flag `-n +7`?")
+    has_output('2017-09-07,molar', incorrect_msg="A `tail` parancsot hívja a `seasonal/spring.csv` fájlon?"),
+    has_expr_output(strict=True, incorrect_msg="Biztos benne, hogy a `-n +7` kapcsolót használta?")
 )
-
 ```
 
 ---
 
-## How can I select columns from a file?
+## Hogyan válassz ki oszlopokat egy fájlból?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -533,35 +524,35 @@ key: 925e9d645a
 xp: 50
 ```
 
-`head` and `tail` let you select rows from a text file.
-If you want to select columns,
-you can use the command `cut`.
-It has several options (use `man cut` to explore them),
-but the most common is something like:
+A `head` és a `tail` paranccsal sorokat választhatsz ki egy szöveges fájlból.
+Ha oszlopokat szeretnél kiválasztani,
+használhatod a `cut` parancsot.
+Ennek több kapcsolója is van (ezeket a `man cut` paranccsal nézheted meg),
+de a leggyakrabban használt valahogy így néz ki:
 
 ```{shell}
 cut -f 2-5,8 -d , values.csv
 ```
 
-which means
-"select columns 2 through 5 and columns 8,
-using comma as the separator".
-`cut` uses `-f` (meaning "fields") to specify columns
-and `-d` (meaning "delimiter") to specify the separator.
-You need to specify the latter because some files may use spaces, tabs, or colons to separate columns.
+Ez azt jelenti:
+„válaszd ki a 2–5. és a 8. oszlopot,
+vesszőt használva elválasztóként".
+A `cut` a `-f` kapcsolót (jelentése: „fields", azaz mezők) használja az oszlopok megadására,
+az elválasztó megadására pedig a `-d` kapcsolót (jelentése: „delimiter").
+Ezt azért kell megadnod, mert előfordulhat, hogy egyes fájlokban szóköz, tabulátor vagy kettőspont választja el az oszlopokat.
 
 <hr>
 
-What command will select the first column (containing dates) from the  file `spring.csv`?
+Melyik paranccsal választható ki az első oszlop (amely a dátumokat tartalmazza) a `spring.csv` fájlból?
 
 `@possible_answers`
 - `cut -d , -f 1 seasonal/spring.csv`
 - `cut -d, -f1 seasonal/spring.csv`
-- Either of the above.
-- Neither of the above, because `-f` must come before `-d`.
+- Bármelyik a fentiek közül.
+- Egyik sem a fentiek közül, mert a `-f`-nek a `-d` előtt kell állnia.
 
 `@hint`
-The order of the flags doesn't matter.
+A kapcsolók sorrendje nem számít.
 
 `@pre_exercise_code`
 ```{python}
@@ -570,12 +561,12 @@ The order of the flags doesn't matter.
 
 `@sct`
 ```{python}
-Ex().has_chosen(3, ['Yes, but that is not all', 'Yes, but that is not all', 'Correct! Adding a space after the flag is good style, but not compulsory.', 'No, flag order doesn\'t matter'])
+Ex().has_chosen(3, ['Igen, de ez nem minden', 'Igen, de ez nem minden', 'Helyes! A szóköz hozzáadása a jelző után jó stílus, de nem kötelező.', 'Nem, a jelzők sorrendje nem számít'])
 ```
 
 ---
 
-## What can't cut do?
+## Mire nem képes a `cut`?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -583,10 +574,9 @@ key: b9bb10ae87
 xp: 50
 ```
 
-`cut` is a simple-minded command.
-In particular,
-it doesn't understand quoted strings.
-If, for example, your file is:
+A `cut` egy meglehetősen egyszerű parancs.
+Különösen nem érti az idézőjelek közé tett szövegeket.
+Ha például a fájlod így néz ki:
 
 ```
 Name,Age
@@ -594,13 +584,13 @@ Name,Age
 "Sharma,Rupinder",26
 ```
 
-then:
+akkor a:
 
 ```{shell}
 cut -f 2 -d , everyone.csv
 ```
 
-will produce:
+a következőt fogja eredményezni:
 
 ```
 Age
@@ -608,27 +598,27 @@ Ranjit"
 Rupinder"
 ```
 
-rather than everyone's age,
-because it will think the comma between last and first names is a column separator.
+ahelyett, hogy mindenki életkorát adná vissza,
+mert a vezeték- és keresztnév közötti vesszőt oszlopelválasztónak fogja tekinteni.
 
 <hr>
 
-What is the output of `cut -d : -f 2-4` on the line:
+Mi lesz a `cut -d : -f 2-4` kimenete a következő soron:
 
 ```
 first:second:third:
 ```
 
-(Note the trailing colon.)
+(Figyeld meg a záró kettőspontot.)
 
 `@possible_answers`
 - `second`
 - `second:third`
 - `second:third:`
-- None of the above, because there aren't four fields.
+- Egyik sem a fentiek közül, mert nincs négy mező.
 
 `@hint`
-Pay attention to the trailing colon.
+Figyelj a záró kettőspontra.
 
 `@pre_exercise_code`
 ```{python}
@@ -637,12 +627,12 @@ Pay attention to the trailing colon.
 
 `@sct`
 ```{python}
-Ex().has_chosen(3, ['No, there is more.', 'No, there is more.', 'Correct! The trailing colon creates an empty fourth field.', 'No, `cut` does the best it can.'])
+Ex().has_chosen(3, ['Nem, van még.', 'Nem, van még.', 'Helyes! A záró kettőspont egy üres negyedik mezőt hoz létre.', 'Nem, a `cut` a legjobbat teszi, amit tud.'])
 ```
 
 ---
 
-## How can I repeat commands?
+## Hogyan ismételhetek meg parancsokat?
 
 ```yaml
 type: TabConsoleExercise
@@ -650,19 +640,19 @@ key: 32c0d30049
 xp: 100
 ```
 
-One of the biggest advantages of using the shell is that
-it makes it easy for you to do things over again.
-If you run some commands,
-you can then press the up-arrow key to cycle back through them.
-You can also use the left and right arrow keys and the delete key to edit them.
-Pressing return will then run the modified command.
+A shell használatának egyik legnagyobb előnye,
+hogy könnyedén megismételhetsz vele korábbi műveleteket.
+Ha lefuttattál pár parancsot,
+az előre nyíl billentyűvel visszalépkedhetsz közöttük.
+A bal és jobb nyilakkal, valamint a delete billentyűvel szerkesztheted is őket.
+Az enter lenyomásával pedig lefuttathatod a módosított parancsot.
 
-Even better, `history` will print a list of commands you have run recently.
-Each one is preceded by a serial number to make it easy to re-run particular commands:
-just type `!55` to re-run the 55th command in your history (if you have that many).
-You can also re-run a command by typing an exclamation mark followed by the command's name,
-such as `!head` or `!cut`,
-which will re-run the most recent use of that command.
+Ami még jobb: a `history` kiírja a legutóbb futtatott parancsok listáját.
+Mindegyik előtt egy sorszám áll, így könnyen újrafuttathatsz egy adott parancsot:
+égyszerűen írd be, hogy `!55`, és ez újra lefuttatja az előzményeid 55. parancsát (ha van ennyi parancsod).
+Egy parancsot a neve elé írt felkiáltójellel is újrafuttathatsz,
+például `!head` vagy `!cut` formában,
+ami az adott parancs legutóbbi használatát futtatja le újra.
 
 `@pre_exercise_code`
 ```{python}
@@ -678,10 +668,10 @@ xp: 20
 ```
 
 `@instructions`
-Run `head summer.csv` in your home directory (which should fail).
+Futtasd le a `head summer.csv` parancsot a saját könyvtáradban (ennek hibát kell adnia).
 
 `@hint`
-Tab completion won't work if there isn't a matching filename.
+A tab-kiegészítés nem fog működni, ha nincs hozzá illeszkedő fájlnév.
 
 `@solution`
 ```{shell}
@@ -693,9 +683,8 @@ head summer.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_code(r'\s*head\s+summer.csv\s*', incorrect_msg="Use `head` and a filename, `summer.csv`. Don't worry if it fails. It should.")
+    has_code(r'\s*head\s+summer.csv\s*', incorrect_msg="Használja a `head` parancsot és a `summer.csv` fájlnevet. Ne aggódjon, ha hibát jelez. Ennek így kell lennie.")
 )
-
 ```
 
 ***
@@ -707,10 +696,10 @@ xp: 20
 ```
 
 `@instructions`
-Change directory to `seasonal`.
+Válts át a `seasonal` könyvtárba.
 
 `@hint`
-Remember that `cd` stands for "change directory".
+Ne feledd, hogy a `cd` a „change directory" (könyvtárváltás) rövidítése.
 
 `@solution`
 ```{shell}
@@ -722,9 +711,8 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Ha az aktuális munkakönyvtára (amelyet a `pwd` paranccsal tudhat meg) a `/home/repl`, akkor a `seasonal` mappába a `cd seasonal` paranccsal léphet át.")
 )
-
 ```
 
 ***
@@ -736,10 +724,10 @@ xp: 20
 ```
 
 `@instructions`
-Re-run the `head` command with `!head`.
+Futtasd le újra a `head` parancsot a `!head` beírásával.
 
 `@hint`
-Do not type any spaces between `!` and what follows.
+Ne hagyj szóközt a `!` és az utána következő rész között.
 
 `@solution`
 ```{shell}
@@ -755,11 +743,10 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_or(
         has_expr_output(expr = 'head summer.csv',
-                        incorrect_msg='Use `!head` to repeat the `head` command.'),
+                        incorrect_msg='Használja a `!head` parancsot a `head` parancs megismétlésére.'),
         has_code('!head')
     )
 )
-
 ```
 
 ***
@@ -771,10 +758,10 @@ xp: 20
 ```
 
 `@instructions`
-Use `history` to look at what you have done.
+Nézd meg a `history` paranccsal, hogy mit csináltál eddig.
 
 `@hint`
-Notice that `history` shows the most recent commands last, so that they are left on your screen when it finishes running.
+Figyeld meg, hogy a `history` a legutóbbi parancsokat íja ki utoljára, így azok maradnak a képernyőn a lefutás után.
 
 `@solution`
 ```{shell}
@@ -784,8 +771,7 @@ history
 
 `@sct`
 ```{python}
-Ex().has_code(r'history', incorrect_msg='Use `history` without flags to get a list of previous commands.')
-
+Ex().has_code(r'history', incorrect_msg='A korábbi parancsok listájának lekéréséhez használja a `history` parancsot jelzők nélkül.')
 ```
 
 ***
@@ -797,10 +783,10 @@ xp: 20
 ```
 
 `@instructions`
-Re-run `head` again using `!` followed by a command number.
+Futtasd le újra a `head` parancsot a `!` jel és egy parancsszám beírásával.
 
 `@hint`
-Do *not* type any spaces between `!` and what follows.
+Ne hagyj szóközt a `!` és az utána következő rész között.
 
 `@solution`
 ```{shell}
@@ -816,7 +802,7 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_or(
         has_expr_output(expr = 'head summer.csv',
-                        incorrect_msg='Have you used `!<a_number>` to rerun the last `head` from the history?'),
+                        incorrect_msg='Használta a `!<a_number>` parancsot az előzmények utolsó `head` parancsának újrafuttatásához?'),
         # The head cmd should appear twice, at positions 1 and 3, though this will change 
         # if the student typed a wrong answer.
         # Since we're also checking output, this should be niche enough to ignore.
@@ -824,13 +810,12 @@ Ex().multi(
         has_code(r'!1') 
     )
 )
-Ex().success_msg("Well done! To the next one!")
-
+Ex().success_msg("Szép munka! Lássuk a következőt!")
 ```
 
 ---
 
-## How can I select lines containing specific values?
+## Hogyan válassz ki bizonyos értékeket tartalmazó sorokat?
 
 ```yaml
 type: BulletConsoleExercise
@@ -838,26 +823,26 @@ key: adf1516acf
 xp: 100
 ```
 
-`head` and `tail` select rows,
-`cut` selects columns,
-and `grep` selects lines according to what they contain.
-In its simplest form,
-`grep` takes a piece of text followed by one or more filenames
-and prints all of the lines in those files that contain that text.
-For example,
-`grep bicuspid seasonal/winter.csv`
-prints lines from `winter.csv` that contain "bicuspid".
+A `head` és a `tail` sorokat választ ki,
+a `cut` oszlopokat választ ki,
+a `grep` pedig a tartalmuk alapján választ ki sorokat.
+A legegyszerűbb formájában
+a `grep` egy szövegrészletet kap meg, amelyet egy vagy több fájlnév követ,
+és kiírja azoknak a fájloknak a sorait, amelyek tartalmazzák ezt a szöveget.
+Például
+a `grep bicuspid seasonal/winter.csv`
+kiírja a `winter.csv` azon sorait, amelyek tartalmazzák a „bicuspid" szót.
 
-`grep` can search for patterns as well;
-we will explore those in the next course.
-What's more important right now is some of `grep`'s more common flags:
+A `grep` mintákra is tud keresni;
+ezeket a következő tanfolyamon fogjuk megismerni.
+Most fontosabb a `grep` néhány gyakori jelzője:
 
-- `-c`: print a count of matching lines rather than the lines themselves
-- `-h`: do *not* print the names of files when searching multiple files
-- `-i`: ignore case (e.g., treat "Regression" and "regression" as matches)
-- `-l`: print the names of files that contain matches, not the matches
-- `-n`: print line numbers for matching lines
-- `-v`: invert the match, i.e., only show lines that *don't* match
+- `-c`: a találatok számát írja ki a sorok helyett
+- `-h`: *nem* írja ki a fájlok nevét több fájlban való keresésnél
+- `-i`: figyelmen kívül hagyja a kis- és nagybetűket (pl. a „Regression" és a „regression" is találatnak számít)
+- `-l`: a találatokat tartalmazó fájlok nevét írja ki, nem magukat a találatokat
+- `-n`: kiírja a találatot tartalmazó sorok sorszámát
+- `-v`: megfordítja a keresést, azaz csak azokat a sorokat mutatja, amelyek *nem* felelnek meg a feltételnek
 
 `@pre_exercise_code`
 ```{python}
@@ -873,11 +858,11 @@ xp: 35
 ```
 
 `@instructions`
-Print the contents of all of the lines containing the word `molar` in `seasonal/autumn.csv`
-by running a single command while in your home directory. Don't use any flags.
+Írd ki a `seasonal/autumn.csv` fájl azon sorainak tartalmát, amelyek tartalmazzák a `molar` szót,
+egyetlen paranccsal, a saját mappádban állva. Ne használj jelzőket.
 
 `@hint`
-Use `grep` with the word you are searching for and the name of the file(s) to search in.
+Használd a `grep` parancsot a keresett szóval és a fájl(ok) nevével.
 
 `@solution`
 ```{shell}
@@ -892,13 +877,12 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("molar", incorrect_msg = "Did you search for `molar`?"),
-      has_code("seasonal/autumn.csv", incorrect_msg = "Did you search the `seasonal/autumn.csv` file?")
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("molar", incorrect_msg = "Rákeresett a `molar` kifejezésre?"),
+      has_code("seasonal/autumn.csv", incorrect_msg = "Átkereste a `seasonal/autumn.csv` fájlt?")
     )
   )
 )
-
 ```
 
 ***
@@ -910,8 +894,8 @@ xp: 35
 ```
 
 `@instructions`
-Invert the match to find all of the lines that *don't* contain the word `molar` in `seasonal/spring.csv`, and show their line numbers.
-Remember, it's considered good style to put all of the flags *before* other values like filenames or the search term "molar".
+Fordítsd meg a keresést, hogy megtaláld a `seasonal/spring.csv` azon sorait, amelyek *nem* tartalmazzák a `molar` szót, és jelenítsd meg a sorok számát is.
+Ne feledd, jó stílusnak számít, ha az összes jelzőt a fájlnevek vagy a keresett szó (jelen esetben a „molar") *elé* teszed.
 
 `@hint`
 
@@ -929,15 +913,14 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("-n", incorrect_msg = "Did you show line numbers with `-n`?"),
-      has_code("molar", incorrect_msg = "Did you search for `molar`?"),
-      has_code("seasonal/spring.csv", incorrect_msg = "Did you search the `seasonal/spring.csv` file?")
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("-v", incorrect_msg = "Megfordította a találatot a `-v` kapcsolóval?"),
+      has_code("-n", incorrect_msg = "Megjelenítette a sorszámokat a `-n` kapcsolóval?"),
+      has_code("molar", incorrect_msg = "Rákeresett a `molar` kifejezésre?"),
+      has_code("seasonal/spring.csv", incorrect_msg = "A `seasonal/spring.csv` fájlban keresett?")
     )
   )
 )
-
 ```
 
 ***
@@ -949,11 +932,11 @@ xp: 30
 ```
 
 `@instructions`
-Count how many lines contain the word `incisor` in `autumn.csv` and `winter.csv` combined.
-(Again, run a single command from your home directory.)
+Számold meg, hány sor tartalmazza az `incisor` szót az `autumn.csv` és a `winter.csv` fájlokban összesen.
+(Ezt is egyetlen paranccsal futtasd, a saját mappádban állva.)
 
 `@hint`
-Remember to use `-c` with `grep` to count lines.
+Ne feledd, a sorok megszámolásához a `-c` jelzőt kell használnod a `grep`-pel.
 
 `@solution`
 ```{shell}
@@ -968,20 +951,19 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-c", incorrect_msg = "Did you get counts with `-c`?"),
-      has_code("incisor", incorrect_msg = "Did you search for `incisor`?"),
-      has_code("seasonal/autumn.csv", incorrect_msg = "Did you search the `seasonal/autumn.csv` file?"),
-      has_code("seasonal/winter.csv", incorrect_msg = "Did you search the `seasonal/winter.csv` file?")
+      has_code("grep", incorrect_msg = "Meghívta a `grep` parancsot?"),
+      has_code("-c", incorrect_msg = "Lekérte a számokat a `-c` kapcsolóval?"),
+      has_code("incisor", incorrect_msg = "Rákeresett az `incisor` kifejezésre?"),
+      has_code("seasonal/autumn.csv", incorrect_msg = "Átkereste a `seasonal/autumn.csv` fájlt?"),
+      has_code("seasonal/winter.csv", incorrect_msg = "Átkereste a `seasonal/winter.csv` fájlt?")
     )
   )
 )
-
 ```
 
 ---
 
-## Why isn't it always safe to treat data as text?
+## Miért nem mindig biztonságos szövegként kezelni az adatokat?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -989,24 +971,23 @@ key: 11914639fc
 xp: 50
 ```
 
-The `SEE ALSO` section of the manual page for `cut` refers to a command called `paste`
-that can be used to combine data files instead of cutting them up.
+A `cut` kézikönyvoldalának `SEE ALSO` szakasza egy `paste` nevű parancsra hivatkozik,
+amellyel az adatfájlokat össze lehet fűzni, nem csak feldarabolni.
 
 <hr>
 
-Read the manual page for `paste`,
-and then run `paste` to combine the autumn and winter data files in a single table
-using a comma as a separator.
-What's wrong with the output from a data analysis point of view?
+Olvasd el a `paste` kézikönyvoldalát,
+majd futtasd le a `paste` parancsot, hogy vesszőt elválasztóként használva egyetlen táblázatba fűzd össze az őszi és téli adatfájlokat.
+Mi a probléma az eredménnyel adatelemzési szempontból?
 
 `@possible_answers`
-- The column headers are repeated.
-- The last few rows have the wrong number of columns.
-- Some of the data from `winter.csv` is missing.
+- Az oszlopfejlécek ismétlődnek.
+- Az utolsó néhány sorban nem megfelelő számú oszlop van.
+- A `winter.csv` fájl néhány adata hiányzik.
 
 `@hint`
-If you `cut` the output of `paste` using commas as a separator,
-would it produce the right answer?
+Ha vesszőt használva elválasztóként `cut`-tal dolgoznád fel a `paste` kimenetét,
+helyes választ kapnál?
 
 `@pre_exercise_code`
 ```{python}
@@ -1015,8 +996,8 @@ would it produce the right answer?
 
 `@sct`
 ```{python}
-err1 = 'True, but it is not necessarily an error.'
-correct2 = 'Correct: joining the lines with columns creates only one empty column at the start, not two.'
-err3 = 'No, all of the winter data is there.'
+err1 = 'Igaz, de ez nem feltétlenül hiba.'
+correct2 = 'Helyes: a sorok oszlopokkal való összefűzése csak egy üres oszlopot hoz létre az elején, nem kettőt.'
+err3 = 'Nem, az összes téli adat megtalálható.'
 Ex().has_chosen(2, [err1, correct2, err3])
 ```

@@ -1,17 +1,17 @@
 ---
-title: Manipulating files and directories
+title: Fájlok és könyvtárak kezelése
 description: >-
-  This chapter is a brief introduction to the Unix shell. You'll learn why it is
-  still in use after almost 50 years, how it compares to the graphical tools you
-  may be more familiar with, how to move around in the shell, and how to create,
-  modify, and delete files and folders.
+  Ez a fejezet rövid bevezetést nyújt az Unix shellbe. Megtudhatod, miért
+  használják még mindig közel 50 év után is, hogyan viszonyul a talán számodra
+  ismerősebb grafikus eszközökhöz, hogyan mozoghatsz benne, és hogyan hozhatsz
+  létre, módosíthatsz és törölhetsz fájlokat és mappákat.
 free_preview: true
 lessons:
   - nb_of_exercises: 12
-    title: How does the shell compare to a desktop interface?
+    title: Hogyan viszonyul a shell az asztali felülethez?
 ---
 
-## How does the shell compare to a desktop interface?
+## Miben különbözik a shell az asztali felülettől?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -19,51 +19,49 @@ key: badd717ea4
 xp: 50
 ```
 
-An operating system like Windows, Linux, or Mac OS is a special kind of program.
-It controls the computer's processor, hard drive, and network connection,
-but its most important job is to run other programs.
+Egy olyan operációs rendszer, mint a Windows, a Linux vagy a Mac OS, egy speciális program.
+A számítógép processzorát, merevlemezét és hálózati kapcsolatát vezérli,
+de a legfontosabb feladata az, hogy más programokat futtasson.
 
-Since human beings aren't digital,
-they need an interface to interact with the operating system.
-The most common one these days is a graphical file explorer,
-which translates clicks and double-clicks into commands to open files and run programs.
-Before computers had graphical displays,
-though,
-people typed instructions into a program called a **command-line shell**.
-Each time a command is entered,
-the shell runs some other programs,
-prints their output in human-readable form,
-and then displays a *prompt* to signal that it's ready to accept the next command.
-(Its name comes from the notion that it's the "outer shell" of the computer.)
+Mivel az emberek nem digitálisak,
+szükségük van egy felületre, amellyel kapcsolatba léphetnek az operációs rendszerrel.
+Manapság a legelterjedtebb ilyen felület a grafikus fájlkezelő,
+amely a kattintásokat és dupla kattintásokat fájlok megnyitására és programok futtatására vonatkozó parancsokká alakítja.
+Mielőtt a számítógépeknek grafikus kijelzőjük lett volna,
+az emberek egy **parancssori shell** nevű programba gépelték be az utasításaikat.
+Minden egyes parancs megadásakor
+a shell lefuttat néhány másik programot,
+emberi szem számára olvasható formában kiírja az eredményüket,
+majd megjelenít egy *promptot*, jelezve, hogy készen áll a következő parancs fogadására.
+(A neve onnan ered, hogy ez a számítógép „külső héjának" [angolul: shell] tekinthető.)
 
-Typing commands instead of clicking and dragging may seem clumsy at first,
-but as you will see,
-once you start spelling out what you want the computer to do,
-you can combine old commands to create new ones
-and automate repetitive operations
-with just a few keystrokes.
+Elsőre talán esetlennek tűnhet begépelni a parancsokat kattintás és húzás helyett,
+de ahogy látni fogod,
+ha egyszer elkezded pontosan megfogalmazni, mit szeretnél, hogy a számítógép tegyen,
+a régi parancsokat új parancsokká kombinálhatod,
+és néhány billentyűleütéssel automatizálhatod az ismétlődő műveleteket.
 
 <hr>
-What is the relationship between the graphical file explorer that most people use and the command-line shell?
+Milyen kapcsolat van a legtöbbek által használt grafikus fájlkezelő és a parancssori shell között?
 
 `@hint`
-Remember that a user can only interact with an operating system through a program.
+Ne feledd, hogy a felhasználó csak egy programon keresztül léphet kapcsolatba az operációs rendszerrel!
 
 `@possible_answers`
-- The file explorer lets you view and edit files, while the shell lets you run programs.
-- The file explorer is built on top of the shell.
-- The shell is part of the operating system, while the file explorer is separate.
-- [They are both interfaces for issuing commands to the operating system.]
+- A fájlkezelővel fájlokat tekinthetsz meg és szerkeszthetsz, a shell pedig programok futtatására szolgál.
+- A fájlkezelő a shellre épül.
+- A shell az operációs rendszer része, míg a fájlkezelő különálló program.
+- [Mindkettő felület az operációs rendszernek szóló parancsok kiadására.]
 
 `@feedback`
-- Both allow you to view and edit files and run programs.
-- Graphical file explorers and the shell both call the same underlying operating system functions.
-- The shell and the file explorer are both programs that translate user commands (typed or clicked) into calls to the operating system.
-- Correct! Both take the user's commands (whether typed or clicked) and send them to the operating system.
+- Mindkettő lehetővé teszi, hogy fájlokat tekints meg és szerkessz, illetve programokat futtass.
+- A grafikus fájlkezelők és a shell egyaránt ugyanazokat az operációs rendszer szintű függvényeket hívják meg a háttérben.
+- A shell és a fájlkezelő is olyan programok, amelyek a felhasználói parancsokat (begépelve vagy kattintással megadva) az operációs rendszernek szóló hívásokká alakítják.
+- Helyes! Mindkettő fogadja a felhasználó parancsait (akár begépelve, akár kattintással adta meg őket), és továbbítja azokat az operációs rendszernek.
 
 ---
 
-## Where am I?
+## Hol vagyok?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -71,22 +69,22 @@ key: 7c1481dbd3
 xp: 50
 ```
 
-The **filesystem** manages files and directories (or folders).
-Each is identified by an **absolute path**
-that shows how to reach it from the filesystem's **root directory**:
-`/home/repl` is the directory `repl` in the directory `home`,
-while `/home/repl/course.txt` is a file `course.txt` in that directory,
-and `/` on its own is the root directory.
+A **fájlrendszer** kezeli a fájlokat és könyvtárakat (vagyis mappákat).
+Mindegyiket egy **abszolút elérési út** azonosítja,
+ami megmutatja, hogyan jutsz el oda a fájlrendszer **gyökérkönyvtárából**:
+a `/home/repl` a `home` könyvtáron belüli `repl` könyvtárat jelöli,
+a `/home/repl/course.txt` pedig egy `course.txt` nevű fájlt ebben a könyvtárban,
+míg az önmagában álló `/` a gyökérkönyvtárat jelenti.
 
-To find out where you are in the filesystem,
-run the command `pwd`
-(short for "**p**rint **w**orking **d**irectory").
-This prints the absolute path of your **current working directory**,
-which is where the shell runs commands and looks for files by default.
+Ha meg szeretnéd tudni, hol tartózkodsz a fájlrendszerben,
+futtasd a `pwd` parancsot
+(a „**p**rint **w**orking **d**irectory" rövidítése).
+Ez kiírja az aktuális munkakönyvtárad abszolút elérési útját,
+vagyis azt a helyet, ahol a shell alapértelmezetten futtatja a parancsokat, és keresi a fájlokat.
 
 <hr>
-Run `pwd`.
-Where are you right now?
+Futtasd a `pwd` parancsot!
+Hol tartózkodsz most?
 
 `@possible_answers`
 - `/home`
@@ -94,7 +92,7 @@ Where are you right now?
 - `/home/repl`
 
 `@hint`
-Unix systems typically place all users' home directories underneath `/home`.
+A Unix-rendszerek jellemzően a felhasználók saját könyvtárait a `/home` alá helyezik.
 
 `@pre_exercise_code`
 ```{python}
@@ -103,15 +101,15 @@ Unix systems typically place all users' home directories underneath `/home`.
 
 `@sct`
 ```{python}
-err = "That is not the correct path."
-correct = "Correct - you are in `/home/repl`."
+err = "Ez nem a helyes elérési út."
+correct = "Helyes - Ön a `/home/repl` könyvtárban van."
 
 Ex().has_chosen(3, [err, err, correct])
 ```
 
 ---
 
-## How can I identify files and directories?
+## Hogyan tudom azonosítani a fájlokat és könyvtárakat?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -119,24 +117,24 @@ key: f5b0499835
 xp: 50
 ```
 
-`pwd` tells you where you are.
-To find out what's there,
-type `ls` (which is short for "**l**i**s**ting") and press the enter key.
-On its own,
-`ls` lists the contents of your current directory
-(the one displayed by `pwd`).
-If you add the names of some files,
-`ls` will list them,
-and if you add the names of directories,
-it will list their contents.
-For example,
-`ls /home/repl` shows you what's in your starting directory
-(usually called your **home directory**).
+A `pwd` megmutatja, hol vagy éppen.
+Ahhoz, hogy megtudd, mi van ott,
+írd be az `ls` parancsot (ami a „**l**i**s**ting", azaz listázás rövidítése), majd nyomd meg az entert.
+Önmagában
+az `ls` kilistázza az aktuális könyvtárad tartalmát
+(amelyet a `pwd` mutat).
+Ha hozzáadsz néhány fájlnevet,
+az `ls` kilistázza őket,
+ha pedig könyvtárneveket adsz hozzá,
+akkor azok tartalmát listázza ki.
+Például
+az `ls /home/repl` megmutatja, mi van a kiinduló könyvtáradban
+(amelyet általában **saját könyvtárnak** hívnak).
 
 <hr>
-Use `ls` with an appropriate argument to list the files in the directory `/home/repl/seasonal`
-(which holds information on dental surgeries by date, broken down by season).
-Which of these files is *not* in that directory?
+Használd az `ls` parancsot a megfelelő argumentummal, hogy kilistázd a `/home/repl/seasonal` könyvtár fájljait
+(amely a fogászati műtétek adatait tartalmazza dátum szerint, évszakokra bontva).
+Melyik fájl *nincs* ebben a könyvtárban?
 
 `@possible_answers`
 - `autumn.csv`
@@ -145,7 +143,7 @@ Which of these files is *not* in that directory?
 - `winter.csv`
 
 `@hint`
-If you give `ls` a path, it shows what's in that path.
+Ha megadsz egy elérési utat az `ls` parancsnak, megmutatja, mi van abban az elérési útban.
 
 `@pre_exercise_code`
 ```{python}
@@ -154,15 +152,15 @@ If you give `ls` a path, it shows what's in that path.
 
 `@sct`
 ```{python}
-err = "That file is in the `seasonal` directory."
-correct = "Correct - that file is *not* in the `seasonal` directory."
+err = "Az a fájl a `seasonal` könyvtárban található."
+correct = "Helyes - az a fájl *nem* a `seasonal` könyvtárban található."
 
 Ex().has_chosen(2, [err, correct, err, err])
 ```
 
 ---
 
-## How else can I identify files and directories?
+## Hogyan azonosíthatok még fájlokat és könyvtárakat?
 
 ```yaml
 type: BulletConsoleExercise
@@ -170,13 +168,13 @@ key: a766184b59
 xp: 100
 ```
 
-An absolute path is like a latitude and longitude: it has the same value no matter where you are. A **relative path**, on the other hand, specifies a location starting from where you are: it's like saying "20 kilometers north".
+Az abszolút elérési út olyan, mint egy szélességi és hosszúsági koordináta: mindig ugyanazt jelenti, bárhol is vagy éppen. A **relatív elérési út** ezzel szemben onnan indulva ad meg egy helyet, ahol éppen vagy: olyan, mintha azt mondanád, hogy „20 kilométerre északra".
 
-As examples:
-- If you are in the directory `/home/repl`, the **relative** path `seasonal` specifies the same directory as the **absolute** path `/home/repl/seasonal`. 
-- If you are in the directory `/home/repl/seasonal`, the **relative** path `winter.csv` specifies the same file as the **absolute** path `/home/repl/seasonal/winter.csv`.
+Példák:
+- Ha a `/home/repl` könyvtárban vagy, akkor a `seasonal` **relatív** elérési út ugyanazt a könyvtárat jelöli, mint a `/home/repl/seasonal` **abszolút** elérési út.
+- Ha a `/home/repl/seasonal` könyvtárban vagy, akkor a `winter.csv` **relatív** elérési út ugyanazt a fájlt jelöli, mint a `/home/repl/seasonal/winter.csv` **abszolút** elérési út.
 
-The shell decides if a path is absolute or relative by looking at its first character: If it begins with `/`, it is absolute. If it *does not* begin with `/`, it is relative.
+A shell az elérési út első karaktere alapján dönti el, hogy az adott útvonal abszolút vagy relatív: ha `/`-rel kezdődik, akkor abszolút. Ha *nem* `/`-rel kezdődik, akkor relatív.
 
 `@pre_exercise_code`
 ```{python}
@@ -192,12 +190,12 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`. Use `ls` with a **relative path** to list the file that has an absolute path of `/home/repl/course.txt` (and only that file).
+A `/home/repl` könyvtárban vagy. Használd az `ls` parancsot egy **relatív elérési úttal**, hogy kilistázd azt a fájlt, amelynek abszolút elérési útja `/home/repl/course.txt` (és csak ezt a fájlt).
 
 `@hint`
-You can often construct the relative path to a file or directory below your current location
-by subtracting the absolute path of your current location
-from the absolute path of the thing you want.
+A jelenlegi helyed alatt lévő fájlhoz vagy könyvtárhoz gyakran úgy tudod megadni a relatív elérési utat,
+hogy a jelenlegi helyed abszolút elérési útját
+levonod a keresett elem abszolút elérési útjából.
 
 `@solution`
 ```{shell}
@@ -209,13 +207,12 @@ ls course.txt
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), # to prevent `echo "course.txt"`
+    has_code("ls", incorrect_msg = "Nem hívta meg az `ls` parancsot a fájllista előállításához."), # to prevent `echo "course.txt"`
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +course.txt", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/course.txt`.")
+      has_code("ls +course.txt", incorrect_msg = "A parancsa nem a megfelelő fájllistát állította elő. Használja az `ls` parancsot, utána a `/home/repl/course.txt` relatív elérési útjával.")
     )
 )
-
 ```
 
 ***
@@ -227,12 +224,12 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Use `ls` with a **relative** path
-to list the file `/home/repl/seasonal/summer.csv` (and only that file).
+A `/home/repl` könyvtárban vagy.
+Használd az `ls` parancsot egy **relatív** elérési úttal,
+hogy kilistázd a `/home/repl/seasonal/summer.csv` fájlt (és csak ezt a fájlt).
 
 `@hint`
-Relative paths do *not* start with a leading '/'.
+A relatív elérési utak *nem* kezdődnek perjellel ('/').
 
 `@solution`
 ```{shell}
@@ -244,10 +241,10 @@ ls seasonal/summer.csv
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), 
+    has_code("ls", incorrect_msg = "Nem az `ls` paranccsal hívta meg a fájllista létrehozását."), 
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +seasonal/summer.csv", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/seasonal/summer.csv`.")
+      has_code("ls +seasonal/summer.csv", incorrect_msg = "A parancsa nem a megfelelő fájllistát hozta létre. Használja az `ls` parancsot, majd a `/home/repl/seasonal/summer.csv` relatív elérési útját.")
     )
 )
 ```
@@ -261,12 +258,12 @@ xp: 30
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Use `ls` with a **relative** path
-to list the contents of the directory `/home/repl/people`.
+A `/home/repl` könyvtárban vagy.
+Használd az `ls` parancsot egy **relatív** elérési úttal,
+hogy kilistázd a `/home/repl/people` könyvtár tartalmát.
 
 `@hint`
-Relative paths do not start with a leading '/'.
+A relatív elérési utak nem kezdődnek perjellel ('/').
 
 `@solution`
 ```{shell}
@@ -278,19 +275,18 @@ ls people
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), 
+    has_code("ls", incorrect_msg = "Nem hívta meg az `ls` parancsot a fájllista generálásához."), 
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +people", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/people`.")
+      has_code("ls +people", incorrect_msg = "A parancsa nem generálta a megfelelő fájllistát. Használja az `ls` parancsot egy relatív útvonallal a `/home/repl/people` könyvtárhoz.")
     )
 )
-Ex().success_msg("Well done. Now that you know about listing files and directories, let's see how you can move around the filesystem!")
-
+Ex().success_msg("Szép munka! Most, hogy már tudja, hogyan lehet fájlokat és könyvtárakat listázni, nézzük meg, hogyan lehet mozogni a fájlrendszerben!")
 ```
 
 ---
 
-## How can I move to another directory?
+## Hogyan léphetek át egy másik könyvtárba?
 
 ```yaml
 type: BulletConsoleExercise
@@ -298,17 +294,17 @@ key: dbdaec5610
 xp: 100
 ```
 
-Just as you can move around in a file browser by double-clicking on folders,
-you can move around in the filesystem using the command `cd`
-(which stands for "change directory").
+Ahogyan egy fájlböngészőben a mappákra duplán kattintva lehet mozogni,
+úgy a fájlrendszerben is lehet mozogni a `cd` paranccsal
+(ami a „change directory", azaz „könyvtárváltás" rövidítése).
 
-If you type `cd seasonal` and then type `pwd`,
-the shell will tell you that you are now in `/home/repl/seasonal`.
-If you then run `ls` on its own,
-it shows you the contents of `/home/repl/seasonal`,
-because that's where you are.
-If you want to get back to your home directory `/home/repl`,
-you can use the command `cd /home/repl`.
+Ha beírod, hogy `cd seasonal`, majd kiadod a `pwd` parancsot,
+a parancssor azt mutatja, hogy most a `/home/repl/seasonal` könyvtárban vagy.
+Ha ezután önmagában futtatod az `ls` parancsot,
+megjeleníti a `/home/repl/seasonal` tartalmát,
+hiszen éppen ott vagy.
+Ha vissza szeretnél térni a saját könyvtáradba, a `/home/repl` helyre,
+használhatod a `cd /home/repl` parancsot.
 
 `@pre_exercise_code`
 ```{python}
@@ -324,11 +320,11 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`/.
-Change directory to `/home/repl/seasonal` using a relative path.
+Jelenleg a `/home/repl`/ könyvtárban vagy.
+Válts át a `/home/repl/seasonal` könyvtárba relatív elérési út használatával.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that relative paths do not start with a leading '/'.
+Ne feledd, hogy a `cd` a „change directory" (könyvtárváltás) rövidítése, és hogy a relatív elérési utak nem kezdődnek perjellel ('/').
 
 `@solution`
 ```{shell}
@@ -340,9 +336,8 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Ha az aktuális munkakönyvtára (amit a `pwd` paranccsal tudhat meg) a `/home/repl`, akkor a `cd seasonal` paranccsal léphet a `seasonal` mappába.")
 )
-
 ```
 
 ***
@@ -354,10 +349,10 @@ xp: 35
 ```
 
 `@instructions`
-Use `pwd` to check that you're there.
+A `pwd` paranccsal ellenőrizd, hogy valóban ott vagy-e.
 
 `@hint`
-Remember to press "enter" or "return" after entering the command.
+Ne feledd, hogy a parancs begépelése után nyomd meg az „Enter" vagy „Return" billentyűt.
 
 `@solution`
 ```{shell}
@@ -374,7 +369,6 @@ Ex().multi(
       has_code('pwd')
     )
 )
-
 ```
 
 ***
@@ -386,10 +380,10 @@ xp: 30
 ```
 
 `@instructions`
-Use `ls` without any paths to see what's in that directory.
+Használd az `ls` parancsot elérési út nélkül, hogy megnézd, mi van abban a könyvtárban.
 
 `@hint`
-Remember to press "enter" or "return" after the command.
+Ne feledd, hogy a parancs után nyomd meg az „Enter" vagy „Return" billentyűt.
 
 `@solution`
 ```{shell}
@@ -403,17 +397,16 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_correct(
       has_expr_output(),
-      has_code('ls', incorrect_msg="Your command did not generate the correct output. Have you used `ls` with no paths to show the contents of the current directory?")
+      has_code('ls', incorrect_msg="A parancsa nem a megfelelő kimenetet generálta. Használta a `ls` parancsot elérési út nélkül, hogy megjelenítse az aktuális könyvtár tartalmát?")
     )
 )
 
-Ex().success_msg("Neat! This was about navigating down to subdirectories. What about moving up? Let's find out!")
-
+Ex().success_msg("Szép munka! Ez az almappákba való lenavigálásról szólt. Mi a helyzet a felfelé lépkedéssel? Nézzük meg!")
 ```
 
 ---
 
-## How can I move up a directory?
+## Hogyan léphetek feljebb egy könyvtárral?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -421,56 +414,56 @@ key: 09c717ef76
 xp: 50
 ```
 
-The **parent** of a directory is the directory above it.
-For example, `/home` is the parent of `/home/repl`,
-and `/home/repl` is the parent of `/home/repl/seasonal`.
-You can always give the absolute path of your parent directory to commands like `cd` and `ls`.
-More often,
-though,
-you will take advantage of the fact that the special path `..`
-(two dots with no spaces) means "the directory above the one I'm currently in".
-If you are in `/home/repl/seasonal`,
-then `cd ..` moves you up to `/home/repl`.
-If you use `cd ..` once again,
-it puts you in `/home`.
-One more `cd ..` puts you in the *root directory* `/`,
-which is the very top of the filesystem.
-(Remember to put a space between `cd` and `..` - it is a command and a path, not a single four-letter command.)
+Egy könyvtár **szülője** az a könyvtár, amely fölötte helyezkedik el.
+Például a `/home` a `/home/repl` szülője,
+a `/home/repl` pedig a `/home/repl/seasonal` szülője.
+A szülőkönyvtár abszolút útvonalát mindig megadhatod az olyan parancsoknak, mint a `cd` és az `ls`.
+Gyakrabban azonban
+azt a tényt fogod kihasználni,
+hogy a `..`
+speciális útvonal (két pont, szóköz nélkül) azt jelenti: „az aktuális könyvtár feletti könyvtár".
+Ha a `/home/repl/seasonal` könyvtárban vagy,
+az `cd ..` feljebb visz a `/home/repl` könyvtárba.
+Ha még egyszer kiadod az `cd ..` parancsot,
+az a `/home` könyvtárba visz.
+Egy újabb `cd ..` a *gyökérkönyvtárba* (`/`) visz,
+ami a fájlrendszer legteteje.
+(Ne feledd, hogy szóköz van a `cd` és a `..` között - ez egy parancs és egy útvonal, nem pedig egyetlen négybetűs parancs.)
 
-A single dot on its own, `.`, always means "the current directory",
-so `ls` on its own and `ls .` do the same thing,
-while `cd .` has no effect
-(because it moves you into the directory you're currently in).
+Egy önmagában álló pont, azaz `.`, mindig az „aktuális könyvtárat" jelenti,
+így az önmagában álló `ls` és az `ls .` ugyanazt csinálja,
+míg a `cd .` nem fejt ki hatást
+(mivel abba a könyvtárba visz, amelyben épp vagy).
 
-One final special path is `~` (the tilde character),
-which means "your home directory",
-such as `/home/repl`.
-No matter where you are,
-`ls ~` will always list the contents of your home directory,
-and `cd ~` will always take you home.
+Az utolsó speciális útvonal a `~` (tilde karakter),
+ami a „saját könyvtáradat" jelenti,
+például a `/home/repl` könyvtárat.
+Bárhol is vagy,
+az `ls ~` mindig a saját könyvtárad tartalmát listázza,
+a `cd ~` pedig mindig hazavisz.
 
 <hr>
-If you are in `/home/repl/seasonal`,
-where does `cd ~/../.` take you?
+Ha a `/home/repl/seasonal` könyvtárban vagy,
+hova visz az `cd ~/../.` parancs?
 
 `@hint`
-Trace the path one directory at a time.
+Kövesd végig az útvonalat könyvtáranként.
 
 `@possible_answers`
 - `/home/repl`
 - [`/home`]
 - `/home/repl/seasonal`
-- `/` (the root directory)
+- `/` (a gyökérkönyvtár)
 
 `@feedback`
-- No, but either `~` or `..` on its own would take you there.
-- Correct! The path means 'home directory', 'up a level', 'here'.
-- No, but `.` on its own would do that.
-- No, the final part of the path is `.` (meaning "here") rather than `..` (meaning "up").
+- Nem, de a `~` vagy a `..` önmagában odavinne.
+- Helyes! Az útvonal jelentése: „saját könyvtár", „egy szinttel feljebb", „itt".
+- Nem, de a `.` önmagában ezt tenné.
+- Nem, az útvonal utolsó része `.` (jelentése: „itt"), nem pedig `..` (jelentése: „feljebb").
 
 ---
 
-## How can I copy files?
+## Hogyan másolhatok fájlokat?
 
 ```yaml
 type: BulletConsoleExercise
@@ -478,28 +471,28 @@ key: 832de9e74c
 xp: 100
 ```
 
-You will often want to copy files,
-move them into other directories to organize them,
-or rename them.
-One command to do this is `cp`, which is short for "copy".
-If `original.txt` is an existing file,
-then:
+Gyakran lesz szükséged arra, hogy fájlokat másolj,
+más könyvtárakba helyezz át a rendszerezés érdekében,
+vagy átnevezz őket.
+Ez a `cp` paranccsal tehető meg, ami a "copy" (másolás) rövidítése.
+Ha az `original.txt` egy létező fájl,
+akkor a következő:
 
 ```{shell}
 cp original.txt duplicate.txt
 ```
 
-creates a copy of `original.txt` called `duplicate.txt`.
-If there already was a file called `duplicate.txt`,
-it is overwritten.
-If the last parameter to `cp` is an existing directory,
-then a command like:
+létrehoz egy másolatot `original.txt` fájlról `duplicate.txt` néven.
+Ha már létezett egy `duplicate.txt` nevű fájl,
+az felülíródik.
+Ha a `cp` utolsó paramétere egy létező könyvtár,
+akkor egy ilyen parancs:
 
 ```{shell}
 cp seasonal/autumn.csv seasonal/winter.csv backup
 ```
 
-copies *all* of the files into that directory.
+*az összes* fájlt abba a könyvtárba másolja.
 
 `@pre_exercise_code`
 ```{python}
@@ -515,12 +508,12 @@ xp: 50
 ```
 
 `@instructions`
-Make a copy of `seasonal/summer.csv` in the `backup` directory (which is also in `/home/repl`),
-calling the new file `summer.bck`.
+Készíts egy másolatot a `seasonal/summer.csv` fájlról a `backup` könyvtárban (ami szintén a `/home/repl` alatt van),
+és nevezd el az új fájlt `summer.bck`-nek.
 
 `@hint`
-Combine the name of the destination directory and the name of the copied file
-to create a relative path for the new file.
+Kombináld a célkönyvtár nevét és a másolt fájl nevét,
+hogy létrehozd az új fájl relatív elérési útját.
 
 `@solution`
 ```{shell}
@@ -531,10 +524,9 @@ cp seasonal/summer.csv backup/summer.bck
 `@sct`
 ```{python}
 Ex().check_correct(
-    check_file('/home/repl/backup/summer.bck', missing_msg="`summer.bck` doesn't appear to exist in the `backup` directory. Provide two paths to `cp`: the existing file (`seasonal/summer.csv`) and the destination file (`backup/summer.bck`)."),
+    check_file('/home/repl/backup/summer.bck', missing_msg="Úgy tűnik, a `summer.bck` nem létezik a `backup` könyvtárban. Adjon meg két elérési utat a `cp` parancsnak: a meglévő fájlt (`seasonal/summer.csv`) és a célfájlt (`backup/summer.bck`)."),
     has_cwd('/home/repl')
 )
-
 ```
 
 ***
@@ -546,12 +538,12 @@ xp: 50
 ```
 
 `@instructions`
-Copy `spring.csv` and `summer.csv` from the `seasonal` directory into the `backup` directory
-*without* changing your current working directory (`/home/repl`).
+Másold át a `spring.csv` és a `summer.csv` fájlokat a `seasonal` könyvtárból a `backup` könyvtárba,
+*anélkül*, hogy megváltoztatnád az aktuális munkakönyvtáradat (`/home/repl`).
 
 `@hint`
-Use `cp` with the names of the files you want to copy
-and *then* the name of the directory to copy them to.
+Használd a `cp` parancsot a másolni kívánt fájlok neveivel,
+*majd utánuk* add meg a célkönyvtár nevét.
 
 `@solution`
 ```{shell}
@@ -561,18 +553,18 @@ cp seasonal/spring.csv seasonal/summer.csv backup
 
 `@sct`
 ```{python}
-patt = "`%s` doesn't appear to have been copied into the `backup` directory. Provide two filenames and a directory name to `cp`."
+patt = "Úgy tűnik, hogy a(z) `%s` nem lett átmásolva a `backup` könyvtárba. Adjon meg két fájlnevet és egy könyvtárnevet a `cp` parancsnak."
 Ex().multi(
-    has_cwd('/home/repl', incorrect_msg="Make sure to copy the files while in `{{dir}}`! Use `cd {{dir}}` to navigate back there."),
+    has_cwd('/home/repl', incorrect_msg="Ügyeljen arra, hogy a fájlokat a(z) `{{dir}}` könyvtárban másolja! Használja a `cd {{dir}}` parancsot, hogy visszanavigáljon oda."),
     check_file('/home/repl/backup/spring.csv', missing_msg=patt%'spring.csv'),
     check_file('/home/repl/backup/summer.csv', missing_msg=patt%'summer.csv')
 )
-Ex().success_msg("Good job. Other than copying, we should also be able to move files from one directory to another. Learn about it in the next exercise!")
+Ex().success_msg("Szép munka! A másoláson kívül azt is tudnunk kell, hogyan lehet fájlokat áthelyezni egyik könyvtárból a másikba. Ezt a következő gyakorlatban tanulja meg!")
 ```
 
 ---
 
-## How can I move a file?
+## Hogyan helyezhetek át egy fájlt?
 
 ```yaml
 type: ConsoleExercise
@@ -580,23 +572,21 @@ key: 663a083a3c
 xp: 100
 ```
 
-While `cp` copies a file,
-`mv` moves it from one directory to another,
-just as if you had dragged it in a graphical file browser.
-It handles its parameters the same way as `cp`,
-so the command:
+Míg a `cp` másolja a fájlt, a `mv` áthelyezi az egyik könyvtárból a másikba, mintha csak egy grafikus fájlkezelőben húztad volna át.
+A paramétereit ugyanúgy kezeli, mint a `cp`,
+így a következő parancs:
 
 ```{shell}
 mv autumn.csv winter.csv ..
 ```
 
-moves the files `autumn.csv` and `winter.csv` from the current working directory
-up one level to its parent directory
-(because `..` always refers to the directory above your current location).
+áthelyezi az `autumn.csv` és a `winter.csv` fájlokat az aktuális munkakönyvtárból
+egy szinttel feljebb, a szülőkönyvtárba
+(mivel a `..` mindig az aktuális helyed feletti könyvtárra utal).
 
 `@instructions`
-You are in `/home/repl`, which has sub-directories `seasonal` and `backup`.
-Using a single command, move `spring.csv` and `summer.csv` from `seasonal` to `backup`.
+A `/home/repl` könyvtárban vagy, amelynek alkönyvtárai a `seasonal` és a `backup`.
+Egyetlen paranccsal helyezd át a `spring.csv` és a `summer.csv` fájlokat a `seasonal` könyvtárból a `backup` könyvtárba.
 
 `@hint`
 
@@ -613,20 +603,20 @@ mv seasonal/spring.csv seasonal/summer.csv backup
 
 `@sct`
 ```{python}
-backup_patt="The file `%s` is not in the `backup` directory. Have you used `mv` correctly? Use two filenames and a directory as parameters to `mv`."
-seasonal_patt="The file `%s` is still in the `seasonal` directory. Make sure to move the files with `mv` rather than copying them with `cp`!"
+backup_patt="A(z) `%s` fájl nem található a `backup` könyvtárban. Megfelelően használta a `mv` parancsot? Két fájlnevet és egy könyvtárat kell paraméterként megadni a `mv` parancsnak."
+seasonal_patt="A(z) `%s` fájl még mindig a `seasonal` könyvtárban van. Ügyeljen arra, hogy a fájlokat a `mv` paranccsal mozgassa, ne a `cp` paranccsal másolja!"
 Ex().multi(
     check_file('/home/repl/backup/spring.csv', missing_msg=backup_patt%'spring.csv'),
     check_file('/home/repl/backup/summer.csv', missing_msg=backup_patt%'summer.csv'),
     check_not(check_file('/home/repl/seasonal/spring.csv'), incorrect_msg=seasonal_patt%'spring.csv'),
     check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg=seasonal_patt%'summer.csv')
 )
-Ex().success_msg("Well done, let's keep this shell train going!")
+Ex().success_msg("Szép munka, folytassuk ezt a parancssoros vonatozást!")
 ```
 
 ---
 
-## How can I rename files?
+## Hogyan nevezhetem át a fájlokat?
 
 ```yaml
 type: BulletConsoleExercise
@@ -634,23 +624,23 @@ key: 001801a652
 xp: 100
 ```
 
-`mv` can also be used to rename files. If you run:
+A `mv` paranccsal fájlokat is átnevezhetsz. Ha lefuttatod a következőt:
 
 ```{shell}
 mv course.txt old-course.txt
 ```
 
-then the file `course.txt` in the current working directory is "moved" to the file `old-course.txt`.
-This is different from the way file browsers work,
-but is often handy.
+akkor a jelenlegi munkakönyvtárban lévő `course.txt` fájl „átkerül" az `old-course.txt` fájlba.
+Ez eltér attól, ahogyan a fájlkezelők működnek,
+de gyakran jól jön.
 
-One warning:
-just like `cp`,
-`mv` will overwrite existing files.
-If,
-for example,
-you already have a file called `old-course.txt`,
-then the command shown above will replace it with whatever is in `course.txt`.
+Egy figyelmeztetés:
+a `cp`-hez hasonlóan
+a `mv` is felülírja a meglévő fájlokat.
+Ha
+például
+már van egy `old-course.txt` nevű fájlod,
+akkor a fenti parancs lecseréli azt a `course.txt` tartalmára.
 
 `@pre_exercise_code`
 ```{python}
@@ -666,10 +656,10 @@ xp: 35
 ```
 
 `@instructions`
-Go into the `seasonal` directory.
+Lépj be a `seasonal` könyvtárba.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that relative paths do not start with a leading '/'.
+Ne feledd, hogy a `cd` a „change directory" (könyvtárváltás) rövidítése, és hogy a relatív elérési utak nem kezdődnek „/" jellel.
 
 `@solution`
 ```{shell}
@@ -681,9 +671,8 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Ha az aktuális munkakönyvtára (amelyet a `pwd` paranccsal tudhat meg) a `/home/repl`, akkor a `cd seasonal` paranccsal léphet a `seasonal` mappába.")
 )
-
 ```
 
 ***
@@ -695,10 +684,10 @@ xp: 35
 ```
 
 `@instructions`
-Rename the file `winter.csv` to be `winter.csv.bck`.
+Nevezd át a `winter.csv` fájlt `winter.csv.bck` névre.
 
 `@hint`
-Use `mv` with the current name of the file and the name you want it to have in that order.
+Használd a `mv` parancsot, megadva előbb a fájl jelenlegi nevét, majd azt a nevet, amit szeretnél neki adni.
 
 `@solution`
 ```{shell}
@@ -708,15 +697,14 @@ mv winter.csv winter.csv.bck
 
 `@sct`
 ```{python}
-hint = " Use `mv` with two arguments: the file you want to rename (`winter.csv`) and the new name for the file (`winter.csv.bck`)."
+hint = " Használd a `mv` parancsot két argumentummal: az átnevezni kívánt fájllal (`winter.csv`) és a fájl új nevével (`winter.csv.bck`)."
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
     multi(
-        check_file('/home/repl/seasonal/winter.csv.bck', missing_msg="We expected to find `winter.csv.bck` in the directory." + hint),
-        check_not(check_file('/home/repl/seasonal/winter.csv'), incorrect_msg="We were no longer expecting `winter.csv` to be in the directory." + hint)
+        check_file('/home/repl/seasonal/winter.csv.bck', missing_msg="Arra számítottunk, hogy a `winter.csv.bck` fájlt megtaláljuk a könyvtárban." + hint),
+        check_not(check_file('/home/repl/seasonal/winter.csv'), incorrect_msg="Már nem számítottunk arra, hogy a `winter.csv` fájl a könyvtárban lesz." + hint)
     )
 )
-
 ```
 
 ***
@@ -728,10 +716,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `ls` to check that everything has worked.
+Futtasd le az `ls` parancsot, hogy ellenőrizd, minden sikerült-e.
 
 `@hint`
-Remember to press "enter" or "return" to run the command.
+Ne feledd megnyomni az „Enter" vagy „Return" billentyűt a parancs futtatásához.
 
 `@solution`
 ```{shell}
@@ -743,22 +731,21 @@ ls
 ```{python}
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
-    has_expr_output(incorrect_msg="Have you used `ls` to list the contents of your current working directory?")
+    has_expr_output(incorrect_msg="Használta már az `ls` parancsot az aktuális munkakönyvtár tartalmának listázásához?")
 )
 Ex().multi(
     has_cwd("/home/repl/seasonal"),
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` without arguments to list the contents of your current working directory.")
+      has_code("ls", incorrect_msg = "A parancsa nem a megfelelő fájllistát hozta létre. Használja az `ls` parancsot argumentumok nélkül az aktuális munkakönyvtár tartalmának listázásához.")
     )
 )
-Ex().success_msg("Copying, moving, renaming, you've all got it figured out! Next up: deleting files.")
-
+Ex().success_msg("Másolás, áthelyezés, átnevezés — mindezt tökéletesen érti! Következő lépés: fájlok törlése.")
 ```
 
 ---
 
-## How can I delete files?
+## Hogyan törölhetek fájlokat?
 
 ```yaml
 type: BulletConsoleExercise
@@ -766,25 +753,25 @@ key: '2734680614'
 xp: 100
 ```
 
-We can copy files and move them around;
-to delete them,
-we use `rm`,
-which stands for "remove".
-As with `cp` and `mv`,
-you can give `rm` the names of as many files as you'd like, so:
+Fájlokat másolni és mozgatni is tudunk;
+a törlésükhöz
+az `rm` parancsot használjuk,
+ami a „remove" (eltávolítás) szóból ered.
+Ahogy a `cp` és `mv` esetében,
+itt is megadhatod az `rm` parancsnak annyi fájl nevét, amennyit csak szeretnél, például:
 
 ```{shell}
 rm thesis.txt backup/thesis-2017-08.txt
 ```
 
-removes both `thesis.txt` and `backup/thesis-2017-08.txt`
+ez eltávolítja mind a `thesis.txt`, mind a `backup/thesis-2017-08.txt` fájlt
 
-`rm` does exactly what its name says,
-and it does it right away:
-unlike graphical file browsers,
-the shell doesn't have a trash can,
-so when you type the command above,
-your thesis is gone for good.
+Az `rm` pontosan azt teszi, amit a neve is mond,
+méghozzá azonnal:
+a grafikus fájlkezelőkkel ellentétben
+a shellben nincs lomtár,
+szóval ha beírod a fenti parancsot,
+a szakdolgozatod örökre elveszik.
 
 `@pre_exercise_code`
 ```{python}
@@ -800,11 +787,11 @@ xp: 25
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Go into the `seasonal` directory.
+A `/home/repl` könyvtárban vagy.
+Lépj be a `seasonal` könyvtárba.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that a relative path does not start with a leading '/'.
+Ne feledd, hogy a `cd` a „change directory" (könyvtárváltás) kifejezésből ered, és hogy a relatív elérési út nem kezdődik kezdő „/" jellel.
 
 `@solution`
 ```{shell}
@@ -815,7 +802,6 @@ cd seasonal
 `@sct`
 ```{python}
 Ex().has_cwd('/home/repl/seasonal')
-
 ```
 
 ***
@@ -827,10 +813,10 @@ xp: 25
 ```
 
 `@instructions`
-Remove `autumn.csv`.
+Töröld az `autumn.csv` fájlt.
 
 `@hint`
-Remember that `rm` stands for "remove".
+Ne feledd, hogy az `rm` a „remove" (eltávolítás) szóból ered.
 
 `@solution`
 ```{shell}
@@ -842,10 +828,9 @@ rm autumn.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
-    check_not(check_file('/home/repl/seasonal/autumn.csv'), incorrect_msg="We weren't expecting `autumn.csv` to still be in the `seasonal` directory. Use `rm` with the path to the file you want to remove."),
-    has_code('rm', incorrect_msg = 'Use `rm` to remove the file, rather than moving it.')
+    check_not(check_file('/home/repl/seasonal/autumn.csv'), incorrect_msg="Nem számítottunk arra, hogy az `autumn.csv` fájl még mindig a `seasonal` könyvtárban van. Használja az `rm` parancsot a törölni kívánt fájl elérési útjával."),
+    has_code('rm', incorrect_msg = 'A fájl eltávolításához használja az `rm` parancsot, ne pedig az áthelyezést.')
 )
-
 ```
 
 ***
@@ -857,10 +842,10 @@ xp: 25
 ```
 
 `@instructions`
-Go back to your home directory.
+Térj vissza a saját könyvtáradba.
 
 `@hint`
-If you use `cd` without any paths, it takes you home.
+Ha elérési út megadása nélkül használod a `cd` parancsot, az a saját könyvtáradba visz.
 
 `@solution`
 ```{shell}
@@ -870,8 +855,7 @@ cd
 
 `@sct`
 ```{python}
-Ex().has_cwd('/home/repl', incorrect_msg="Use `cd ..` or `cd ~` to return to the home directory.")
-
+Ex().has_cwd('/home/repl', incorrect_msg="Használja a `cd ..` vagy a `cd ~` parancsot a saját könyvtárba való visszatéréshez.")
 ```
 
 ***
@@ -883,10 +867,10 @@ xp: 25
 ```
 
 `@instructions`
-Remove `seasonal/summer.csv` without changing directories again.
+Töröld a `seasonal/summer.csv` fájlt anélkül, hogy újra könyvtárat váltanál.
 
 `@hint`
-Remember that `rm` stands for "remove".
+Ne feledd, hogy az `rm` a „remove" (eltávolítás) szóból ered.
 
 `@solution`
 ```{shell}
@@ -898,16 +882,15 @@ rm seasonal/summer.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg="We weren't expecting `summer.csv` to still be in the `seasonal` directory. Use `rm` with the path to the file you want to remove."),
-    has_code('rm', incorrect_msg = 'Use `rm` to remove the file, rather than moving it.')
+    check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg="Nem számítottunk arra, hogy a `summer.csv` még mindig a `seasonal` könyvtárban legyen. Használja az `rm` parancsot az eltávolítani kívánt fájl elérési útjával."),
+    has_code('rm', incorrect_msg = 'Használja az `rm` parancsot a fájl eltávolításához, ne pedig az áthelyezéséhez.')
 )
-Ex().success_msg("Impressive stuff! Off to the next one!")
-
+Ex().success_msg("Lenyűgöző! Irány a következő feladat!")
 ```
 
 ---
 
-## How can I create and delete directories?
+## Hogyan hozhatok létre és törölhetek könyvtárakat?
 
 ```yaml
 type: BulletConsoleExercise
@@ -915,23 +898,23 @@ key: 63e8fbd0c2
 xp: 100
 ```
 
-`mv` treats directories the same way it treats files:
-if you are in your home directory and run `mv seasonal by-season`,
-for example,
-`mv` changes the name of the `seasonal` directory to `by-season`.
-However,
-`rm` works differently.
+A `mv` parancs a könyvtárakat ugyanúgy kezeli, mint a fájlokat:
+ha a saját főkönyvtáradban vagy, és lefuttatod az `mv seasonal by-season` parancsot,
+például
+a `mv` átnevezi a `seasonal` könyvtárat `by-season` névre.
+Az `rm` parancs azonban
+másképp működik.
 
-If you try to `rm` a directory,
-the shell prints an error message telling you it can't do that,
-primarily to stop you from accidentally deleting an entire directory full of work.
-Instead,
-you can use a separate command called `rmdir`.
-For added safety,
-it only works when the directory is empty,
-so you must delete the files in a directory *before* you delete the directory.
-(Experienced users can use the `-r` option to `rm` to get the same effect;
-we will discuss command options in the next chapter.)
+Ha megpróbálsz egy könyvtárat törölni az `rm` paranccsal,
+a shell hibaüzenetet ír ki, amely szerint ezt nem teheti meg,
+elsősorban azért, hogy megakadályozza, hogy véletlenül törölj egy egész, munkával teli könyvtárat.
+Ehelyett
+használhatod a `rmdir` nevű külön parancsot.
+A nagyobb biztonság érdekében
+ez csak akkor működik, ha a könyvtár üres,
+tehát a könyvtárban lévő fájlokat *előbb* törölnöd kell, csak utána a könyvtárat magát.
+(A tapasztaltabb felhasználók ugyanezt elérhetik az `rm` parancs `-r` kapcsolójával is;
+a parancsok kapcsolóiról a következő fejezetben lesz szó.)
 
 `@pre_exercise_code`
 ```{python}
@@ -947,11 +930,11 @@ xp: 25
 ```
 
 `@instructions`
-Without changing directories,
-delete the file `agarwal.txt` in the `people` directory.
+Anélkül, hogy könyvtárat váltanál,
+töröld az `agarwal.txt` fájlt a `people` könyvtárból.
 
 `@hint`
-Remember that `rm` stands for "remove" and that a relative path does not start with a leading '/'.
+Ne feledd, hogy az `rm` az angol „remove" (törlés) szóból ered, és hogy a relatív elérési út nem kezdődik „/" jellel.
 
 `@solution`
 ```{shell}
@@ -963,10 +946,9 @@ rm people/agarwal.txt
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_not(check_file('/home/repl/people/agarwal.txt'), incorrect_msg="`agarwal.txt` should no longer be in `/home/repl/people`. Have you used `rm` correctly?"),
-    has_expr_output(expr = 'ls people', output = '', incorrect_msg = 'There are still files in the `people` directory. If you simply moved `agarwal.txt`, or created new files, delete them all.')
+    check_not(check_file('/home/repl/people/agarwal.txt'), incorrect_msg="A(z) `agarwal.txt` fájlnak már nem szabad a `/home/repl/people` mappában lennie. Helyesen használta az `rm` parancsot?"),
+    has_expr_output(expr = 'ls people', output = '', incorrect_msg = 'Még mindig vannak fájlok a `people` mappában. Ha egyszerűen csak áthelyezte a(z) `agarwal.txt` fájlt, vagy új fájlokat hozott létre, törölje mindet.')
 )
-
 ```
 
 ***
@@ -978,11 +960,11 @@ xp: 25
 ```
 
 `@instructions`
-Now that the `people` directory is empty,
-use a single command to delete it.
+Mivel a `people` könyvtár most már üres,
+egyetlen paranccsal töröld azt.
 
 `@hint`
-Remember that `rm` only works on files.
+Ne feledd, hogy az `rm` csak fájlokon működik.
 
 `@solution`
 ```{shell}
@@ -995,9 +977,8 @@ rmdir people
 Ex().multi(
     has_cwd('/home/repl'),
     check_not(has_dir('/home/repl/people'),
-              incorrect_msg = "The 'people' directory should no longer be in your home directory. Use `rmdir` to remove it!")
+              incorrect_msg = "A(z) 'people' könyvtárnak már nem szabad a saját könyvtárában lennie. Használja a `rmdir` parancsot az eltávolításához!")
 )
-
 ```
 
 ***
@@ -1009,13 +990,13 @@ xp: 25
 ```
 
 `@instructions`
-Since a directory is not a file,
-you must use the command `mkdir directory_name`
-to create a new (empty) directory.
-Use this command to create a new directory called `yearly` below your home directory.
+Mivel egy könyvtár nem fájl,
+használnod kell az `mkdir directory_name` parancsot
+ahhoz, hogy új (üres) könyvtárat hozz létre.
+Ezzel a paranccsal hozz létre egy `yearly` nevű új könyvtárat a saját főkönyvtáradban.
 
 `@hint`
-Run `mkdir` with the name of the directory you want to create.
+Futtasd az `mkdir` parancsot a létrehozni kívánt könyvtár nevével.
 
 `@solution`
 ```{shell}
@@ -1027,9 +1008,8 @@ mkdir yearly
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_dir('/home/repl/yearly', msg="There is no `yearly` directory in your home directory. Use `mkdir yearly` to make one!")
+    has_dir('/home/repl/yearly', msg="A saját könyvtárában nincs `yearly` nevű könyvtár. Hozza létre a `mkdir yearly` paranccsal!")
 )
-
 ```
 
 ***
@@ -1041,12 +1021,12 @@ xp: 25
 ```
 
 `@instructions`
-Now that `yearly` exists,
-create another directory called `2017` inside it
-*without* leaving your home directory.
+Mivel a `yearly` könyvtár már létezik,
+hozz létre benne egy újabb, `2017` nevű könyvtárat
+anélkül, hogy kilépnél a saját főkönyvtáradból.
 
 `@hint`
-Use a relative path for the sub-directory you want to create.
+Használj relatív elérési utat a létrehozni kívánt alkönyvtárhoz.
 
 `@solution`
 ```{shell}
@@ -1059,15 +1039,14 @@ mkdir yearly/2017
 Ex().multi(
     has_cwd('/home/repl'),
     has_dir('/home/repl/yearly/2017',
-            msg="Cannot find a '2017' directory in '/home/repl/yearly'. You can make this directory using the relative path `yearly/2017`.")
+            msg="Nem található '2017' nevű könyvtár a '/home/repl/yearly' könyvtárban. Ezt a könyvtárat létrehozhatja a `yearly/2017` relatív útvonal használatával.")
 )
-Ex().success_msg("Cool! Let's wrap up this chapter with an exercise that repeats some of its concepts!")
-
+Ex().success_msg("Szuper! Zárjuk le ezt a fejezetet egy olyan feladattal, amely megismétli néhány fogalmát!")
 ```
 
 ---
 
-## Wrapping up
+## Összefoglalás
 
 ```yaml
 type: BulletConsoleExercise
@@ -1075,13 +1054,13 @@ key: b1990e9a42
 xp: 100
 ```
 
-You will often create intermediate files when analyzing data.
-Rather than storing them in your home directory,
-you can put them in `/tmp`,
-which is where people and programs often keep files they only need briefly.
-(Note that `/tmp` is immediately below the root directory `/`,
-*not* below your home directory.)
-This wrap-up exercise will show you how to do that.
+Adatelemzés közben gyakran keletkeznek ideiglenes fájlok.
+Ahelyett, hogy ezeket a saját mappádban tárolnád,
+elhelyezheted őket a `/tmp` mappában,
+ahová az emberek és a programok gyakran teszik azokat a fájlokat, amelyekre csak rövid ideig van szükség.
+(Vedd figyelembe, hogy a `/tmp` közvetlenül a gyökérkönyvtár, azaz a `/` alatt található,
+*nem* a saját mappád alatt.)
+Ebből az összefoglaló gyakorlatból megtudod, hogyan kell ezt csinálni.
 
 `@pre_exercise_code`
 ```{python}
@@ -1097,10 +1076,10 @@ xp: 25
 ```
 
 `@instructions`
-Use `cd` to go into `/tmp`.
+A `cd` paranccsal lépj be a `/tmp` mappába.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that an absolute path starts with a '/'.
+Ne feledd, hogy a `cd` a „change directory" (könyvtárváltás) rövidítése, és hogy az abszolút elérési út '/' jellel kezdődik.
 
 `@solution`
 ```{shell}
@@ -1112,9 +1091,8 @@ cd /tmp
 ```{python}
 Ex().check_correct(
   has_cwd('/tmp'),
-  has_code('cd +/tmp', incorrect_msg = 'You are in the wrong directory. Use `cd` to change directory to `/tmp`.')
+  has_code('cd +/tmp', incorrect_msg = 'Rossz könyvtárban tartózkodik. Használja a `cd` parancsot a `/tmp` könyvtárba való váltáshoz.')
 )
-
 ```
 
 ***
@@ -1126,10 +1104,10 @@ xp: 25
 ```
 
 `@instructions`
-List the contents of `/tmp` *without* typing a directory name.
+Listázd ki a `/tmp` tartalmát úgy, hogy *nem* írsz be mappanevet.
 
 `@hint`
-If you don't tell `ls` what to list, it shows you what's in your current directory.
+Ha nem adsz meg mappanevet az `ls` parancsnak, akkor az aktuális mappa tartalmát mutatja meg.
 
 `@solution`
 ```{shell}
@@ -1141,13 +1119,12 @@ ls
 ```{python}
 Ex().multi(
     has_cwd("/tmp"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."),
+    has_code("ls", incorrect_msg = "Nem hívta meg az `ls` parancsot a fájllista előállításához."),
     check_correct(
       has_expr_output(strict=True),
-      has_code("^\s*ls\s*$", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` without`.")
+      has_code("^\s*ls\s*$", incorrect_msg = "A parancsa nem a megfelelő fájllistát generálta. Használja az `ls` parancsot további kapcsolók nélkül`.")
     )
 )
-
 ```
 
 ***
@@ -1159,10 +1136,10 @@ xp: 25
 ```
 
 `@instructions`
-Make a new directory inside `/tmp` called `scratch`.
+Hozz létre egy új, `scratch` nevű mappát a `/tmp` mappán belül.
 
 `@hint`
-Use `mkdir` to make directories.
+Mappák létrehozásához használd az `mkdir` parancsot.
 
 `@solution`
 ```{shell}
@@ -1176,10 +1153,9 @@ Ex().multi(
     has_cwd('/tmp'),
     check_correct(
       has_dir('/tmp/scratch'),
-      has_code('mkdir +scratch', incorrect_msg="Cannot find a 'scratch' directory under '/tmp'. Make sure to use `mkdir` correctly.")
+      has_code('mkdir +scratch', incorrect_msg="Nem található 'scratch' könyvtár a '/tmp' alatt. Győződjön meg róla, hogy helyesen használja a `mkdir` parancsot.")
     )
 )
-
 ```
 
 ***
@@ -1191,8 +1167,8 @@ xp: 25
 ```
 
 `@instructions`
-Move `/home/repl/people/agarwal.txt` into `/tmp/scratch`.
-We suggest you use the `~` shortcut for your home directory and a relative path for the second rather than the absolute path.
+Mozgasd a `/home/repl/people/agarwal.txt` fájlt a `/tmp/scratch` mappába.
+Javasoljuk, hogy a saját mappádhoz a `~` rövidítést, a másodikhoz pedig relatív elérési utat használj az abszolút elérési út helyett.
 
 `@hint`
 
@@ -1207,8 +1183,7 @@ mv ~/people/agarwal.txt scratch
 ```{python}
 Ex().multi(
     has_cwd('/tmp'),
-    check_file('/tmp/scratch/agarwal.txt', missing_msg="Cannot find 'agarwal.txt' in '/tmp/scratch'. Use `mv` with `~/people/agarwal.txt` as the first parameter and `scratch` as the second.")
+    check_file('/tmp/scratch/agarwal.txt', missing_msg="Nem található az 'agarwal.txt' fájl a '/tmp/scratch' könyvtárban. Használja a `mv` parancsot úgy, hogy első paraméterként a `~/people/agarwal.txt` fájlt, második paraméterként pedig a `scratch` könyvtárat adja meg.")
 )
-Ex().success_msg("This concludes Chapter 1 of Introduction to Shell! Rush over to the next chapter to learn more about manipulating data!")
-
+Ex().success_msg("Ezzel véget ért a Bevezetés a Shell használatába tanfolyam 1. fejezete! Siessen a következő fejezethez, hogy többet megtudjon az adatok kezeléséről!")
 ```
