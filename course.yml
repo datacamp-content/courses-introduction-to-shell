@@ -1,19 +1,20 @@
-title: Introduction to Shell
+title: Úvod do shellu
 description: >-
-  The Unix command line has survived and thrived for almost 50 years because it
-  lets people do complex things with just a few keystrokes. Sometimes called
-  "the universal glue of programming," it helps users combine existing programs
-  in new ways, automate repetitive tasks, and run programs on clusters and
-  clouds that may be halfway around the world. This course will introduce its
-  key elements and show you how to use them efficiently.
+  Príkazový riadok Unix prežíva a prosperuje už takmer 50 rokov, pretože
+  umožňuje ľuďom vykonávať zložité úlohy pomocou pár stlačení kláves. Niekedy sa
+  označuje ako „univerzálne lepidlo programovania" – pomáha používateľom
+  kombinovať existujúce programy novými spôsobmi, automatizovať opakujúce sa
+  úlohy a spúšťať programy na clustroch a v cloudoch, ktoré môžu byť na druhom
+  konci sveta. V tomto kurze sa zoznámite s jeho kľúčovými prvkami a naučíte sa
+  ich efektívne používať.
 
 
-  The course glossary can be found on the right in the resources section.
+  Slovník pojmov ku kurzu nájdete vpravo, v sekcii zdrojov.
 
-  To obtain CPE credits you need to complete the course and reach a score of 70%
-  on the qualified assessment. You can navigate to the assessment by clicking on
-  the CPE credits callout on the right.
+  Ak chcete získať kredity CPE, musíte dokončiť kurz a dosiahnuť skóre 70 % v
+  kvalifikovanom teste. K testu sa dostanete kliknutím na odkaz na kredity CPE
+  vpravo.
 programming_language: shell
-from: 'shell-base-prod:v1.1.3'
+from: shell-base-prod:v1.1.3
 datasets:
   Introduction to Shell.pdf: Course Glossary

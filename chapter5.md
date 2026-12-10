@@ -1,15 +1,15 @@
 ---
-title: Creating new tools
+title: Vytváranie nových nástrojov
 description: >-
-  History lets you repeat things with just a few keystrokes, and pipes let you
-  combine existing commands to create new ones. In this chapter, you will see
-  how to go one step further and create new commands of your own.
+  História príkazov vám umožňuje opakovať veci pomocou pár stlačení kláves a
+  rúry vám umožňujú kombinovať existujúce príkazy a vytvárať tak nové. V tejto
+  kapitole uvidíte, ako ísť o krok ďalej a vytvoriť si vlastné nové príkazy.
 lessons:
   - nb_of_exercises: 9
-    title: How can I edit a file?
+    title: Ako môžem upraviť súbor?
 ---
 
-## How can I edit a file?
+## Ako môžem upraviť súbor?
 
 ```yaml
 type: ConsoleExercise
@@ -17,24 +17,23 @@ key: 39eee3cfc0
 xp: 100
 ```
 
-Unix has a bewildering variety of text editors.
-For this course,
-we will use a simple one called Nano.
-If you type `nano filename`,
-it will open `filename` for editing
-(or create it if it doesn't already exist).
-You can move around with the arrow keys,
-delete characters using backspace,
-and do other operations with control-key combinations:
+Unix ponúka neprehľadné množstvo textových editorov.
+V tomto kurze budeme používať jednoduchý editor s názvom Nano.
+Ak napíšete `nano filename`,
+otvorí sa súbor `filename` na úpravu
+(alebo sa vytvorí, ak ešte neexistuje).
+Môžete sa pohybovať pomocou šípok,
+mazať znaky klávesom Backspace
+a vykonávať ďalšie operácie pomocou kombinácií s klávesom Ctrl:
 
-- `Ctrl` + `K`: delete a line.
-- `Ctrl` + `U`: un-delete a line.
-- `Ctrl` + `O`: save the file ('O' stands for 'output'). _You will also need to press Enter to confirm the filename!_
-- `Ctrl` + `X`: exit the editor.
+- `Ctrl` + `K`: vymaže riadok.
+- `Ctrl` + `U`: obnoví vymazaný riadok.
+- `Ctrl` + `O`: uloží súbor („O" znamená „output" – výstup). _Následne musíte stlačiť aj Enter, aby ste potvrdili názov súboru!_
+- `Ctrl` + `X`: ukončí editor.
 
 `@instructions`
-Run `nano names.txt` to edit a new file in your home directory
-and enter the following four lines:
+Spustite `nano names.txt`, čím vytvoríte a upravíte nový súbor v domovskom priečinku,
+a zadajte nasledujúce štyri riadky:
 
 ```
 Lovelace
@@ -43,10 +42,10 @@ Johnson
 Wilson
 ```
 
-To save what you have written,
-type `Ctrl` + `O` to write the file out,
-then Enter to confirm the filename,
-then `Ctrl` + `X` to exit the editor.
+Ak chcete uložiť napísaný text,
+stlačte `Ctrl` + `O`, čím súbor zapíšete,
+potom Enter na potvrdenie názvu súboru,
+a nakoniec `Ctrl` + `X` na ukončenie editora.
 
 `@hint`
 
@@ -65,7 +64,7 @@ cp /solutions/names.txt /home/repl
 
 `@sct`
 ```{python}
-patt = "Have you included the line `%s` in the `names.txt` file? Use `nano names.txt` again to update your file. Use `Ctrl` + `O` to save and `Ctrl` + `X` to exit."
+patt = "Uviedli ste riadok `%s` v súbore `names.txt`? Použite znova `nano names.txt` na aktualizáciu súboru. Použite `Ctrl` + `O` na uloženie a `Ctrl` + `X` na ukončenie."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/names.txt').multi(
@@ -75,12 +74,12 @@ Ex().multi(
         has_code(r'Wilson', incorrect_msg=patt%'Wilson')
     )
 )
-Ex().success_msg("Well done! Off to the next one!")
+Ex().success_msg("Výborne! Poďme na ďalší!")
 ```
 
 ---
 
-## How can I record what I just did?
+## ako si môžem zaznamenať, čo som práve urobil/a?
 
 ```yaml
 type: BulletConsoleExercise
@@ -88,20 +87,20 @@ key: 80c3532985
 xp: 100
 ```
 
-When you are doing a complex analysis,
-you will often want to keep a record of the commands you used.
-You can do this with the tools you have already seen:
+keď robíte zložitú analýzu,
+často si budete chcieť uchovať záznam použitých príkazov.
+môžete na to využiť nástroje, ktoré už poznáte:
 
-1. Run `history`.
-2. Pipe its output to `tail -n 10` (or however many recent steps you want to save).
-3. Redirect that to a file called something like `figure-5.history`.
+1. spustite `history`.
+2. jej výstup presmerujte rúrou do `tail -n 10` (alebo podľa toho, koľko posledných krokov chcete uložiť).
+3. výsledok presmerujte do súboru s názvom napríklad `figure-5.history`.
 
-This is better than writing things down in a lab notebook
-because it is guaranteed not to miss any steps.
-It also illustrates the central idea of the shell:
-simple tools that produce and consume lines of text
-can be combined in a wide variety of ways
-to solve a broad range of problems.
+toto je lepšie ako zapisovanie si vecí do laboratórneho denníka,
+pretože máte istotu, že vám nič neunikne.
+zároveň to ukazuje hlavnú myšlienku shellu:
+jednoduché nástroje, ktoré produkujú a spracúvajú riadky textu,
+možno kombinovať mnohými spôsobmi
+a riešiť tak širokú škálu problémov.
 
 `@pre_exercise_code`
 ```{python}
@@ -117,10 +116,10 @@ xp: 35
 ```
 
 `@instructions`
-Copy the files `seasonal/spring.csv` and `seasonal/summer.csv` to your home directory.
+skopírujte súbory `seasonal/spring.csv` a `seasonal/summer.csv` do svojho domovského priečinka.
 
 `@hint`
-Use `cp` to copy and `~` as a shortcut for the path to your home directory.
+na kopírovanie použite `cp` a `~` ako skratku pre cestu k domovskému priečinku.
 
 `@solution`
 ```{shell}
@@ -130,7 +129,7 @@ cp seasonal/s* ~
 
 `@sct`
 ```{python}
-msg="Have you used `cp seasonal/s* ~` to copy the required files to your home directory?"
+msg="Použili ste príkaz `cp seasonal/s* ~` na skopírovanie potrebných súborov do vášho domovského adresára?"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/spring.csv', missing_msg=msg).\
@@ -138,8 +137,7 @@ Ex().multi(
     check_file('/home/repl/summer.csv', missing_msg=msg).\
         has_code(r'2017-01-11,canine', incorrect_msg=msg)
 )
-Ex().success_msg("Remarkable record-keeping! If you mistyped any commands, you can always use `nano` to clean up the saves history file afterwards.")
-
+Ex().success_msg("Pozoruhodné vedenie záznamov! Ak ste pri zadávaní niektorých príkazov urobili preklep, môžete kedykoľvek použiť `nano` na vyčistenie súboru s históriou príkazov.")
 ```
 
 ***
@@ -151,13 +149,13 @@ xp: 35
 ```
 
 `@instructions`
-Use `grep` with the `-h` flag (to stop it from printing filenames)
-and `-v Tooth` (to select lines that *don't* match the header line)
-to select the data records from `spring.csv` and `summer.csv` in that order
-and redirect the output to `temp.csv`.
+použite `grep` s príznakom `-h` (aby sa nevypisovali názvy súborov)
+a `-v Tooth` (na výber riadkov, ktoré *nezodpovedajú* hlavičkovému riadku),
+aby ste vybrali dátové záznamy zo súborov `spring.csv` a `summer.csv` v tomto poradí,
+a výstup presmerujte do `temp.csv`.
 
 `@hint`
-Put the flags before the filenames.
+príznaky uveďte pred názvami súborov.
 
 `@solution`
 ```{shell}
@@ -167,8 +165,8 @@ grep -h -v Tooth spring.csv summer.csv > temp.csv
 
 `@sct`
 ```{python}
-msg1 = "Make sure you redirect the output of the `grep` command to `temp.csv` with `>`!"
-msg2 = "Have you used `grep -h -v ___ ___ ___` (fill in the blanks) to populate `temp.csv`?"
+msg1 = "Uistite sa, že presmerujete výstup príkazu `grep` do `temp.csv` pomocou `>`!"
+msg2 = "Použili ste `grep -h -v ___ ___ ___` (doplňte medzery), aby ste naplnili `temp.csv`?"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/temp.csv', missing_msg=msg1).multi(
@@ -177,7 +175,6 @@ Ex().multi(
         has_code(r'2017-03-12,wisdom', incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -189,14 +186,14 @@ xp: 30
 ```
 
 `@instructions`
-Pipe `history` into `tail -n 3`
-and redirect the output to `steps.txt`
-to save the last three commands in a file.
-(You need to save three instead of just two
-because the `history` command itself will be in the list.)
+presmerujte výstup `history` rúrou do `tail -n 3`
+a výsledok presmerujte do `steps.txt`,
+aby ste uložili posledné tri príkazy do súboru.
+(musíte uložiť tri namiesto iba dvoch,
+pretože samotný príkaz `history` bude tiež v zozname.)
 
 `@hint`
-Remember that redirection with `>` comes at the end of the sequence of piped commands.
+nezabudnite, že presmerovanie pomocou `>` prichádza na koniec postupnosti príkazov spojených rúrou.
 
 `@solution`
 ```{shell}
@@ -206,8 +203,8 @@ history | tail -n 3 > steps.txt
 
 `@sct`
 ```{python}
-msg1="Make sure to redirect the output of your command to `steps.txt`."
-msg2="Have you used `history | tail ___ ___` (fill in the blanks) to populate `steps.txt`?"
+msg1="Uistite sa, že presmerujete výstup vášho príkazu do súboru `steps.txt`."
+msg2="Použili ste `history | tail ___ ___` (doplňte chýbajúce časti) na naplnenie súboru `steps.txt`?"
 Ex().multi(
     has_cwd('/home/repl'),
     # When run by the validator, solution3 doesn't pass, so including a has_code for that
@@ -219,13 +216,12 @@ Ex().multi(
         has_code(r'history\s+|\s+tail\s+-n\s+4\s+>\s+steps\.txt')
     )
 )
-Ex().success_msg("Well done! Let's step it up!")
-
+Ex().success_msg("Výborne! Poďme si to posunúť na vyššiu úroveň!")
 ```
 
 ---
 
-## How can I save commands to re-run later?
+## Ako môžem uložiť príkazy na neskoršie opätovné spustenie?
 
 ```yaml
 type: BulletConsoleExercise
@@ -233,27 +229,27 @@ key: 4507a0dbd8
 xp: 100
 ```
 
-You have been using the shell interactively so far.
-But since the commands you type in are just text,
-you can store them in files for the shell to run over and over again.
-To start exploring this powerful capability,
-put the following command in a file called `headers.sh`:
+Doteraz ste shell používali interaktívne.
+Keďže príkazy, ktoré zadávate, sú však len text,
+môžete ich uložiť do súborov, aby ich shell mohol spúšťať znova a znova.
+Ak chcete túto mocnú funkciu preskúmať,
+vložte nasledujúci príkaz do súboru s názvom `headers.sh`:
 
 ```{shell}
 head -n 1 seasonal/*.csv
 ```
 
-This command selects the first row from each of the CSV files in the `seasonal` directory.
-Once you have created this file,
-you can run it by typing:
+Tento príkaz vyberie prvý riadok z každého súboru CSV v priečinku `seasonal`.
+Keď tento súbor vytvoríte,
+môžete ho spustiť zadaním:
 
 ```{shell}
 bash headers.sh
 ```
 
-This tells the shell (which is just a program called `bash`)
-to run the commands contained in the file `headers.sh`,
-which produces the same output as running the commands directly.
+Tým poviete shellu (čo je len program s názvom `bash`)
+aby spustil príkazy obsiahnuté v súbore `headers.sh`,
+čo vytvorí rovnaký výstup, ako keby ste príkazy spustili priamo.
 
 `@pre_exercise_code`
 ```{python}
@@ -269,17 +265,17 @@ xp: 50
 ```
 
 `@instructions`
-Use `nano dates.sh` to create a file called `dates.sh`
-that contains this command:
+Pomocou `nano dates.sh` vytvorte súbor s názvom `dates.sh`,
+ktorý bude obsahovať tento príkaz:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv
 ```
 
-to extract the first column from all of the CSV files in `seasonal`.
+na extrahovanie prvého stĺpca zo všetkých súborov CSV v priečinku `seasonal`.
 
 `@hint`
-Put the commands shown into the file without extra blank lines or spaces.
+Vložte zobrazené príkazy do súboru bez ďalších prázdnych riadkov alebo medzier.
 
 `@solution`
 ```{shell}
@@ -291,13 +287,12 @@ cp /solutions/dates.sh ~
 
 `@sct`
 ```{python}
-msg = "Have you included the line `cut -d , -f 1 seasonal/*.csv` in the `dates.sh` file? Use `nano dates.sh` again to update your file. Use `Ctrl` + `O` to save and `Ctrl` + `X` to exit."
+msg = "Zahrnuli ste riadok `cut -d , -f 1 seasonal/*.csv` do súboru `dates.sh`? Použite znova `nano dates.sh` na aktualizáciu súboru. Použite `Ctrl` + `O` na uloženie a `Ctrl` + `X` na ukončenie."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/dates.sh').\
         has_code('cut -d *, *-f +1 +seasonal\/\*\.csv', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -309,10 +304,10 @@ xp: 50
 ```
 
 `@instructions`
-Use `bash` to run the file `dates.sh`.
+Pomocou `bash` spustite súbor `dates.sh`.
 
 `@hint`
-Use `bash filename` to run the file.
+Na spustenie súboru použite `bash filename`.
 
 `@solution`
 ```{shell}
@@ -327,17 +322,16 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("dates.sh", incorrect_msg = 'Did you specify the `dates.sh` file?')
+      has_code("bash", incorrect_msg = 'Zavolali ste `bash`?'),
+      has_code("dates.sh", incorrect_msg = 'Zadali ste súbor `dates.sh`?')
     )
   )
 )
-
 ```
 
 ---
 
-## How can I re-use pipes?
+## Ako môžem znova použiť rúry?
 
 ```yaml
 type: BulletConsoleExercise
@@ -345,27 +339,29 @@ key: da13667750
 xp: 100
 ```
 
-A file full of shell commands is called a ***shell script**,
-or sometimes just a "script" for short. Scripts don't have to have names ending in `.sh`,
-but this lesson will use that convention
-to help you keep track of which files are scripts.
+Súbor plný príkazov shellu sa nazýva ***shell script**,
+alebo skrátene len „skript".
 
-Scripts can also contain pipes.
-For example,
-if `all-dates.sh` contains this line:
+Skripty nemusia mať názvy končiace na `.sh`,
+ale táto lekcia bude používať túto konvenciu,
+aby ste si ľahšie udržali prehľad, ktoré súbory sú skripty.
+
+Skripty môžu obsahovať aj rúry.
+Napríklad,
+ak súbor `all-dates.sh` obsahuje tento riadok:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv | grep -v Date | sort | uniq
 ```
 
-then:
+potom:
 
 ```{shell}
 bash all-dates.sh > dates.out
 ```
 
-will extract the unique dates from the seasonal data files
-and save them in `dates.out`.
+extrahuje jedinečné dátumy zo sezónnych dátových súborov
+a uloží ich do `dates.out`.
 
 `@pre_exercise_code`
 ```{python}
@@ -382,13 +378,13 @@ xp: 35
 ```
 
 `@instructions`
-A file `teeth.sh` in your home directory has been prepared for you, but contains some blanks.
-Use Nano to edit the file and replace the two `____` placeholders
-with `seasonal/*.csv` and `-c` so that this script prints a count of the
-number of times each tooth name appears in the CSV files in the `seasonal` directory.
+Vo vašom domovskom priečinku je pripravený súbor `teeth.sh`, ktorý obsahuje niekoľko prázdnych miest.
+Pomocou editora Nano upravte súbor a nahraďte dva zástupné symboly `____`
+reťazcami `seasonal/*.csv` a `-c`, aby tento skript vypísal počet výskytov
+každého názvu zuba v CSV súboroch v priečinku `seasonal`.
 
 `@hint`
-Use `nano teeth.sh` to edit the file.
+Súbor upravte pomocou `nano teeth.sh`.
 
 `@solution`
 ```{shell}
@@ -400,13 +396,12 @@ cp /solutions/teeth.sh ~
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `teeth.sh` reads `cut -d , -f 2 seasonal/*.csv | grep -v Tooth | sort | uniq -c`? Use `nano teeth.sh` again to make the required changes."
+msg="Nahradili ste prázdne miesta správne tak, aby príkaz v súbore `teeth.sh` znel `cut -d , -f 2 seasonal/*.csv | grep -v Tooth | sort | uniq -c`? Použite znova `nano teeth.sh`, aby ste vykonali potrebné zmeny."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/teeth.sh').\
         has_code(r'cut\s+-d\s+,\s+-f\s+2\s+seasonal/\*\.csv\s+\|\s+grep\s+-v\s+Tooth\s+\|\s+sort\s+\|\s+uniq\s+-c', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -418,10 +413,10 @@ xp: 35
 ```
 
 `@instructions`
-Use `bash` to run `teeth.sh` and `>` to redirect its output to `teeth.out`.
+Pomocou `bash` spustite `teeth.sh` a pomocou `>` presmerujte jeho výstup do `teeth.out`.
 
 `@hint`
-Remember that `> teeth.out` must come *after* the command that is producing output.
+Nezabudnite, že `> teeth.out` musí byť *za* príkazom, ktorý generuje výstup.
 
 `@solution`
 ```{shell}
@@ -434,7 +429,7 @@ bash teeth.sh > teeth.out
 
 `@sct`
 ```{python}
-msg="Have you correctly redirected the result of `bash teeth.sh` to `teeth.out` with the `>`?"
+msg="Presmerovali ste správne výsledok príkazu `bash teeth.sh` do `teeth.out` pomocou `>`?"
 Ex().multi(
   has_cwd('/home/repl'),
   check_correct(
@@ -443,13 +438,12 @@ Ex().multi(
       has_code(r'17 wisdom', incorrect_msg=msg)
     ),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+teeth.sh", incorrect_msg = 'Did you run the `teeth.sh` file?'),
-      has_code(">\s+teeth.out", incorrect_msg = 'Did you redirect to the `teeth.out` file?')
+      has_code("bash", incorrect_msg = 'Zavolali ste `bash`?'),
+      has_code("bash\s+teeth.sh", incorrect_msg = 'Spustili ste súbor `teeth.sh`?'),
+      has_code(">\s+teeth.out", incorrect_msg = 'Presmerovali ste výstup do súboru `teeth.out`?')
     )
   )
 )
-
 ```
 
 ***
@@ -461,10 +455,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `cat teeth.out` to inspect your results.
+Spustite `cat teeth.out` a skontrolujte výsledky.
 
 `@hint`
-Remember, you can type the first few characters of a filename and then press the tab key to auto-complete.
+Nezabudnite, že môžete napísať prvých pár znakov názvu súboru a potom stlačiť kláves Tab na automatické doplnenie.
 
 `@solution`
 ```{shell}
@@ -479,18 +473,17 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("cat", incorrect_msg = 'Did you call `cat`?'),
-      has_code("teeth.out", incorrect_msg = 'Did you specify the `teeth.out` file?')
+      has_code("cat", incorrect_msg = 'Zavolali ste `cat`?'),
+      has_code("teeth.out", incorrect_msg = 'Uviedli ste súbor `teeth.out`?')
     )
   )
 )
-Ex().success_msg("Nice! This all may feel contrived at first, but the nice thing is that you are automating parts of your workflow step by step. Something that comes in really handy as a data scientist!")
-
+Ex().success_msg("Výborne! Toto všetko môže na prvý pohľad pôsobiť trochu umelo, no dobrou správou je, že si krok po kroku automatizujete časti svojho pracovného postupu. To sa ako dátovému vedcovi určite zíde!")
 ```
 
 ---
 
-## How can I pass filenames to scripts?
+## Ako môžem skriptom odovzdať názvy súborov?
 
 ```yaml
 type: BulletConsoleExercise
@@ -498,26 +491,25 @@ key: c2623b9c14
 xp: 100
 ```
 
-A script that processes specific files is useful as a record of what you did, but one that allows you to process any files you want is more useful.
-To support this,
-you can use the special expression `$@` (dollar sign immediately followed by at-sign)
-to mean "all of the command-line parameters given to the script".
+Skript, ktorý spracúva konkrétne súbory, je užitočný ako záznam toho, čo ste urobili, ale ešte užitočnejší je skript, ktorý umožňuje spracovať ľubovoľné súbory.
+Na tento účel môžete použiť špeciálny výraz `$@` (znak dolára, hneď za ktorým nasleduje znak zavináča),
+ktorý znamená „všetky parametre príkazového riadka zadané skriptu".
 
-For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
+Ak napríklad súbor `unique-lines.sh` obsahuje `sort $@ | uniq`, po spustení príkazu:
 
 ```{shell}
 bash unique-lines.sh seasonal/summer.csv
 ```
 
-the shell replaces `$@` with `seasonal/summer.csv` and processes one file. If you run this:
+shell nahradí `$@` za `seasonal/summer.csv` a spracuje jeden súbor. Ak spustíte:
 
 ```{shell}
 bash unique-lines.sh seasonal/summer.csv seasonal/autumn.csv
 ```
 
-it processes two data files, and so on.
+spracuje dva dátové súbory, a tak ďalej.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_pripomíname, že ak chcete uložiť to, čo ste napísali v editore Nano, stlačte `Ctrl` + `O`, potom Enter na potvrdenie názvu súboru a nakoniec `Ctrl` + `X` na ukončenie editora._
 
 `@pre_exercise_code`
 ```{python}
@@ -534,13 +526,13 @@ xp: 50
 ```
 
 `@instructions`
-Edit the script `count-records.sh` with Nano and fill in the two `____` placeholders
-with `$@` and `-l` (_the letter_) respectively so that it counts the number of lines in one or more files,
-excluding the first line of each.
+Upravte skript `count-records.sh` pomocou editora Nano a doplňte dve zástupné miesta `____`
+za `$@` a `-l` (_písmeno_), aby skript počítal počet riadkov v jednom alebo viacerých súboroch,
+okrem prvého riadku každého z nich.
 
 `@hint`
-* Use `nano count-records.sh` to edit the filename.
-* Make sure you are specifying the _letter_ `-l`, and not the number one.
+* Použite `nano count-records.sh` na úpravu súboru.
+* Uistite sa, že zadávate _písmeno_ `-l`, a nie číslicu jeden.
 
 `@solution`
 ```{shell}
@@ -552,13 +544,12 @@ cp /solutions/count-records.sh ~
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `count-records.sh` reads `tail -q -n +2 $@ | wc -l`? Use `nano count-records.sh` again to make the required changes."
+msg="Nahradili ste miesta na doplnenie správne tak, aby príkaz v súbore `count-records.sh` znel `tail -q -n +2 $@ | wc -l`? Použite znova `nano count-records.sh` na vykonanie potrebných zmien."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/count-records.sh').\
         has_code('tail\s+-q\s+-n\s+\+2\s+\$\@\s+\|\s+wc\s+-l', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -570,11 +561,11 @@ xp: 50
 ```
 
 `@instructions`
-Run `count-records.sh` on `seasonal/*.csv`
-and redirect the output to `num-records.out` using `>`.
+Spustite `count-records.sh` na `seasonal/*.csv`
+a presmerujte výstup do `num-records.out` pomocou `>`.
 
 `@hint`
-Use `>` to redirect the output.
+Na presmerovanie výstupu použite `>`.
 
 `@solution`
 ```{shell}
@@ -589,20 +580,19 @@ Ex().multi(
   check_correct(
     check_file('/home/repl/num-records.out').has_code(r'92'),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+count-records.sh", incorrect_msg = 'Did you run the `count-records.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-      has_code(">\s+num-records.out", incorrect_msg = 'Did you redirect to the `num-records.out` file?')
+      has_code("bash", incorrect_msg = 'Zavolali ste `bash`?'),
+      has_code("bash\s+count-records.sh", incorrect_msg = 'Spustili ste súbor `count-records.sh`?'),
+      has_code("seasonal/\*", incorrect_msg = 'Špecifikovali ste súbory na spracovanie pomocou `seasonal/*`?'),
+      has_code(">\s+num-records.out", incorrect_msg = 'Presmerovali ste výstup do súboru `num-records.out`?')
     )
   )
 )
-Ex().success_msg("A job well done! Your shell power is ever-expanding!")
-
+Ex().success_msg("Výborná práca! Vaša sila v príkazovom riadku sa stále rozrastá!")
 ```
 
 ---
 
-## How can I process a single argument?
+## Ako môžem spracovať jeden argument?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -610,42 +600,41 @@ key: 4092cb4cda
 xp: 50
 ```
 
-As well as `$@`,
-the shell lets you use `$1`, `$2`, and so on to refer to specific command-line parameters.
-You can use this to write commands that feel simpler or more natural than the shell's.
-For example,
-you can create a script called `column.sh` that selects a single column from a CSV file
-when the user provides the filename as the first parameter and the column as the second:
+Okrem `$@`
+vám shell umožňuje použiť aj `$1`, `$2` a tak ďalej na odkazovanie na konkrétne parametre príkazového riadka.
+Vďaka tomu môžete písať príkazy, ktoré pôsobia jednoduchšie alebo prirodzenejšie než príkazy shellu.
+Napríklad môžete vytvoriť skript s názvom `column.sh`, ktorý vyberie jeden stĺpec zo súboru CSV,
+ak používateľ zadá názov súboru ako prvý parameter a stĺpec ako druhý:
 
 ```{shell}
 cut -d , -f $2 $1
 ```
 
-and then run it using:
+a potom ho spustíte takto:
 
 ```{shell}
 bash column.sh seasonal/autumn.csv 1
 ```
 
-Notice how the script uses the two parameters in reverse order.
+Všimnite si, že skript používa oba parametre v opačnom poradí.
 
 <hr>
 
-The script `get-field.sh` is supposed to take a filename,
-the number of the row to select,
-the number of the column to select,
-and print just that field from a CSV file.
-For example:
+Skript `get-field.sh` má prijať názov súboru,
+číslo riadka, ktorý sa má vybrať,
+číslo stĺpca, ktorý sa má vybrať,
+a vypísať iba toto pole zo súboru CSV.
+Napríklad:
 
 ```
 bash get-field.sh seasonal/summer.csv 4 2
 ```
 
-should select the second field from line 4 of `seasonal/summer.csv`.
-Which of the following commands should be put in `get-field.sh` to do that?
+by malo vybrať druhé pole zo 4. riadka súboru `seasonal/summer.csv`.
+Ktorý z nasledujúcich príkazov by sa mal vložiť do `get-field.sh`, aby sa to dosiahlo?
 
 `@hint`
-Remember that command-line parameters are numbered left to right.
+Nezabudnite, že parametre príkazového riadka sú číslované zľava doprava.
 
 `@possible_answers`
 - `head -n $1 $2 | tail -n 1 | cut -d , -f $3`
@@ -654,14 +643,14 @@ Remember that command-line parameters are numbered left to right.
 - `head -n $2 $3 | tail -n 1 | cut -d , -f $1`
 
 `@feedback`
-- No: that will try to use the filename as the number of lines to select with `head`.
-- Correct!
-- No: that will try to use the column number as the line number and vice versa.
-- No: that will use the field number as the filename and vice versa.
+- Nie: tým by ste sa pokúsili použiť názov súboru ako počet riadkov, ktoré má vybrať príkaz `head`.
+- Správne!
+- Nie: tým by ste sa pokúsili použiť číslo stĺpca ako číslo riadka a naopak.
+- Nie: tým by sa použilo číslo poľa ako názov súboru a naopak.
 
 ---
 
-## How can one shell script do many things?
+## Ako môže jeden shell skript robiť viacero vecí?
 
 ```yaml
 type: TabConsoleExercise
@@ -669,11 +658,11 @@ key: 846bc70e9d
 xp: 100
 ```
 
-Our shells scripts so far have had a single command or pipe, but a script can contain many lines of commands. For example, you can create one that tells you how many records are in the shortest and longest of your data files, i.e., the range of your datasets' lengths.
+Naše shellové skripty doteraz obsahovali iba jeden príkaz alebo rúru, no skript môže obsahovať aj viacero riadkov príkazov. Môžete napríklad vytvoriť skript, ktorý vám povie, koľko záznamov má najkratší a najdlhší z vašich dátových súborov – teda rozsah dĺžok vašich množín dát.
 
-Note that in Nano, "copy and paste" is achieved by navigating to the line you want to copy, pressing `CTRL` + `K` to cut the line, then `CTRL` + `U` twice to paste two copies of it.
+V Nano sa „kopírovanie a vkladanie" robí tak, že prejdete na riadok, ktorý chcete skopírovať, stlačíte `CTRL` + `K` na jeho vystrihnutie a potom dvakrát `CTRL` + `U` na vloženie dvoch kópií.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Pripomíname, že ak chcete uložiť to, čo ste napísali v Nano, stlačte `Ctrl` + `O` na zápis súboru, potom Enter na potvrdenie názvu súboru a napokon `Ctrl` + `X` na ukončenie editora._
 
 `@pre_exercise_code`
 ```{python}
@@ -690,15 +679,15 @@ xp: 25
 ```
 
 `@instructions`
-Use Nano to edit the script `range.sh`
-and replace the two `____` placeholders
-with `$@` and `-v`
-so that it lists the names and number of lines in all of the files given on the command line
-*without* showing the total number of lines in all files.
-(Do not try to subtract the column header lines from the files.)
+V Nano upravte skript `range.sh`
+a nahraďte oba zástupné znaky `____`
+hodnotami `$@` a `-v`,
+aby vypísal názvy a počet riadkov všetkých súborov zadaných v príkazovom riadku
+*bez* zobrazenia celkového počtu riadkov vo všetkých súboroch.
+(Neodčítavajte riadky so záhlavím stĺpcov zo súborov.)
 
 `@hint`
-Use `wc -l $@` to count lines in all the files given on the command line.
+Pomocou `wc -l $@` spočítate riadky vo všetkých súboroch zadaných v príkazovom riadku.
 
 `@solution`
 ```{shell}
@@ -710,13 +699,12 @@ cp /solutions/range-1.sh range.sh
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `range.sh` reads `wc -l $@ | grep -v total`? Use `nano range.sh` again to make the required changes."
+msg="Nahradili ste prázdne miesta správne tak, aby príkaz v `range.sh` znel `wc -l $@ | grep -v total`? Použite znova `nano range.sh`, aby ste vykonali potrebné zmeny."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').\
         has_code(r'wc\s+-l\s+\$@\s+\|\s+grep\s+-v\s+total', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -728,9 +716,9 @@ xp: 25
 ```
 
 `@instructions`
-Use Nano again to add `sort -n` and `head -n 1` in that order
-to the pipeline in `range.sh`
-to display the name and line count of the shortest file given to it.
+Znova v Nano pridajte `sort -n` a `head -n 1` v tomto poradí
+do rúry v `range.sh`,
+aby sa zobrazil názov a počet riadkov najkratšieho zo zadaných súborov.
 
 `@hint`
 
@@ -745,13 +733,12 @@ cp /solutions/range-2.sh range.sh
 
 `@sct`
 ```{python}
-msg="Have you added `sort -n` and `head -n 1` with pipes to the `range.sh` file? Use `nano range.sh` again to make the required changes."
+msg="Pridali ste `sort -n` a `head -n 1` spolu s rúrami do súboru `range.sh`? Opäť použite `nano range.sh`, aby ste vykonali potrebné zmeny."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').\
         has_code(r'wc\s+-l\s+\$@\s+\|\s+grep\s+-v\s+total\s+\|\s+sort\s+-n\s+|\s+head\s+-n\s+1', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -763,13 +750,13 @@ xp: 25
 ```
 
 `@instructions`
-Again using Nano, add a second line to `range.sh` to print the name and record count of
-the *longest* file in the directory *as well as* the shortest.
-This line should be a duplicate of the one you have already written,
-but with `sort -n -r` rather than `sort -n`.
+Znova v Nano pridajte do `range.sh` druhý riadok, ktorý vypíše názov a počet záznamov
+*najdlhšieho* súboru v priečinku *aj* najkratšieho.
+Tento riadok by mal byť kópiou toho, ktorý ste už napísali,
+no namiesto `sort -n` použite `sort -n -r`.
 
 `@hint`
-Copy the first line and modify the sorting order.
+Skopírujte prvý riadok a upravte poradie triedenia.
 
 `@solution`
 ```{shell}
@@ -781,8 +768,8 @@ cp /solutions/range-3.sh range.sh
 
 `@sct`
 ```{python}
-msg1="Keep the first line in the `range.sh` file: `wc -l $@ | grep -v total | sort -n | head -n 1`"
-msg2="Have you duplicated the first line in `range.sh` and made a small change? `sort -n -r` instead of `sort -n`!"
+msg1="Ponechajte prvý riadok v súbore `range.sh`: `wc -l $@ | grep -v total | sort -n | head -n 1`"
+msg2="Duplikovali ste prvý riadok v súbore `range.sh` a urobili ste v ňom malú zmenu? `sort -n -r` namiesto `sort -n`!"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').multi(
@@ -790,7 +777,6 @@ Ex().multi(
         has_code(r'wc\s+-l\s+\$@\s+\|\s+grep\s+-v\s+total\s+\|\s+sort\s+-n\s+-r\s+|\s+head\s+-n\s+1', incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -802,13 +788,13 @@ xp: 25
 ```
 
 `@instructions`
-Run the script on the files in the `seasonal` directory
-using `seasonal/*.csv` to match all of the files
-and redirect the output using `>`
-to a file called `range.out` in your home directory.
+Spustite skript na súboroch v priečinku `seasonal`
+pomocou `seasonal/*.csv`, aby ste zachytili všetky súbory,
+a presmerujte výstup pomocou `>`
+do súboru s názvom `range.out` vo svojom domovskom priečinku.
 
 `@hint`
-Use `bash range.sh` to run your script, `seasonal/*.csv` to specify files, and `> range.out` to redirect the output.
+Pomocou `bash range.sh` spustite svoj skript, pomocou `seasonal/*.csv` zadajte súbory a pomocou `> range.out` presmerujte výstup.
 
 `@solution`
 ```{shell}
@@ -818,24 +804,23 @@ bash range.sh seasonal/*.csv > range.out
 
 `@sct`
 ```{python}
-msg="Have you correctly redirected the result of `bash range.sh seasonal/*.csv` to `range.out` with the `>`?"
+msg="Presmerovali ste správne výstup príkazu `bash range.sh seasonal/*.csv` do súboru `range.out` pomocou `>`?"
 Ex().multi(
 has_cwd('/home/repl'),
 multi(
-has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-has_code("bash\s+range.sh", incorrect_msg = 'Did you run the `range.sh` file?'),
-has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-has_code(">\s+range.out", incorrect_msg = 'Did you redirect to the `range.out` file?')
+has_code("bash", incorrect_msg = 'Zavolali ste `bash`?'),
+has_code("bash\s+range.sh", incorrect_msg = 'Spustili ste súbor `range.sh`?'),
+has_code("seasonal/\*", incorrect_msg = 'Špecifikovali ste súbory na spracovanie pomocou `seasonal/*`?'),
+has_code(">\s+range.out", incorrect_msg = 'Presmerovali ste výstup do súboru `range.out`?')
 )
 )
 
-Ex().success_msg("This is going well. Head over to the next exercise to learn about writing loops!")
-
+Ex().success_msg("Výborne. Prejdite na ďalšie cvičenie, kde sa naučíte písať slučky!")
 ```
 
 ---
 
-## How can I write loops in a shell script?
+## ako môžem písať cykly v shellovom skripte?
 
 ```yaml
 type: BulletConsoleExercise
@@ -843,7 +828,7 @@ key: 6be8ca6009
 xp: 100
 ```
 
-Shell scripts can also contain loops. You can write them using semi-colons, or split them across lines without semi-colons to make them more readable:
+shellové skripty môžu obsahovať aj cykly. Môžete ich zapísať pomocou bodkočiarok, alebo ich rozdeliť na riadky bez bodkočiarok, čo je prehľadnejšie:
 
 ```{shell}
 # Print the first and last data records of each file.
@@ -854,11 +839,11 @@ do
 done
 ```
 
-(You don't have to indent the commands inside the loop, but doing so makes things clearer.)
+(príkazy vo vnútri cyklu nemusíte odsadzovať, ale vďaka odsadeniu je zápis prehľadnejší.)
 
-The first line of this script is a **comment** to tell readers what the script does. Comments start with the `#` character and run to the end of the line. Your future self will thank you for adding brief explanations like the one shown here to every script you write.
+prvý riadok tohto skriptu je **komentár**, ktorý čitateľovi hovorí, čo skript robí. komentáre začínajú znakom `#` a pokračujú až do konca riadka. vaše budúce ja vám poďakuje za stručné vysvetlenia, akým je toto, pridané ku každému skriptu, ktorý napíšete.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_pripomíname, že ak chcete uložiť napísané v editore nano, stlačte `Ctrl` + `O`, čím zapíšete súbor, potom Enter na potvrdenie názvu súboru a napokon `Ctrl` + `X` na ukončenie editora._
 
 `@pre_exercise_code`
 ```{python}
@@ -875,12 +860,12 @@ xp: 35
 ```
 
 `@instructions`
-Fill in the placeholders in the script `date-range.sh`
-with `$filename` (twice), `head`, and `tail`
-so that it prints the first and last date from one or more files.
+doplňte zástupné znaky v skripte `date-range.sh`
+pomocou `$filename` (dvakrát), `head` a `tail`
+tak, aby vypísal prvý a posledný dátum z jedného alebo viacerých súborov.
 
 `@hint`
-Remember to use `$filename` to get the current value of the loop variable.
+nezabudnite použiť `$filename` na získanie aktuálnej hodnoty premennej cyklu.
 
 `@solution`
 ```{shell}
@@ -892,7 +877,7 @@ cp /solutions/date-range.sh date-range.sh
 
 `@sct`
 ```{python}
-msgpatt="In `date-range.sh`, have you changed the %s line in the loop to be `%s`? Use `nano date-range.sh` to make changes."
+msgpatt="V `date-range.sh` ste zmenili %s riadok v cykle tak, aby znel `%s`? Na vykonanie zmien použite `nano date-range.sh`."
 cmdpatt = 'cut -d , -f 1 $filename | grep -v Date | sort | %s -n 1'
 msg1=msgpatt%('first', cmdpatt%'head')
 msg2=msgpatt%('second', cmdpatt%'tail')
@@ -906,7 +891,6 @@ Ex().multi(
         has_code(patt2, incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -918,11 +902,11 @@ xp: 35
 ```
 
 `@instructions`
-Run `date-range.sh` on all four of the seasonal data files
-using `seasonal/*.csv` to match their names.
+spustite `date-range.sh` na všetkých štyroch sezónnych dátových súboroch
+pomocou výrazu `seasonal/*.csv`, ktorý zodpovedá ich názvom.
 
 `@hint`
-The wildcard expression should start with the directory name.
+výraz so zástupným znakom by mal začínať názvom priečinka.
 
 `@solution`
 ```{shell}
@@ -937,13 +921,12 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+date-range.sh", incorrect_msg = 'Did you run the `date-range.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?')
+      has_code("bash", incorrect_msg = 'Zavolali ste `bash`?'),
+      has_code("bash\s+date-range.sh", incorrect_msg = 'Spustili ste súbor `date-range.sh`?'),
+      has_code("seasonal/\*", incorrect_msg = 'Špecifikovali ste súbory na spracovanie pomocou `seasonal/*`?')
     )
   )
 )
-
 ```
 
 ***
@@ -955,11 +938,11 @@ xp: 30
 ```
 
 `@instructions`
-Run `date-range.sh` on all four of the seasonal data files using `seasonal/*.csv` to match their names,
-and pipe its output to `sort` to see that your scripts can be used just like Unix's built-in commands.
+spustite `date-range.sh` na všetkých štyroch sezónnych dátových súboroch pomocou výrazu `seasonal/*.csv`, ktorý zodpovedá ich názvom,
+a presmerujte jeho výstup rúrou do `sort`, aby ste videli, že vaše skripty možno používať rovnako ako vstavané príkazy unixu.
 
 `@hint`
-Use the same wildcard expression you used earlier.
+použite rovnaký výraz so zástupným znakom, aký ste použili predtým.
 
 `@solution`
 ```{shell}
@@ -974,21 +957,20 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+date-range.sh", incorrect_msg = 'Did you run the `date-range.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-      has_code("|", incorrect_msg = 'Did you pipe from the script output to `sort`?'),
-      has_code("sort", incorrect_msg = 'Did you call `sort`?')
+      has_code("bash", incorrect_msg = 'Zavolali ste `bash`?'),
+      has_code("bash\s+date-range.sh", incorrect_msg = 'Spustili ste súbor `date-range.sh`?'),
+      has_code("seasonal/\*", incorrect_msg = 'Zadali ste súbory na spracovanie pomocou `seasonal/*`?'),
+      has_code("|", incorrect_msg = 'Presmerovali ste výstup skriptu rúrou do `sort`?'),
+      has_code("sort", incorrect_msg = 'Zavolali ste `sort`?')
     )
   )
 )
-Ex().success_msg("Magic! Notice how composable all the things we've learned are.")
-
+Ex().success_msg("Magické! Všimnite si, aké kombinovateľné sú všetky veci, ktoré sme sa naučili.")
 ```
 
 ---
 
-## What happens when I don't provide filenames?
+## čo sa stane, ak neuvediem názvy súborov?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -996,42 +978,41 @@ key: 8a162c4d54
 xp: 50
 ```
 
-A common mistake in shell scripts (and interactive commands) is to put filenames in the wrong place.
-If you type:
+bežnou chybou v shellových skriptoch (a interaktívnych príkazoch) je umiestniť názvy súborov na nesprávne miesto.
+ak napíšete:
 
 ```{shell}
 tail -n 3
 ```
 
-then since `tail` hasn't been given any filenames,
-it waits to read input from your keyboard.
-This means that if you type:
+príkaz `tail` nedostal žiadny názov súboru, a preto čaká na vstup z klávesnice.
+to znamená, že ak napíšete:
 
 ```{shell}
 head -n 5 | tail -n 3 somefile.txt
 ```
 
-then `tail` goes ahead and prints the last three lines of `somefile.txt`,
-but `head` waits forever for keyboard input,
-since it wasn't given a filename and there isn't anything ahead of it in the pipeline.
+príkaz `tail` vypíše posledné tri riadky súboru `somefile.txt`,
+ale `head` čaká donekonečna na vstup z klávesnice,
+pretože nedostal názov súboru a pred ním v reťazci príkazov nič nie je.
 
 <hr>
 
-Suppose you do accidentally type:
+predstavte si, že ste omylom napísali:
 
 ```{shell}
 head -n 5 | tail -n 3 somefile.txt
 ```
 
-What should you do next?
+čo by ste mali urobiť ďalej?
 
 `@possible_answers`
-- Wait 10 seconds for `head` to time out.
-- Type `somefile.txt` and press Enter to give `head` some input.
-- Use `Ctrl` + `C` to stop the running `head` program.
+- počkať 10 sekúnd, kým `head` vyprší časový limit.
+- napísať `somefile.txt` a stlačiť Enter, aby ste príkazu `head` poskytli nejaký vstup.
+- použiť `Ctrl` + `C` na zastavenie bežiaceho programu `head`.
 
 `@hint`
-What does `head` do if it doesn't have a filename and nothing is upstream from it?
+čo robí `head`, ak nedostane názov súboru a pred ním v reťazci príkazov nič nie je?
 
 `@pre_exercise_code`
 ```{python}
@@ -1040,8 +1021,8 @@ What does `head` do if it doesn't have a filename and nothing is upstream from i
 
 `@sct`
 ```{python}
-a1 = 'No, commands will not time out.'
-a2 = 'No, that will give `head` the text `somefile.txt` to process, but then it will hang up waiting for still more input.'
-a3 = "Yes! You should use `Ctrl` + `C` to stop a running program. This concludes this introductory course! If you're interested to learn more command line tools, we thoroughly recommend taking our free intro to Git course!"
+a1 = 'Nie, príkazy nevyprší časový limit.'
+a2 = 'Nie, tým sa príkazu `head` odovzdá text `somefile.txt` na spracovanie, no potom bude čakať na ďalší vstup.'
+a3 = "Áno! Na zastavenie bežiaceho programu by ste mali použiť `Ctrl` + `C`. Týmto sa tento úvodný kurz končí! Ak máte záujem naučiť sa viac o nástrojoch príkazového riadka, vrelo odporúčame absolvovať náš bezplatný úvodný kurz do Gitu!"
 Ex().has_chosen(3, [a1, a2, a3])
 ```

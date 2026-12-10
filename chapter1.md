@@ -1,17 +1,17 @@
 ---
-title: Manipulating files and directories
+title: Práca so súbormi a priečinkami
 description: >-
-  This chapter is a brief introduction to the Unix shell. You'll learn why it is
-  still in use after almost 50 years, how it compares to the graphical tools you
-  may be more familiar with, how to move around in the shell, and how to create,
-  modify, and delete files and folders.
+  Táto kapitola je stručným úvodom do shellu Unix. Dozviete sa, prečo sa používa
+  aj po takmer 50 rokoch, ako sa líši od grafických nástrojov, ktoré možno
+  poznáte lepšie, ako sa v shelli pohybovať a ako vytvárať, upravovať a mazať
+  súbory a priečinky.
 free_preview: true
 lessons:
   - nb_of_exercises: 12
-    title: How does the shell compare to a desktop interface?
+    title: Ako sa shell porovnáva s grafickým rozhraním?
 ---
 
-## How does the shell compare to a desktop interface?
+## ako sa shell porovnáva s grafickým rozhraním počítača?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -19,51 +19,50 @@ key: badd717ea4
 xp: 50
 ```
 
-An operating system like Windows, Linux, or Mac OS is a special kind of program.
-It controls the computer's processor, hard drive, and network connection,
-but its most important job is to run other programs.
+Operačný systém ako Windows, Linux alebo Mac OS je špeciálny druh programu.
+Riadi procesor počítača, pevný disk a sieťové pripojenie,
+ale jeho najdôležitejšou úlohou je spúšťať iné programy.
 
-Since human beings aren't digital,
-they need an interface to interact with the operating system.
-The most common one these days is a graphical file explorer,
-which translates clicks and double-clicks into commands to open files and run programs.
-Before computers had graphical displays,
-though,
-people typed instructions into a program called a **command-line shell**.
-Each time a command is entered,
-the shell runs some other programs,
-prints their output in human-readable form,
-and then displays a *prompt* to signal that it's ready to accept the next command.
-(Its name comes from the notion that it's the "outer shell" of the computer.)
+Keďže ľudia nie sú digitálni,
+potrebujú na komunikáciu s operačným systémom nejaké rozhranie.
+Najbežnejším je dnes grafický správca súborov,
+ktorý prekladá kliknutia a dvojkliky na príkazy na otváranie súborov a spúšťanie programov.
+Predtým, ako mali počítače grafické displeje,
+však ľudia zadávali pokyny do programu nazývaného **príkazový shell**.
+Zakaždým, keď zadáte príkaz,
+shell spustí nejaké ďalšie programy,
+vypíše ich výstup v ľudsky čitateľnej podobe
+a potom zobrazí *výzvu*, ktorá signalizuje, že je pripravený prijať ďalší príkaz.
+(Jeho názov vychádza z myšlienky, že ide o „vonkajší obal" počítača.)
 
-Typing commands instead of clicking and dragging may seem clumsy at first,
-but as you will see,
-once you start spelling out what you want the computer to do,
-you can combine old commands to create new ones
-and automate repetitive operations
-with just a few keystrokes.
+Zadávanie príkazov namiesto klikania a ťahania môže spočiatku pôsobiť nešikovne,
+ale ako uvidíte,
+akonáhle začnete počítaču presne hovoriť, čo má robiť,
+môžete kombinovať staré príkazy a vytvárať z nich nové
+a automatizovať opakujúce sa operácie
+iba pomocou niekoľkých stlačení klávesov.
 
 <hr>
-What is the relationship between the graphical file explorer that most people use and the command-line shell?
+Aký je vzťah medzi grafickým správcom súborov, ktorý väčšina ľudí používa, a príkazovým shellom?
 
 `@hint`
-Remember that a user can only interact with an operating system through a program.
+nezabudnite, že používateľ môže s operačným systémom komunikovať iba prostredníctvom nejakého programu.
 
 `@possible_answers`
-- The file explorer lets you view and edit files, while the shell lets you run programs.
-- The file explorer is built on top of the shell.
-- The shell is part of the operating system, while the file explorer is separate.
-- [They are both interfaces for issuing commands to the operating system.]
+- správca súborov umožňuje zobrazovať a upravovať súbory, zatiaľ čo shell umožňuje spúšťať programy.
+- správca súborov je postavený na shelle.
+- shell je súčasťou operačného systému, zatiaľ čo správca súborov je samostatný.
+- [oba sú rozhrania na zadávanie príkazov operačnému systému.]
 
 `@feedback`
-- Both allow you to view and edit files and run programs.
-- Graphical file explorers and the shell both call the same underlying operating system functions.
-- The shell and the file explorer are both programs that translate user commands (typed or clicked) into calls to the operating system.
-- Correct! Both take the user's commands (whether typed or clicked) and send them to the operating system.
+- oba umožňujú zobrazovať a upravovať súbory a spúšťať programy.
+- grafické správcovia súborov aj shell volajú tie isté základné funkcie operačného systému.
+- shell aj správca súborov sú programy, ktoré prekladajú príkazy používateľa (napísané alebo kliknuté) na volania operačného systému.
+- správne! oba zoberú príkazy používateľa (napísané alebo kliknuté) a odošlú ich operačnému systému.
 
 ---
 
-## Where am I?
+## Kde sa nachádzam?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -71,22 +70,22 @@ key: 7c1481dbd3
 xp: 50
 ```
 
-The **filesystem** manages files and directories (or folders).
-Each is identified by an **absolute path**
-that shows how to reach it from the filesystem's **root directory**:
-`/home/repl` is the directory `repl` in the directory `home`,
-while `/home/repl/course.txt` is a file `course.txt` in that directory,
-and `/` on its own is the root directory.
+**Súborový systém** spravuje súbory a adresáre (alebo priečinky).
+Každý z nich je identifikovaný **absolútnou cestou**,
+ktorá ukazuje, ako sa k nemu dostať z **koreňového adresára** súborového systému:
+`/home/repl` je adresár `repl` v adresári `home`,
+`/home/repl/course.txt` je súbor `course.txt` v tomto adresári
+a samotné `/` je koreňový adresár.
 
-To find out where you are in the filesystem,
-run the command `pwd`
-(short for "**p**rint **w**orking **d**irectory").
-This prints the absolute path of your **current working directory**,
-which is where the shell runs commands and looks for files by default.
+Ak chcete zistiť, kde sa práve nachádzate v súborovom systéme,
+spustite príkaz `pwd`
+(skratka z „**p**rint **w**orking **d**irectory").
+Tento príkaz vypíše absolútnu cestu vášho **aktuálneho pracovného adresára**,
+teda miesta, kde shell štandardne spúšťa príkazy a hľadá súbory.
 
 <hr>
-Run `pwd`.
-Where are you right now?
+Spustite `pwd`.
+Kde sa práve nachádzate?
 
 `@possible_answers`
 - `/home`
@@ -94,7 +93,7 @@ Where are you right now?
 - `/home/repl`
 
 `@hint`
-Unix systems typically place all users' home directories underneath `/home`.
+Unixové systémy zvyčajne umiestňujú domovské priečinky všetkých používateľov do adresára `/home`.
 
 `@pre_exercise_code`
 ```{python}
@@ -111,7 +110,7 @@ Ex().has_chosen(3, [err, err, correct])
 
 ---
 
-## How can I identify files and directories?
+## Ako môžem identifikovať súbory a priečinky?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -119,24 +118,24 @@ key: f5b0499835
 xp: 50
 ```
 
-`pwd` tells you where you are.
-To find out what's there,
-type `ls` (which is short for "**l**i**s**ting") and press the enter key.
-On its own,
-`ls` lists the contents of your current directory
-(the one displayed by `pwd`).
-If you add the names of some files,
-`ls` will list them,
-and if you add the names of directories,
-it will list their contents.
-For example,
-`ls /home/repl` shows you what's in your starting directory
-(usually called your **home directory**).
+`pwd` vám povie, kde sa nachádzate.
+Ak chcete zistiť, čo sa tam nachádza,
+zadajte `ls` (skratka anglického slova „**l**i**s**ting", čiže výpis) a stlačte kláves enter.
+Samotný príkaz
+`ls` vypíše obsah aktuálneho priečinka
+(toho, ktorý zobrazuje `pwd`).
+Ak pridáte názvy niektorých súborov,
+`ls` ich vypíše,
+a ak pridáte názvy priečinkov,
+vypíše ich obsah.
+Napríklad
+`ls /home/repl` zobrazí obsah vášho úvodného priečinka
+(zvyčajne nazývaného **domovský priečinok**).
 
 <hr>
-Use `ls` with an appropriate argument to list the files in the directory `/home/repl/seasonal`
-(which holds information on dental surgeries by date, broken down by season).
-Which of these files is *not* in that directory?
+Použite `ls` so správnym argumentom, aby ste vypísali súbory v priečinku `/home/repl/seasonal`
+(ktorý obsahuje informácie o zubných zákrokoch podľa dátumu, rozdelené podľa ročných období).
+Ktorý z týchto súborov sa *nenachádza* v danom priečinku?
 
 `@possible_answers`
 - `autumn.csv`
@@ -145,7 +144,7 @@ Which of these files is *not* in that directory?
 - `winter.csv`
 
 `@hint`
-If you give `ls` a path, it shows what's in that path.
+Ak príkazu `ls` zadáte cestu, zobrazí, čo sa v nej nachádza.
 
 `@pre_exercise_code`
 ```{python}
@@ -154,15 +153,15 @@ If you give `ls` a path, it shows what's in that path.
 
 `@sct`
 ```{python}
-err = "That file is in the `seasonal` directory."
-correct = "Correct - that file is *not* in the `seasonal` directory."
+err = "Tento súbor sa nachádza v priečinku `seasonal`."
+correct = "Správne - tento súbor sa *nenachádza* v priečinku `seasonal`."
 
 Ex().has_chosen(2, [err, correct, err, err])
 ```
 
 ---
 
-## How else can I identify files and directories?
+## ako inak môžem identifikovať súbory a priečinky?
 
 ```yaml
 type: BulletConsoleExercise
@@ -170,13 +169,13 @@ key: a766184b59
 xp: 100
 ```
 
-An absolute path is like a latitude and longitude: it has the same value no matter where you are. A **relative path**, on the other hand, specifies a location starting from where you are: it's like saying "20 kilometers north".
+absolútna cesta je ako zemepisná šírka a dĺžka: má rovnakú hodnotu bez ohľadu na to, kde sa nachádzate. **relatívna cesta** naproti tomu určuje umiestnenie vzhľadom na to, kde práve ste: je to ako povedať „20 kilometrov na sever".
 
-As examples:
-- If you are in the directory `/home/repl`, the **relative** path `seasonal` specifies the same directory as the **absolute** path `/home/repl/seasonal`. 
-- If you are in the directory `/home/repl/seasonal`, the **relative** path `winter.csv` specifies the same file as the **absolute** path `/home/repl/seasonal/winter.csv`.
+príklady:
+- ak sa nachádzate v priečinku `/home/repl`, **relatívna** cesta `seasonal` určuje ten istý priečinok ako **absolútna** cesta `/home/repl/seasonal`. 
+- ak sa nachádzate v priečinku `/home/repl/seasonal`, **relatívna** cesta `winter.csv` určuje ten istý súbor ako **absolútna** cesta `/home/repl/seasonal/winter.csv`.
 
-The shell decides if a path is absolute or relative by looking at its first character: If it begins with `/`, it is absolute. If it *does not* begin with `/`, it is relative.
+shell určuje, či je cesta absolútna alebo relatívna, podľa jej prvého znaku: ak začína znakom `/`, je absolútna. ak *nezačína* znakom `/`, je relatívna.
 
 `@pre_exercise_code`
 ```{python}
@@ -192,12 +191,12 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`. Use `ls` with a **relative path** to list the file that has an absolute path of `/home/repl/course.txt` (and only that file).
+nachádzate sa v `/home/repl`. pomocou príkazu `ls` a **relatívnej cesty** vypíšte súbor, ktorého absolútna cesta je `/home/repl/course.txt` (a iba tento súbor).
 
 `@hint`
-You can often construct the relative path to a file or directory below your current location
-by subtracting the absolute path of your current location
-from the absolute path of the thing you want.
+relatívnu cestu k súboru alebo priečinku pod vaším aktuálnym umiestnením väčšinou zostavíte tak,
+že od absolútnej cesty k požadovanému objektu
+odpočítate absolútnu cestu vášho aktuálneho umiestnenia.
 
 `@solution`
 ```{shell}
@@ -209,13 +208,12 @@ ls course.txt
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), # to prevent `echo "course.txt"`
+    has_code("ls", incorrect_msg = "Nezavolali ste `ls` na vygenerovanie výpisu súborov."), # to prevent `echo "course.txt"`
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +course.txt", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/course.txt`.")
+      has_code("ls +course.txt", incorrect_msg = "Váš príkaz nevygeneroval správny výpis súborov. Použite `ls` nasledované relatívnou cestou k `/home/repl/course.txt`.")
     )
 )
-
 ```
 
 ***
@@ -227,12 +225,12 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Use `ls` with a **relative** path
-to list the file `/home/repl/seasonal/summer.csv` (and only that file).
+nachádzate sa v `/home/repl`.
+pomocou príkazu `ls` a **relatívnej** cesty
+vypíšte súbor `/home/repl/seasonal/summer.csv` (a iba tento súbor).
 
 `@hint`
-Relative paths do *not* start with a leading '/'.
+relatívne cesty *nezačínajú* lomkou „/".
 
 `@solution`
 ```{shell}
@@ -244,10 +242,10 @@ ls seasonal/summer.csv
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), 
+    has_code("ls", incorrect_msg = "Nezavolali ste `ls` na vygenerovanie zoznamu súborov."), 
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +seasonal/summer.csv", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/seasonal/summer.csv`.")
+      has_code("ls +seasonal/summer.csv", incorrect_msg = "Váš príkaz nevygeneroval správny zoznam súborov. Použite `ls` nasledovaný relatívnou cestou k `/home/repl/seasonal/summer.csv`.")
     )
 )
 ```
@@ -261,12 +259,12 @@ xp: 30
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Use `ls` with a **relative** path
-to list the contents of the directory `/home/repl/people`.
+nachádzate sa v `/home/repl`.
+pomocou príkazu `ls` a **relatívnej** cesty
+vypíšte obsah priečinka `/home/repl/people`.
 
 `@hint`
-Relative paths do not start with a leading '/'.
+relatívne cesty nezačínajú lomkou „/".
 
 `@solution`
 ```{shell}
@@ -278,19 +276,18 @@ ls people
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), 
+    has_code("ls", incorrect_msg = "Nezavolali ste príkaz `ls` na vygenerovanie zoznamu súborov."), 
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +people", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/people`.")
+      has_code("ls +people", incorrect_msg = "Váš príkaz nevygeneroval správny zoznam súborov. Použite `ls` nasledovaný relatívnou cestou k `/home/repl/people`.")
     )
 )
-Ex().success_msg("Well done. Now that you know about listing files and directories, let's see how you can move around the filesystem!")
-
+Ex().success_msg("Výborne. Teraz, keď viete, ako vypísať súbory a adresáre, pozrime sa, ako sa môžete pohybovať po súborovom systéme!")
 ```
 
 ---
 
-## How can I move to another directory?
+## Ako sa môžem presunúť do iného priečinka?
 
 ```yaml
 type: BulletConsoleExercise
@@ -298,17 +295,17 @@ key: dbdaec5610
 xp: 100
 ```
 
-Just as you can move around in a file browser by double-clicking on folders,
-you can move around in the filesystem using the command `cd`
-(which stands for "change directory").
+Podobne ako sa môžete pohybovať v prehliadači súborov dvojitým kliknutím na priečinky,
+môžete sa pohybovať v súborovom systéme pomocou príkazu `cd`
+(skratka z anglického „change directory", čiže zmena priečinka).
 
-If you type `cd seasonal` and then type `pwd`,
-the shell will tell you that you are now in `/home/repl/seasonal`.
-If you then run `ls` on its own,
-it shows you the contents of `/home/repl/seasonal`,
-because that's where you are.
-If you want to get back to your home directory `/home/repl`,
-you can use the command `cd /home/repl`.
+Ak zadáte `cd seasonal` a potom `pwd`,
+shell vám oznámi, že sa teraz nachádzate v `/home/repl/seasonal`.
+Ak potom spustíte samotný príkaz `ls`,
+zobrazí sa vám obsah priečinka `/home/repl/seasonal`,
+pretože práve tam sa nachádzate.
+Ak sa chcete vrátiť do svojho domovského priečinka `/home/repl`,
+môžete použiť príkaz `cd /home/repl`.
 
 `@pre_exercise_code`
 ```{python}
@@ -324,11 +321,11 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`/.
-Change directory to `/home/repl/seasonal` using a relative path.
+Nachádzate sa v `/home/repl`/.
+Zmeňte priečinok na `/home/repl/seasonal` pomocou relatívnej cesty.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that relative paths do not start with a leading '/'.
+Nezabudnite, že `cd` je skratka z anglického „change directory" (zmena priečinka) a že relatívne cesty nezačínajú lomkou „/".
 
 `@solution`
 ```{shell}
@@ -340,9 +337,8 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Ak je váš aktuálny pracovný adresár (zistíte pomocou `pwd`) `/home/repl`, môžete sa presunúť do priečinka `seasonal` pomocou `cd seasonal`.")
 )
-
 ```
 
 ***
@@ -354,10 +350,10 @@ xp: 35
 ```
 
 `@instructions`
-Use `pwd` to check that you're there.
+Pomocou `pwd` skontrolujte, že ste tam.
 
 `@hint`
-Remember to press "enter" or "return" after entering the command.
+Nezabudnite po zadaní príkazu stlačiť kláves „enter" alebo „return".
 
 `@solution`
 ```{shell}
@@ -374,7 +370,6 @@ Ex().multi(
       has_code('pwd')
     )
 )
-
 ```
 
 ***
@@ -386,10 +381,10 @@ xp: 30
 ```
 
 `@instructions`
-Use `ls` without any paths to see what's in that directory.
+Pomocou `ls` bez zadania cesty zistite, čo sa nachádza v tomto priečinku.
 
 `@hint`
-Remember to press "enter" or "return" after the command.
+Nezabudnite po príkaze stlačiť kláves „enter" alebo „return".
 
 `@solution`
 ```{shell}
@@ -403,17 +398,16 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_correct(
       has_expr_output(),
-      has_code('ls', incorrect_msg="Your command did not generate the correct output. Have you used `ls` with no paths to show the contents of the current directory?")
+      has_code('ls', incorrect_msg="Váš príkaz nevygeneroval správny výstup. Použili ste príkaz `ls` bez ciest na zobrazenie obsahu aktuálneho adresára?")
     )
 )
 
-Ex().success_msg("Neat! This was about navigating down to subdirectories. What about moving up? Let's find out!")
-
+Ex().success_msg("Výborne! Toto bolo o presúvaní sa do podadresárov. A čo presúvanie sa vyššie? Poďme na to!")
 ```
 
 ---
 
-## How can I move up a directory?
+## Ako sa môžem presunúť o priečinok vyššie?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -421,56 +415,54 @@ key: 09c717ef76
 xp: 50
 ```
 
-The **parent** of a directory is the directory above it.
-For example, `/home` is the parent of `/home/repl`,
-and `/home/repl` is the parent of `/home/repl/seasonal`.
-You can always give the absolute path of your parent directory to commands like `cd` and `ls`.
-More often,
-though,
-you will take advantage of the fact that the special path `..`
-(two dots with no spaces) means "the directory above the one I'm currently in".
-If you are in `/home/repl/seasonal`,
-then `cd ..` moves you up to `/home/repl`.
-If you use `cd ..` once again,
-it puts you in `/home`.
-One more `cd ..` puts you in the *root directory* `/`,
-which is the very top of the filesystem.
-(Remember to put a space between `cd` and `..` - it is a command and a path, not a single four-letter command.)
+**Nadradený priečinok** (parent) priečinka je priečinok, ktorý sa nachádza o úroveň vyššie.
+Napríklad `/home` je nadradeným priečinkom `/home/repl`,
+a `/home/repl` je nadradeným priečinkom `/home/repl/seasonal`.
+Absolútnu cestu k nadradenému priečinku môžete vždy zadať príkazom ako `cd` alebo `ls`.
+Častejšie sa však oplatí využiť špeciálnu cestu `..`
+(dve bodky bez medzery), ktorá znamená „priečinok o úroveň vyššie, než v ktorom sa práve nachádzam".
+Ak ste v `/home/repl/seasonal`,
+príkaz `cd ..` vás presunie o úroveň vyššie do `/home/repl`.
+Ak použijete `cd ..` ešte raz,
+ocitnete sa v `/home`.
+Ďalší príkaz `cd ..` vás presunie do *koreňového priečinka* `/`,
+ktorý je úplne na vrchole súborového systému.
+(Nezabudnite dať medzeru medzi `cd` a `..` - ide o príkaz a cestu, nie o jediný štvorpísmenový príkaz.)
 
-A single dot on its own, `.`, always means "the current directory",
-so `ls` on its own and `ls .` do the same thing,
-while `cd .` has no effect
-(because it moves you into the directory you're currently in).
+Samostatná bodka, `.`, vždy znamená „aktuálny priečinok",
+takže samostatné `ls` a `ls .` robia to isté,
+zatiaľ čo `cd .` nemá žiadny účinok
+(pretože vás presunie do priečinka, v ktorom sa už nachádzate).
 
-One final special path is `~` (the tilde character),
-which means "your home directory",
-such as `/home/repl`.
-No matter where you are,
-`ls ~` will always list the contents of your home directory,
-and `cd ~` will always take you home.
+Poslednou špeciálnou cestou je `~` (znak vlnovky),
+ktorý znamená „váš domovský priečinok",
+napríklad `/home/repl`.
+Nech ste kdekoľvek,
+`ls ~` vždy vypíše obsah vášho domovského priečinka
+a `cd ~` vás vždy prenesie domov.
 
 <hr>
-If you are in `/home/repl/seasonal`,
-where does `cd ~/../.` take you?
+Ak ste v `/home/repl/seasonal`,
+kam vás presunie príkaz `cd ~/../.`?
 
 `@hint`
-Trace the path one directory at a time.
+Prejdite cestu priečinok po priečinku.
 
 `@possible_answers`
 - `/home/repl`
 - [`/home`]
 - `/home/repl/seasonal`
-- `/` (the root directory)
+- `/` (koreňový priečinok)
 
 `@feedback`
-- No, but either `~` or `..` on its own would take you there.
-- Correct! The path means 'home directory', 'up a level', 'here'.
-- No, but `.` on its own would do that.
-- No, the final part of the path is `.` (meaning "here") rather than `..` (meaning "up").
+- Nie, ale tam by vás dostalo samostatné `~` alebo `..`.
+- Správne! Táto cesta znamená „domovský priečinok", „o úroveň vyššie", „tu".
+- Nie, ale to by urobilo samostatné `.`.
+- Nie, posledná časť cesty je `.` (čo znamená „tu"), nie `..` (čo znamená „vyššie").
 
 ---
 
-## How can I copy files?
+## ako môžem kopírovať súbory?
 
 ```yaml
 type: BulletConsoleExercise
@@ -478,28 +470,27 @@ key: 832de9e74c
 xp: 100
 ```
 
-You will often want to copy files,
-move them into other directories to organize them,
-or rename them.
-One command to do this is `cp`, which is short for "copy".
-If `original.txt` is an existing file,
-then:
+často budete chcieť súbory kopírovať,
+presúvať ich do iných priečinkov, aby ste si ich usporiadali,
+alebo ich premenovávať.
+Jeden z príkazov, ktorý to umožňuje, je `cp` — skratka pre „copy" (kopírovať).
+ak `original.txt` je existujúci súbor, potom:
 
 ```{shell}
 cp original.txt duplicate.txt
 ```
 
-creates a copy of `original.txt` called `duplicate.txt`.
-If there already was a file called `duplicate.txt`,
-it is overwritten.
-If the last parameter to `cp` is an existing directory,
-then a command like:
+vytvorí kópiu súboru `original.txt` s názvom `duplicate.txt`.
+ak už súbor s názvom `duplicate.txt` existoval,
+bude prepísaný.
+ak je posledným parametrom príkazu `cp` existujúci priečinok,
+potom príkaz ako:
 
 ```{shell}
 cp seasonal/autumn.csv seasonal/winter.csv backup
 ```
 
-copies *all* of the files into that directory.
+skopíruje *všetky* súbory do tohto priečinka.
 
 `@pre_exercise_code`
 ```{python}
@@ -515,12 +506,12 @@ xp: 50
 ```
 
 `@instructions`
-Make a copy of `seasonal/summer.csv` in the `backup` directory (which is also in `/home/repl`),
-calling the new file `summer.bck`.
+vytvorte kópiu súboru `seasonal/summer.csv` v priečinku `backup` (ktorý sa tiež nachádza v `/home/repl`)
+a nový súbor pomenujte `summer.bck`.
 
 `@hint`
-Combine the name of the destination directory and the name of the copied file
-to create a relative path for the new file.
+spojte názov cieľového priečinka s názvom kopírovaného súboru,
+čím vytvoríte relatívnu cestu pre nový súbor.
 
 `@solution`
 ```{shell}
@@ -531,10 +522,9 @@ cp seasonal/summer.csv backup/summer.bck
 `@sct`
 ```{python}
 Ex().check_correct(
-    check_file('/home/repl/backup/summer.bck', missing_msg="`summer.bck` doesn't appear to exist in the `backup` directory. Provide two paths to `cp`: the existing file (`seasonal/summer.csv`) and the destination file (`backup/summer.bck`)."),
+    check_file('/home/repl/backup/summer.bck', missing_msg="Zdá sa, že súbor `summer.bck` neexistuje v adresári `backup`. Zadajte príkazu `cp` dve cesty: existujúci súbor (`seasonal/summer.csv`) a cieľový súbor (`backup/summer.bck`)."),
     has_cwd('/home/repl')
 )
-
 ```
 
 ***
@@ -546,12 +536,12 @@ xp: 50
 ```
 
 `@instructions`
-Copy `spring.csv` and `summer.csv` from the `seasonal` directory into the `backup` directory
-*without* changing your current working directory (`/home/repl`).
+skopírujte súbory `spring.csv` a `summer.csv` z priečinka `seasonal` do priečinka `backup`,
+*bez* zmeny aktuálneho pracovného priečinka (`/home/repl`).
 
 `@hint`
-Use `cp` with the names of the files you want to copy
-and *then* the name of the directory to copy them to.
+použite `cp` s názvami súborov, ktoré chcete skopírovať,
+a *potom* s názvom priečinka, do ktorého sa majú skopírovať.
 
 `@solution`
 ```{shell}
@@ -561,18 +551,18 @@ cp seasonal/spring.csv seasonal/summer.csv backup
 
 `@sct`
 ```{python}
-patt = "`%s` doesn't appear to have been copied into the `backup` directory. Provide two filenames and a directory name to `cp`."
+patt = "Zdá sa, že súbor `%s` nebol skopírovaný do adresára `backup`. Príkazu `cp` poskytnite dva názvy súborov a názov adresára."
 Ex().multi(
-    has_cwd('/home/repl', incorrect_msg="Make sure to copy the files while in `{{dir}}`! Use `cd {{dir}}` to navigate back there."),
+    has_cwd('/home/repl', incorrect_msg="Uistite sa, že súbory kopírujete, keď sa nachádzate v `{{dir}}`! Použite `cd {{dir}}` na návrat tam."),
     check_file('/home/repl/backup/spring.csv', missing_msg=patt%'spring.csv'),
     check_file('/home/repl/backup/summer.csv', missing_msg=patt%'summer.csv')
 )
-Ex().success_msg("Good job. Other than copying, we should also be able to move files from one directory to another. Learn about it in the next exercise!")
+Ex().success_msg("Výborne. Okrem kopírovania by sme mali byť schopní aj presúvať súbory z jedného adresára do druhého. Naučte sa to v nasledujúcom cvičení!")
 ```
 
 ---
 
-## How can I move a file?
+## ako môžem presunúť súbor?
 
 ```yaml
 type: ConsoleExercise
@@ -580,23 +570,23 @@ key: 663a083a3c
 xp: 100
 ```
 
-While `cp` copies a file,
-`mv` moves it from one directory to another,
-just as if you had dragged it in a graphical file browser.
-It handles its parameters the same way as `cp`,
-so the command:
+zatiaľ čo `cp` súbor kopíruje,
+`mv` ho presúva z jedného priečinka do druhého,
+podobne ako keby ste ho presunuli v grafickom prehliadači súborov.
+parametre spracúva rovnako ako `cp`,
+takže príkaz:
 
 ```{shell}
 mv autumn.csv winter.csv ..
 ```
 
-moves the files `autumn.csv` and `winter.csv` from the current working directory
-up one level to its parent directory
-(because `..` always refers to the directory above your current location).
+presunie súbory `autumn.csv` a `winter.csv` z aktuálneho pracovného priečinka
+o úroveň vyššie, do jeho nadradeného priečinka
+(pretože `..` vždy odkazuje na priečinok nad vašou aktuálnou polohou).
 
 `@instructions`
-You are in `/home/repl`, which has sub-directories `seasonal` and `backup`.
-Using a single command, move `spring.csv` and `summer.csv` from `seasonal` to `backup`.
+nachádzate sa v `/home/repl`, ktorý obsahuje podpriečinky `seasonal` a `backup`.
+pomocou jedného príkazu presuňte `spring.csv` a `summer.csv` z priečinka `seasonal` do priečinka `backup`.
 
 `@hint`
 
@@ -613,20 +603,20 @@ mv seasonal/spring.csv seasonal/summer.csv backup
 
 `@sct`
 ```{python}
-backup_patt="The file `%s` is not in the `backup` directory. Have you used `mv` correctly? Use two filenames and a directory as parameters to `mv`."
-seasonal_patt="The file `%s` is still in the `seasonal` directory. Make sure to move the files with `mv` rather than copying them with `cp`!"
+backup_patt="Súbor `%s` sa nenachádza v adresári `backup`. Použili ste príkaz `mv` správne? Ako parametre pre `mv` použite dva názvy súborov a adresár."
+seasonal_patt="Súbor `%s` sa stále nachádza v adresári `seasonal`. Uistite sa, že súbory presúvate pomocou `mv` a nie kopírujete pomocou `cp`!"
 Ex().multi(
     check_file('/home/repl/backup/spring.csv', missing_msg=backup_patt%'spring.csv'),
     check_file('/home/repl/backup/summer.csv', missing_msg=backup_patt%'summer.csv'),
     check_not(check_file('/home/repl/seasonal/spring.csv'), incorrect_msg=seasonal_patt%'spring.csv'),
     check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg=seasonal_patt%'summer.csv')
 )
-Ex().success_msg("Well done, let's keep this shell train going!")
+Ex().success_msg("Výborne, poďme pokračovať v tejto jazde shellom!")
 ```
 
 ---
 
-## How can I rename files?
+## ako môžem premenovať súbory?
 
 ```yaml
 type: BulletConsoleExercise
@@ -634,23 +624,23 @@ key: 001801a652
 xp: 100
 ```
 
-`mv` can also be used to rename files. If you run:
+príkaz `mv` sa dá použiť aj na premenovanie súborov. ak spustíte:
 
 ```{shell}
 mv course.txt old-course.txt
 ```
 
-then the file `course.txt` in the current working directory is "moved" to the file `old-course.txt`.
-This is different from the way file browsers work,
-but is often handy.
+súbor `course.txt` v aktuálnom pracovnom priečinku sa „presunie" do súboru `old-course.txt`.
+je to iné, ako fungujú bežné prehliadače súborov,
+ale často sa to hodí.
 
-One warning:
-just like `cp`,
-`mv` will overwrite existing files.
-If,
-for example,
-you already have a file called `old-course.txt`,
-then the command shown above will replace it with whatever is in `course.txt`.
+pozor:
+rovnako ako `cp`,
+aj `mv` prepíše existujúce súbory.
+ak by ste,
+napríklad,
+už mali súbor s názvom `old-course.txt`,
+vyššie uvedený príkaz by ho nahradil obsahom súboru `course.txt`.
 
 `@pre_exercise_code`
 ```{python}
@@ -666,10 +656,10 @@ xp: 35
 ```
 
 `@instructions`
-Go into the `seasonal` directory.
+prejdite do priečinka `seasonal`.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that relative paths do not start with a leading '/'.
+nezabudnite, že `cd` znamená „change directory" (zmeniť priečinok) a relatívne cesty nezačínajú lomkou „/".
 
 `@solution`
 ```{shell}
@@ -681,9 +671,8 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Ak je váš aktuálny pracovný adresár (zistíte pomocou `pwd`) `/home/repl`, môžete sa presunúť do priečinka `seasonal` pomocou `cd seasonal`.")
 )
-
 ```
 
 ***
@@ -695,10 +684,10 @@ xp: 35
 ```
 
 `@instructions`
-Rename the file `winter.csv` to be `winter.csv.bck`.
+premenujte súbor `winter.csv` na `winter.csv.bck`.
 
 `@hint`
-Use `mv` with the current name of the file and the name you want it to have in that order.
+použite `mv` s aktuálnym názvom súboru a názvom, aký mu chcete dať, v tomto poradí.
 
 `@solution`
 ```{shell}
@@ -708,15 +697,14 @@ mv winter.csv winter.csv.bck
 
 `@sct`
 ```{python}
-hint = " Use `mv` with two arguments: the file you want to rename (`winter.csv`) and the new name for the file (`winter.csv.bck`)."
+hint = " Použite `mv` s dvoma argumentmi: súbor, ktorý chcete premenovať (`winter.csv`), a nový názov súboru (`winter.csv.bck`)."
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
     multi(
-        check_file('/home/repl/seasonal/winter.csv.bck', missing_msg="We expected to find `winter.csv.bck` in the directory." + hint),
-        check_not(check_file('/home/repl/seasonal/winter.csv'), incorrect_msg="We were no longer expecting `winter.csv` to be in the directory." + hint)
+        check_file('/home/repl/seasonal/winter.csv.bck', missing_msg="Očakávali sme, že v adresári nájdeme `winter.csv.bck`." + hint),
+        check_not(check_file('/home/repl/seasonal/winter.csv'), incorrect_msg="Už sme neočakávali, že `winter.csv` bude stále v adresári." + hint)
     )
 )
-
 ```
 
 ***
@@ -728,10 +716,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `ls` to check that everything has worked.
+spustite `ls` a skontrolujte, či všetko prebehlo správne.
 
 `@hint`
-Remember to press "enter" or "return" to run the command.
+nezabudnite stlačiť „enter" alebo „return", aby sa príkaz spustil.
 
 `@solution`
 ```{shell}
@@ -743,22 +731,21 @@ ls
 ```{python}
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
-    has_expr_output(incorrect_msg="Have you used `ls` to list the contents of your current working directory?")
+    has_expr_output(incorrect_msg="Použili ste príkaz `ls` na vypísanie obsahu vášho aktuálneho pracovného adresára?")
 )
 Ex().multi(
     has_cwd("/home/repl/seasonal"),
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` without arguments to list the contents of your current working directory.")
+      has_code("ls", incorrect_msg = "Váš príkaz nevygeneroval správny výpis súborov. Použite `ls` bez argumentov na vypísanie obsahu vášho aktuálneho pracovného adresára.")
     )
 )
-Ex().success_msg("Copying, moving, renaming, you've all got it figured out! Next up: deleting files.")
-
+Ex().success_msg("Kopírovanie, presúvanie, premenovávanie – všetko ste zvládli! Ďalej nás čaká mazanie súborov.")
 ```
 
 ---
 
-## How can I delete files?
+## Ako môžem odstrániť súbory?
 
 ```yaml
 type: BulletConsoleExercise
@@ -766,25 +753,25 @@ key: '2734680614'
 xp: 100
 ```
 
-We can copy files and move them around;
-to delete them,
-we use `rm`,
-which stands for "remove".
-As with `cp` and `mv`,
-you can give `rm` the names of as many files as you'd like, so:
+Súbory môžeme kopírovať a presúvať;
+na ich odstránenie
+používame `rm`,
+čo znamená „remove" (odstrániť).
+Podobne ako pri `cp` a `mv`
+môžete príkazu `rm` zadať názvy toľkých súborov, koľko chcete, napríklad:
 
 ```{shell}
 rm thesis.txt backup/thesis-2017-08.txt
 ```
 
-removes both `thesis.txt` and `backup/thesis-2017-08.txt`
+odstráni súbory `thesis.txt` aj `backup/thesis-2017-08.txt`
 
-`rm` does exactly what its name says,
-and it does it right away:
-unlike graphical file browsers,
-the shell doesn't have a trash can,
-so when you type the command above,
-your thesis is gone for good.
+`rm` robí presne to, čo hovorí jeho názov,
+a robí to okamžite:
+na rozdiel od grafických správcov súborov
+shell nemá kôš,
+takže keď zadáte príkaz vyššie,
+vaša práca je nenávratne preč.
 
 `@pre_exercise_code`
 ```{python}
@@ -800,11 +787,11 @@ xp: 25
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Go into the `seasonal` directory.
+Nachádzate sa v `/home/repl`.
+Prejdite do priečinka `seasonal`.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that a relative path does not start with a leading '/'.
+Pamätajte, že `cd` znamená „change directory" (zmeniť priečinok) a že relatívna cesta nezačína lomkou „/".
 
 `@solution`
 ```{shell}
@@ -815,7 +802,6 @@ cd seasonal
 `@sct`
 ```{python}
 Ex().has_cwd('/home/repl/seasonal')
-
 ```
 
 ***
@@ -827,10 +813,10 @@ xp: 25
 ```
 
 `@instructions`
-Remove `autumn.csv`.
+Odstráňte `autumn.csv`.
 
 `@hint`
-Remember that `rm` stands for "remove".
+Pamätajte, že `rm` znamená „remove" (odstrániť).
 
 `@solution`
 ```{shell}
@@ -842,10 +828,9 @@ rm autumn.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
-    check_not(check_file('/home/repl/seasonal/autumn.csv'), incorrect_msg="We weren't expecting `autumn.csv` to still be in the `seasonal` directory. Use `rm` with the path to the file you want to remove."),
-    has_code('rm', incorrect_msg = 'Use `rm` to remove the file, rather than moving it.')
+    check_not(check_file('/home/repl/seasonal/autumn.csv'), incorrect_msg="Neočakávali sme, že súbor `autumn.csv` bude stále v adresári `seasonal`. Použite `rm` s cestou k súboru, ktorý chcete odstrániť."),
+    has_code('rm', incorrect_msg = 'Na odstránenie súboru použite `rm`, namiesto jeho presúvania.')
 )
-
 ```
 
 ***
@@ -857,10 +842,10 @@ xp: 25
 ```
 
 `@instructions`
-Go back to your home directory.
+Vráťte sa do svojho domovského priečinka.
 
 `@hint`
-If you use `cd` without any paths, it takes you home.
+Ak použijete `cd` bez zadania cesty, presunie vás do domovského priečinka.
 
 `@solution`
 ```{shell}
@@ -870,8 +855,7 @@ cd
 
 `@sct`
 ```{python}
-Ex().has_cwd('/home/repl', incorrect_msg="Use `cd ..` or `cd ~` to return to the home directory.")
-
+Ex().has_cwd('/home/repl', incorrect_msg="Použite `cd ..` alebo `cd ~` na návrat do domovského adresára.")
 ```
 
 ***
@@ -883,10 +867,10 @@ xp: 25
 ```
 
 `@instructions`
-Remove `seasonal/summer.csv` without changing directories again.
+Odstráňte `seasonal/summer.csv` bez toho, aby ste znova menili priečinok.
 
 `@hint`
-Remember that `rm` stands for "remove".
+Pamätajte, že `rm` znamená „remove" (odstrániť).
 
 `@solution`
 ```{shell}
@@ -898,16 +882,15 @@ rm seasonal/summer.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg="We weren't expecting `summer.csv` to still be in the `seasonal` directory. Use `rm` with the path to the file you want to remove."),
-    has_code('rm', incorrect_msg = 'Use `rm` to remove the file, rather than moving it.')
+    check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg="Neočakávali sme, že súbor `summer.csv` bude stále v adresári `seasonal`. Použite `rm` s cestou k súboru, ktorý chcete odstrániť."),
+    has_code('rm', incorrect_msg = 'Na odstránenie súboru použite `rm`, namiesto jeho presúvania.')
 )
-Ex().success_msg("Impressive stuff! Off to the next one!")
-
+Ex().success_msg("Pôsobivé! Poďme na ďalší!")
 ```
 
 ---
 
-## How can I create and delete directories?
+## ako môžem vytvárať a mazať priečinky?
 
 ```yaml
 type: BulletConsoleExercise
@@ -915,23 +898,20 @@ key: 63e8fbd0c2
 xp: 100
 ```
 
-`mv` treats directories the same way it treats files:
-if you are in your home directory and run `mv seasonal by-season`,
-for example,
-`mv` changes the name of the `seasonal` directory to `by-season`.
-However,
-`rm` works differently.
+`mv` zaobchádza s priečinkami rovnako ako so súbormi:
+ak sa nachádzate vo svojom domovskom priečinku a spustíte `mv seasonal by-season`,
+`mv` zmení názov priečinka `seasonal` na `by-season`.
+`rm` však funguje inak.
 
-If you try to `rm` a directory,
-the shell prints an error message telling you it can't do that,
-primarily to stop you from accidentally deleting an entire directory full of work.
-Instead,
-you can use a separate command called `rmdir`.
-For added safety,
-it only works when the directory is empty,
-so you must delete the files in a directory *before* you delete the directory.
-(Experienced users can use the `-r` option to `rm` to get the same effect;
-we will discuss command options in the next chapter.)
+ak sa pokúsite príkazom `rm` zmazať priečinok,
+shell vypíše chybové hlásenie, že to nie je možné —
+predovšetkým preto, aby ste si náhodou nevymazali celý priečinok plný práce.
+miesto toho
+môžete použiť samostatný príkaz `rmdir`.
+pre väčšiu bezpečnosť
+funguje iba vtedy, keď je priečinok prázdny,	akže súbory v priečinku musíte zmazať *pred* tým, ako zmažete samotný priečinok.
+(skúsení používatelia môžu na rovnaký účel použiť `rm` s voľbou `-r`;
+o voľbách príkazov sa budeme baviť v nasledujúcej kapitole.)
 
 `@pre_exercise_code`
 ```{python}
@@ -947,11 +927,11 @@ xp: 25
 ```
 
 `@instructions`
-Without changing directories,
-delete the file `agarwal.txt` in the `people` directory.
+bez zmeny priečinka
+zmažte súbor `agarwal.txt` v priečinku `people`.
 
 `@hint`
-Remember that `rm` stands for "remove" and that a relative path does not start with a leading '/'.
+nezabudnite, že `rm` znamená „remove" (odstrániť) a že relatívna cesta nezačína lomkou „/".
 
 `@solution`
 ```{shell}
@@ -963,10 +943,9 @@ rm people/agarwal.txt
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_not(check_file('/home/repl/people/agarwal.txt'), incorrect_msg="`agarwal.txt` should no longer be in `/home/repl/people`. Have you used `rm` correctly?"),
-    has_expr_output(expr = 'ls people', output = '', incorrect_msg = 'There are still files in the `people` directory. If you simply moved `agarwal.txt`, or created new files, delete them all.')
+    check_not(check_file('/home/repl/people/agarwal.txt'), incorrect_msg="Súbor `agarwal.txt` by sa už nemal nachádzať v `/home/repl/people`. Použili ste správne príkaz `rm`?"),
+    has_expr_output(expr = 'ls people', output = '', incorrect_msg = 'V adresári `people` sa stále nachádzajú súbory. Ak ste iba presunuli `agarwal.txt` alebo vytvorili nové súbory, vymažte ich všetky.')
 )
-
 ```
 
 ***
@@ -978,11 +957,11 @@ xp: 25
 ```
 
 `@instructions`
-Now that the `people` directory is empty,
-use a single command to delete it.
+keďže je priečinok `people` teraz prázdny,
+použite jediný príkaz na jeho zmazanie.
 
 `@hint`
-Remember that `rm` only works on files.
+nezabudnite, že `rm` funguje iba na súbory.
 
 `@solution`
 ```{shell}
@@ -995,9 +974,8 @@ rmdir people
 Ex().multi(
     has_cwd('/home/repl'),
     check_not(has_dir('/home/repl/people'),
-              incorrect_msg = "The 'people' directory should no longer be in your home directory. Use `rmdir` to remove it!")
+              incorrect_msg = "Adresár 'people' by už nemal byť vo vašom domovskom adresári. Použite `rmdir` na jeho odstránenie!")
 )
-
 ```
 
 ***
@@ -1009,13 +987,12 @@ xp: 25
 ```
 
 `@instructions`
-Since a directory is not a file,
-you must use the command `mkdir directory_name`
-to create a new (empty) directory.
-Use this command to create a new directory called `yearly` below your home directory.
+keďže priečinok nie je súbor,
+na vytvorenie nového (prázdneho) priečinka musíte použiť príkaz `mkdir nazov_priecinka`.
+pomocou tohto príkazu vytvorte nový priečinok s názvom `yearly` vo svojom domovskom priečinku.
 
 `@hint`
-Run `mkdir` with the name of the directory you want to create.
+spustite `mkdir` s názvom priečinka, ktorý chcete vytvoriť.
 
 `@solution`
 ```{shell}
@@ -1027,9 +1004,8 @@ mkdir yearly
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_dir('/home/repl/yearly', msg="There is no `yearly` directory in your home directory. Use `mkdir yearly` to make one!")
+    has_dir('/home/repl/yearly', msg="Vo vašom domovskom adresári sa nenachádza žiadny adresár `yearly`. Použite príkaz `mkdir yearly`, aby ste ho vytvorili!")
 )
-
 ```
 
 ***
@@ -1041,12 +1017,12 @@ xp: 25
 ```
 
 `@instructions`
-Now that `yearly` exists,
-create another directory called `2017` inside it
-*without* leaving your home directory.
+teraz, keď priečinok `yearly` existuje,
+vytvorte v ňom ďalší priečinok s názvom `2017`,
+*bez toho*, aby ste opustili svoj domovský priečinok.
 
 `@hint`
-Use a relative path for the sub-directory you want to create.
+pre podpriečinok, ktorý chcete vytvoriť, použite relatívnu cestu.
 
 `@solution`
 ```{shell}
@@ -1059,15 +1035,14 @@ mkdir yearly/2017
 Ex().multi(
     has_cwd('/home/repl'),
     has_dir('/home/repl/yearly/2017',
-            msg="Cannot find a '2017' directory in '/home/repl/yearly'. You can make this directory using the relative path `yearly/2017`.")
+            msg="Nedarí sa nájsť priečinok '2017' v '/home/repl/yearly'. Tento priečinok môžete vytvoriť pomocou relatívnej cesty `yearly/2017`.")
 )
-Ex().success_msg("Cool! Let's wrap up this chapter with an exercise that repeats some of its concepts!")
-
+Ex().success_msg("Výborne! Ukončime túto kapitolu cvičením, ktoré zopakuje niektoré z jej konceptov!")
 ```
 
 ---
 
-## Wrapping up
+## Zhrnutie
 
 ```yaml
 type: BulletConsoleExercise
@@ -1075,13 +1050,13 @@ key: b1990e9a42
 xp: 100
 ```
 
-You will often create intermediate files when analyzing data.
-Rather than storing them in your home directory,
-you can put them in `/tmp`,
-which is where people and programs often keep files they only need briefly.
-(Note that `/tmp` is immediately below the root directory `/`,
-*not* below your home directory.)
-This wrap-up exercise will show you how to do that.
+Pri analýze dát často vytvárate dočasné súbory.
+Namiesto toho, aby ste ich ukladali do svojho domovského priečinka,
+ich môžete umiestniť do `/tmp`,
+kam ľudia aj programy zvyčajne ukladajú súbory, ktoré potrebujú iba krátko.
+(Všimnite si, že `/tmp` sa nachádza priamo pod koreňovým priečinkom `/`,
+*nie* pod vaším domovským priečinkom.)
+Toto záverečné cvičenie vám ukáže, ako na to.
 
 `@pre_exercise_code`
 ```{python}
@@ -1097,10 +1072,10 @@ xp: 25
 ```
 
 `@instructions`
-Use `cd` to go into `/tmp`.
+Pomocou `cd` prejdite do `/tmp`.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that an absolute path starts with a '/'.
+Nezabudnite, že `cd` znamená „change directory" (zmeniť priečinok) a že absolútna cesta začína znakom '/'.
 
 `@solution`
 ```{shell}
@@ -1112,9 +1087,8 @@ cd /tmp
 ```{python}
 Ex().check_correct(
   has_cwd('/tmp'),
-  has_code('cd +/tmp', incorrect_msg = 'You are in the wrong directory. Use `cd` to change directory to `/tmp`.')
+  has_code('cd +/tmp', incorrect_msg = 'Nachádzate sa v nesprávnom adresári. Použite `cd` na zmenu adresára na `/tmp`.')
 )
-
 ```
 
 ***
@@ -1126,10 +1100,10 @@ xp: 25
 ```
 
 `@instructions`
-List the contents of `/tmp` *without* typing a directory name.
+Vypíšte obsah `/tmp` *bez* zadania názvu priečinka.
 
 `@hint`
-If you don't tell `ls` what to list, it shows you what's in your current directory.
+Ak príkazu `ls` nezadáte, čo má vypísať, zobrazí obsah aktuálneho priečinka.
 
 `@solution`
 ```{shell}
@@ -1141,13 +1115,12 @@ ls
 ```{python}
 Ex().multi(
     has_cwd("/tmp"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."),
+    has_code("ls", incorrect_msg = "Nevolali ste príkaz `ls` na vygenerovanie zoznamu súborov."),
     check_correct(
       has_expr_output(strict=True),
-      has_code("^\s*ls\s*$", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` without`.")
+      has_code("^\s*ls\s*$", incorrect_msg = "Váš príkaz nevygeneroval správny zoznam súborov. Použite `ls` bez`.")
     )
 )
-
 ```
 
 ***
@@ -1159,10 +1132,10 @@ xp: 25
 ```
 
 `@instructions`
-Make a new directory inside `/tmp` called `scratch`.
+Vytvorte nový priečinok s názvom `scratch` vo vnútri `/tmp`.
 
 `@hint`
-Use `mkdir` to make directories.
+Na vytváranie priečinkov použite `mkdir`.
 
 `@solution`
 ```{shell}
@@ -1176,10 +1149,9 @@ Ex().multi(
     has_cwd('/tmp'),
     check_correct(
       has_dir('/tmp/scratch'),
-      has_code('mkdir +scratch', incorrect_msg="Cannot find a 'scratch' directory under '/tmp'. Make sure to use `mkdir` correctly.")
+      has_code('mkdir +scratch', incorrect_msg="Nepodarilo sa nájsť adresár 'scratch' v '/tmp'. Uistite sa, že správne používate `mkdir`.")
     )
 )
-
 ```
 
 ***
@@ -1191,8 +1163,8 @@ xp: 25
 ```
 
 `@instructions`
-Move `/home/repl/people/agarwal.txt` into `/tmp/scratch`.
-We suggest you use the `~` shortcut for your home directory and a relative path for the second rather than the absolute path.
+Presuňte `/home/repl/people/agarwal.txt` do `/tmp/scratch`.
+Odporúčame použiť skratku `~` pre domovský priečinok a pre druhú cestu radšej relatívnu cestu než absolútnu.
 
 `@hint`
 
@@ -1207,8 +1179,7 @@ mv ~/people/agarwal.txt scratch
 ```{python}
 Ex().multi(
     has_cwd('/tmp'),
-    check_file('/tmp/scratch/agarwal.txt', missing_msg="Cannot find 'agarwal.txt' in '/tmp/scratch'. Use `mv` with `~/people/agarwal.txt` as the first parameter and `scratch` as the second.")
+    check_file('/tmp/scratch/agarwal.txt', missing_msg="Nenašiel sa súbor 'agarwal.txt' v '/tmp/scratch'. Použite `mv` so súborom `~/people/agarwal.txt` ako prvým parametrom a `scratch` ako druhým.")
 )
-Ex().success_msg("This concludes Chapter 1 of Introduction to Shell! Rush over to the next chapter to learn more about manipulating data!")
-
+Ex().success_msg("Týmto končí 1. kapitola kurzu Introduction to Shell! Poďte rýchlo na ďalšiu kapitolu, kde sa dozviete viac o manipulácii s dátami!")
 ```
