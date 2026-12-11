@@ -1,16 +1,15 @@
 ---
-title: Manipulating data
+title: Maʼlumotlar bilan işlaş
 description: >-
-  The commands you saw in the previous chapter allowed you to move things around
-  in the filesystem. This chapter will show you how to work with the data in
-  those files. The tools we’ll use are fairly simple, but are solid building
-  blocks.
+  Oldingi bobda körgan buyruqlar fayl tizimidagi obyektlarni köçiriş imkonini
+  berdi. Bu bobda esa oşa fayllardagi maʼlumotlar bilan işlaşni örganasiz. Biz
+  foydalanadigan vositalar ança sodda, lekin mustahkam asos bölib xizmat qiladi.
 lessons:
   - nb_of_exercises: 12
-    title: How can I view a file's contents?
+    title: Fayl tarkibini qanday körsam böladi?
 ---
 
-## How can I view a file's contents?
+## Fayl mazmunini qanday körsam böladi?
 
 ```yaml
 type: ConsoleExercise
@@ -18,12 +17,12 @@ key: 8acc09ede3
 xp: 100
 ```
 
-Before you rename or delete files,
-you may want to have a look at their contents.
-The simplest way to do this is with `cat`,
-which just prints the contents of files onto the screen.
-(Its name is short for "concatenate", meaning "to link things together",
-since it will print all the files whose names you give it, one after the other.)
+Fayllarni qayta nomlaş yoki öçirişdan oldin
+ularning mazmunini körib çiqişingiz mumkin.
+Buning eng oson yöli `cat` buyruğidan foydalanışdir,
+u fayllar mazmunini ekranga çiqaradi.
+(Uning nomi "concatenate", yaʼni "bir-biriga ulaş" sözining qisqartmasi,
+çunki u nomi berilgan barça fayllarni birin-ketin ekranga çiqaradi.)
 
 ```{shell}
 cat agarwal.txt
@@ -36,7 +35,7 @@ benefits: full
 ```
 
 `@instructions`
-Print the contents of `course.txt` to the screen.
+`course.txt` fayli mazmunini ekranga çiqaring.
 
 `@hint`
 
@@ -55,14 +54,14 @@ cat course.txt
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg="Your command didn't generate the right output. Have you used `cat` followed by the name of the file, `course.txt`?")
+    has_expr_output(incorrect_msg="Buyrug‘ingiz to‘g‘ri natijani bermadi. `cat` buyrug‘idan keyin `course.txt` faylining nomini yozdingizmi?")
 )
-Ex().success_msg("Nice! Let's look at other ways to view a file's contents.")
+Ex().success_msg("Ajoyib! Keling, fayl tarkibini ko‘rishning boshqa usullarini ko‘rib chiqamiz.")
 ```
 
 ---
 
-## How can I view a file's contents piece by piece?
+## Fayl tarkibini qismlarga bölib qanday körsam böladi?
 
 ```yaml
 type: ConsoleExercise
@@ -70,27 +69,27 @@ key: d8a30a3f81
 xp: 100
 ```
 
-You can use `cat` to print large files and then scroll through the output,
-but it is usually more convenient to **page** the output.
-The original command for doing this was called `more`,
-but it has been superseded by a more powerful command called `less`.
-(This kind of naming is what passes for humor in the Unix world.)
-When you `less` a file,
-one page is displayed at a time;
-you can press spacebar to page down or type `q` to quit.
+Katta fayllarni `cat` bilan çiqarib, natijani aylantirib körişingiz mumkin,
+ammo odatda natijani **sahifalab** köriş qulayroq.
+Buning uçun dastlab `more` buyrugʼi işlatilgan,
+keyin esa uning örnini yanada kuçliroq `less` buyrugʼi egallagan.
+(Bunday nomlaş Unix olamida hazil hisoblanadi.)
+Faylni `less` bilan körganingizda,
+bir vaqtda bir sahifa körsatiladi;
+keyingi sahifaga ötiş uçun probelni bosing yoki çiqiş uçun `q` yozing.
 
-If you give `less` the names of several files,
-you can type `:n` (colon and a lower-case 'n') to move to the next file,
-`:p` to go back to the previous one,
-or `:q` to quit.
+Agar `less` buyrugʼiga bir neçta fayl nomini bersangiz,
+keyingi faylga ötiş uçun `:n` (ikki nuqta va kiçik 'n' harfi),
+avvalgi faylga qaytiş uçun `:p`,
+çiqiş uçun esa `:q` yozing.
 
-Note: If you view solutions to exercises that use `less`,
-you will see an extra command at the end that turns paging *off*
-so that we can test your solutions efficiently.
+Eslatma: Agar `less` işlatilgan maşqlarning yeçimlarini körsangiz,
+oxirida sahifalaşni *öçiradigan* qöşimça buyruqni körasiz.
+Bu yeçimlaringizni samarali tekşirişimiz uçun kerak.
 
 `@instructions`
-Use `less seasonal/spring.csv seasonal/summer.csv` to view those two files in that order.
-Press spacebar to page down, `:n` to go to the second file, and `:q` to quit.
+Bu ikki faylni körsatilgan tartibda köriş uçun `less seasonal/spring.csv seasonal/summer.csv` buyrugʼidan foydalaning.
+Keyingi sahifaga ötiş uçun probelni bosing, ikkinçi faylga ötiş uçun `:n`, çiqiş uçun esa `:q` yozing.
 
 `@hint`
 
@@ -112,7 +111,7 @@ Ex().multi(
     has_cwd('/home/repl'),
     check_or(
         has_code(r'\s*less\s+seasonal/spring\.csv\s+seasonal/summer\.csv\s*',
-                 incorrect_msg='Use `less` and the filenames. Remember that `:n` moves you to the next file.'),
+                 incorrect_msg='`less` buyrug‘i va fayl nomlaridan foydalaning. `:n` sizni keyingi faylga o‘tkazishini unutmang.'),
         has_code(r'\s*less\s+seasonal/summer\.csv\s+seasonal/spring\.csv\s*')
     )
 )
@@ -120,7 +119,7 @@ Ex().multi(
 
 ---
 
-## How can I look at the start of a file?
+## Faylning boş qismini qanday körsam böladi?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -131,23 +130,23 @@ skills:
   - 1
 ```
 
-The first thing most data scientists do when given a new dataset to analyze is
-figure out what fields it contains and what values those fields have.
-If the dataset has been exported from a database or spreadsheet,
-it will often be stored as **comma-separated values** (CSV).
-A quick way to figure out what it contains is to look at the first few rows.
+Aksariyat maʼlumotlar olimlari yangi maʼlumotlar töplamini tahlil qilişdan avval
+unda qanday maydonlar va bu maydonlarda qanday qiymatlar borligini aniqlaydi.
+Agar maʼlumotlar töplami maʼlumotlar bazasi yoki elektron jadvaldan eksport qilingan bölsa,
+u köpinça **vergul bilan ajratilgan qiymatlar** (CSV) formatida saqlanadi.
+Unda nimalar borligini tez bilib oliş uçun dastlabki bir neça qatorga qarang.
 
-We can do this in the shell using a command called `head`.
-As its name suggests,
-it prints the first few lines of a file
-(where "a few" means 10),
-so the command:
+Buni shellʼda `head` buyrugʻi yordamida bajarişimiz mumkin.
+Nomidan ham bilinib turibdiki,
+u faylning dastlabki bir neça qatorini çiqaradi
+(bunda "bir neça" 10 tani anglatadi),
+yaʼni quyidagi buyruq:
 
 ```{shell}
 head seasonal/summer.csv
 ```
 
-displays:
+quyidagini körsatadi:
 
 ```
 Date,Tooth
@@ -164,16 +163,16 @@ Date,Tooth
 
 <hr>
 
-What does `head` do if there aren't 10 lines in the file?
-(To find out, use it to look at the top of `people/agarwal.txt`.)
+Agar faylda 10 ta qator bölmasa, `head` nima qiladi?
+(Buni biliş uçun undan `people/agarwal.txt` faylining boş qismini körib çiqişda foydalaning.)
 
 `@possible_answers`
-- Print an error message because the file is too short.
-- Display as many lines as there are.
-- Display enough blank lines to bring the total to 10.
+- Fayl juda qisqa bölgani uçun xatolik xabarini çiqaradi.
+- Mavjud qatorlarning barçasini körsatadi.
+- Jami 10 ta qator bölişi uçun yetarli miqdorda böş qator çiqaradi.
 
 `@hint`
-What is the most useful thing it could do?
+U qanday eng foydali işni bajarişı mumkin?
 
 `@pre_exercise_code`
 ```{python}
@@ -182,14 +181,14 @@ What is the most useful thing it could do?
 
 `@sct`
 ```{shell}
-Ex().has_chosen(2, ["Incorrect: that isn't the most useful thing it could do.",
-                    "Correct!",
-                    "Incorrect: that would be impossible to distinguish from a file that ended with a bunch of blank lines."])
+Ex().has_chosen(2, ["Noto‘g‘ri: bu uning qila oladigan eng foydali ishi emas.",
+                    "To‘g‘ri!",
+                    "Noto‘g‘ri: buni oxirida bir nechta bo‘sh qatorlar bilan tugagan fayldan farqlab bo‘lmaydi."])
 ```
 
 ---
 
-## How can I type less?
+## Qanday qilib kamroq yozişim mumkin?
 
 ```yaml
 type: BulletConsoleExercise
@@ -197,21 +196,21 @@ key: 0b7b8ca8f7
 xp: 100
 ```
 
-One of the shell's power tools is **tab completion**.
-If you start typing the name of a file and then press the tab key,
-the shell will do its best to auto-complete the path.
-For example,
-if you type `sea` and press tab,
-it will fill in the directory name `seasonal/` (with a trailing slash).
-If you then type `a` and tab,
-it will complete the path as `seasonal/autumn.csv`.
+Shellʼning qulay vositalaridan biri **tab bilan töldiriş**dir.
+Fayl nomini yoza boşlab, tab tugmasini bossangiz,
+shell yölni avtomatik töldirişga harakat qiladi.
+Masalan,
+`sea` deb yozib, tab tugmasini bossangiz,
+u `seasonal/` katalog nomini töldiradi (oxiriga qiya çiziq qöyib).
+Söng `a` harfini yozib, tab tugmasini bossangiz,
+yöl `seasonal/autumn.csv` şaklida töldiriladi.
 
-If the path is ambiguous,
-such as `seasonal/s`,
-pressing tab a second time will display a list of possibilities.
-Typing another character or two to make your path more specific
-and then pressing tab
-will fill in the rest of the name.
+Agar yöl bir neçta variantga mos kelsa,
+masalan, `seasonal/s`,
+tab tugmasini ikkinçi marta bosiş mumkin bölgan variantlar röyxatini körsatadi.
+Yölni aniqlaş uçun yana bir yoki ikki belgi yozib,
+keyin tab tugmasini bossangiz,
+nomning qolgan qismi töldiriladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -227,10 +226,10 @@ xp: 50
 ```
 
 `@instructions`
-Run `head seasonal/autumn.csv` without typing the full filename.
+Fayl nomini töliq yozmasdan `head seasonal/autumn.csv` buyruğini işga tuşiring.
 
 `@hint`
-Type as much of the path as you need to, then press tab, and repeat.
+Yölning kerakli qismini yozing, tab tugmasini bosing va takrorlang.
 
 `@solution`
 ```{shell}
@@ -242,9 +241,8 @@ head seasonal/autumn.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg="The checker couldn't find the right output in your command. Are you sure you called `head` on `seasonal/autumn.csv`?")
+    has_expr_output(incorrect_msg="Tekshiruvchi buyrug‘ingizda to‘g‘ri natijani topa olmadi. `head` buyrug‘ini `seasonal/autumn.csv` faylida qo‘llaganingizga ishonchingiz komilmi?")
 )
-
 ```
 
 ***
@@ -256,10 +254,10 @@ xp: 50
 ```
 
 `@instructions`
-Run `head seasonal/spring.csv` without typing the full filename.
+Fayl nomini töliq yozmasdan `head seasonal/spring.csv` buyruğini işga tuşiring.
 
 `@hint`
-Type as much of the path as you need to, then press tab, and repeat.
+Yölning kerakli qismini yozing, tab tugmasini bosing va takrorlang.
 
 `@solution`
 ```{shell}
@@ -271,15 +269,15 @@ head seasonal/spring.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg="The checker couldn't find the right output in your command. Are you sure you called `head` on `seasonal/spring.csv`?")
+    has_expr_output(incorrect_msg="Tekshiruvchi buyrug‘ingizda to‘g‘ri natijani topa olmadi. `head` buyrug‘ini `seasonal/spring.csv` faylida ishlatganingizga ishonchingiz komilmi?")
 )
-Ex().success_msg("Good work! Once you get used to using tab completion, it will save you a lot of time!")
+Ex().success_msg("Yaxshi ish! Avtomatik to‘ldirishdan foydalanishga ko‘nikib olsangiz, u sizga ko‘p vaqt tejaydi!")
 
 ```
 
 ---
 
-## How can I control what commands do?
+## Buyruqlar nima qilişini qanday boşqarişim mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -287,31 +285,31 @@ key: 9eb608f6c9
 xp: 100
 ```
 
-You won't always want to look at the first 10 lines of a file,
-so the shell lets you change `head`'s behavior
-by giving it a **command-line flag** (or just "flag" for short).
-If you run the command:
+Har doim ham faylning dastlabki 10 qatorini körmoqçi bölmaysiz,
+şuning uçun shell **buyruq qatori bayroği** (yoki qisqaça "bayroq")
+yordamida `head` buyruği işlaşini özgartirişga imkon beradi.
+Quyidagi buyruqni bajarsangiz:
 
 ```{shell}
 head -n 3 seasonal/summer.csv
 ```
 
-`head` will only display the first three lines of the file.
-If you run `head -n 100`,
-it will display the first 100 (assuming there are that many),
-and so on.
+`head` faylning faqat dastlabki uç qatorini körsatadi.
+Agar `head -n 100` buyrugʻini bajarsangiz,
+u dastlabki 100 qatorni körsatadi (faylda şunça qator bölsa),
+va hokazo.
 
-A flag's name usually indicates its purpose
-(for example, `-n` is meant to signal "**n**umber of lines").
-Command flags don't have to be a `-` followed by a single letter,
-but it's a widely-used convention.
+Bayroq nomi odatda uning vazifasini bildiradi
+(masalan, `-n` qatorlar sonini, yaʼni "**n**umber of lines"ni anglatadi).
+Buyruq bayroqlari `-` va undan keyingi bitta harfdan iborat bölişi şart emas,
+ammo bu keng tarqalgan qoidadir.
 
-Note: it's considered good style to put all flags *before* any filenames,
-so in this course,
-we only accept answers that do that.
+Eslatma: barça bayroqlarni fayl nomlaridan *oldin* yazış yaxşi uslub hisoblanadi,
+şuning uçun bu kursda
+faqat şunday yozilgan javoblar qabul qilinadi.
 
 `@instructions`
-Display the first 5 lines of `winter.csv` in the `seasonal` directory.
+`seasonal` katalogidagi `winter.csv` faylining dastlabki 5 qatorini körsating.
 
 `@hint`
 
@@ -331,17 +329,17 @@ head -n 5 seasonal/winter.csv
 Ex().multi(
     has_cwd('/home/repl'),
     check_correct(
-        has_expr_output(incorrect_msg="Are you sure you're calling `head` on the `seasonal/winter.csv` file?"),
-        has_expr_output(strict=True, incorrect_msg="Are you sure you used the flag `-n 5`?")
+        has_expr_output(incorrect_msg="`seasonal/winter.csv` faylida `head` buyrug‘ini ishlatganingizga ishonchingiz komilmi?"),
+        has_expr_output(strict=True, incorrect_msg="`-n 5` bayrog‘idan foydalanganingizga ishonchingiz komilmi?")
     ),
-    check_not(has_output("2017-02-17,incisor"), incorrect_msg = "Are you sure you used the flag `-n 5`?")
+    check_not(has_output("2017-02-17,incisor"), incorrect_msg = "`-n 5` bayrog‘idan foydalanganingizga ishonchingiz komilmi?")
 )
-Ex().success_msg("Nice! With this technique, you can avoid your shell from blowing up if you want to have a look at larger text files.")
+Ex().success_msg("Ajoyib! Ushbu usul yordamida kattaroq matnli fayllarni ko‘rib chiqmoqchi bo‘lsangiz, shell’ingiz ishdan chiqishining oldini olishingiz mumkin.")
 ```
 
 ---
 
-## How can I list everything below a directory?
+## Katalog içidagi barça elementlarni qanday röyxatlaş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -349,12 +347,12 @@ key: f830d46419
 xp: 100
 ```
 
-In order to see everything underneath a directory,
-no matter how deeply nested it is,
-you can give `ls` the flag `-R`
-(which means "recursive").
-If you use `ls -R` in your home directory,
-you will see something like this:
+Katalog içidagi hamma narsani,
+qançalik içkarida joylaşganidan qatʼi nazar,
+köriş uçun `ls` buyruğiga `-R` bayroğini qöşişingiz mumkin
+(bu "rekursiv" degani).
+Uy katalogingizda `ls -R` buyrüğini bajarsangiz,
+quyidagiga öxşaş natijani körasiz:
 
 ```
 backup          course.txt      people          seasonal
@@ -368,20 +366,20 @@ agarwal.txt
 autumn.csv      spring.csv      summer.csv      winter.csv
 ```
 
-This shows every file and directory in the current level,
-then everything in each sub-directory,
-and so on.
+Bunda joriy darajadagi barça fayl va kataloglar,
+söng har bir içki katalogdagi barça elementlar
+va şu tariqa keyingilari ham körsatiladi.
 
 `@instructions`
-To help you know what is what,
-`ls` has another flag `-F` that prints a `/` after the name of every directory
-and a `*` after the name of every runnable program.
-Run `ls` with the two flags, `-R` and `-F`, and the absolute path to your home directory
-to see everything it contains.
-(The order of the flags doesn't matter, but the directory name must come last.)
+Elementlarni farqlaşingiz uçun
+`ls` buyrüğining yana bir `-F` bayroği har bir katalog nomidan keyin `/`,
+işga tuşiriş mumkin bölgan har bir dastur nomidan keyin esa `*` çiqaradi.
+Uy katalogingiz içidagi hamma narsani köriş uçun `ls` buyrüğini `-R` va `-F` bayroqlari
+hamda uy katalogingizning mutlaq yöli bilan bajaring.
+(Bayroqlar tartibi muhim emas, lekin katalog nomi oxirida kelişi kerak.)
 
 `@hint`
-Your home directory can be specified using `~` or `.` or its absolute path.
+Uy katalogingizni `~`, `.` yoki uning mutlaq yöli yordamida körsatişingiz mumkin.
 
 `@pre_exercise_code`
 ```{python}
@@ -396,15 +394,15 @@ ls -R -F /home/repl
 `@sct`
 ```{python}
 Ex().check_or(
-  has_expr_output(incorrect_msg='Use either `ls -R -F` or `ls -F -R` and the path `/home/repl`.'),
-  has_expr_output(expr = "ls -R -F .", incorrect_msg='Use either `ls -R -F` or `ls -F -R` and the path `/home/repl`.')
+  has_expr_output(incorrect_msg='`/home/repl` yo‘lidan foydalanib, `ls -R -F` yoki `ls -F -R` buyrug‘ini ishlating.'),
+  has_expr_output(expr = "ls -R -F .", incorrect_msg='`/home/repl` yo‘lidan foydalanib, `ls -R -F` yoki `ls -F -R` buyrug‘ini ishlating.')
 )
-Ex().success_msg("That's a pretty neat overview, isn't it?")
+Ex().success_msg("Bu ancha zo‘r umumiy ko‘rinish, shunday emasmi?")
 ```
 
 ---
 
-## How can I get help for a command?
+## Buyruq haqida qanday yordam olsam böladi?
 
 ```yaml
 type: BulletConsoleExercise
@@ -412,11 +410,11 @@ key: 7b90b8a7cd
 xp: 100
 ```
 
-To find out what commands do,
-people used to use the `man` command
-(short for "manual").
-For example,
-the command `man head` brings up this information:
+Buyruqlar nima qilişini biliş uçun
+ilgari `man` buyruğidan foydalanilgan
+(inglizça "manual" – qöllanma sözining qisqartmasi).
+Masalan,
+`man head` buyruği quyidagi maʼlumotni çiqaradi:
 
 ```
 HEAD(1)               BSD General Commands Manual              HEAD(1)
@@ -440,24 +438,23 @@ SEE ALSO
      tail(1)
 ```
 
-`man` automatically invokes `less`,
-so you may need to press spacebar to page through the information
-and `:q` to quit.
+`man` avtomatik ravişda `less` dasturini işga tuşiradi,\şuning uçun maʼlumotni varaqlab köriş uçun probelni,
+çiqiş uçun esa `:q` tugmalarini bosişingiz kerak bölişi mumkin.
 
-The one-line description under `NAME` tells you briefly what the command does,
-and the summary under `SYNOPSIS` lists all the flags it understands.
-Anything that is optional is shown in square brackets `[...]`,
-either/or alternatives are separated by `|`,
-and things that can be repeated are shown by `...`,
-so `head`'s manual page is telling you that you can *either* give a line count with `-n`
-or a byte count with `-c`,
-and that you can give it any number of filenames.
+`NAME` ostidagi bir qatorli tavsif buyruq nima qilişini qisqaça aytadi,
+`SYNOPSIS` ostidagi xulosa esa buyruq qabul qiladigan barça bayroqçalarni körsatadi.
+Ixtiyoriy elementlar kvadrat qavslar içida `[...]` körsatiladi,
+muqobil variantlar `|` bilan ajratiladi,
+takrorlanişi mumkin bölgan elementlar esa `...` bilan körsatiladi.
+Demak, `head` qöllanmasiga köra, siz *yo* `-n` bilan qatorlar sonini,
+yo `-c` bilan baytlar sonini berişingiz,
+şuningdek, istalgan miqdorda fayl nomlarini körsatişingiz mumkin.
 
-The problem with the Unix manual is that you have to know what you're looking for.
-If you don't,
-you can search [Stack Overflow](https://stackoverflow.com/),
-ask a question on DataCamp's Slack channels,
-or look at the `SEE ALSO` sections of the commands you already know.
+Unix qöllanmasining qiyin tomoni şundaki, nima izlayotganingizni bilişingiz kerak.
+Agar bilmasangiz,
+[Stack Overflow](https://stackoverflow.com/) saytida qidirişingiz,
+DataCamp Slack kanallarida savol berişingiz
+yoki özingiz bilgan buyruqlarning `SEE ALSO` bölimlarini körişingiz mumkin.
 
 `@pre_exercise_code`
 ```{python}
@@ -473,12 +470,12 @@ xp: 50
 ```
 
 `@instructions`
-Read the manual page for the `tail` command to find out
-what putting a `+` sign in front of the number used with the `-n` flag does.
-(Remember to press spacebar to page down and/or type `q` to quit.)
+`-n` bayroqçasi bilan işlatiladigan son oldiga `+` belgisini qöyiş nima qilişini biliş uçun
+`tail` buyruğining qöllanma sahifasini öqing.
+(Pastga varaqladem uçun probelni bosişni va çiqiş uçun `q` terişni unutmang.)
 
 `@hint`
-Remember: `man` is short for "manual".
+Eslab qoling: `man` – "manual" sözining qisqartmasi.
 
 `@solution`
 ```{shell}
@@ -489,8 +486,7 @@ man tail | cat
 
 `@sct`
 ```{python}
-Ex().has_code(r'\s*man\s+tail.*', incorrect_msg='Use `man` and the command name.')
-
+Ex().has_code(r'\s*man\s+tail.*', incorrect_msg='`man` va buyruq nomidan foydalaning.')
 ```
 
 ***
@@ -502,10 +498,10 @@ xp: 50
 ```
 
 `@instructions`
-Use `tail` with the flag `-n +7` to display all *but* the first six lines of `seasonal/spring.csv`.
+`seasonal/spring.csv` faylining dastlabki olti qatoridan *taşqari* barça qatorlarini körsatiş uçun `tail` buyrüğini `-n +7` bayroqçasi bilan işlating.
 
 `@hint`
-Use a plus sign '+' in front of the number of lines you want displayed.
+Körsatiladigan qatorlar soni oldiga '+' belgisini qöying.
 
 `@solution`
 ```{shell}
@@ -517,15 +513,14 @@ tail -n +7 seasonal/spring.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_output('2017-09-07,molar', incorrect_msg="Are you calling `tail` on `seasonal/spring.csv`?"),
-    has_expr_output(strict=True, incorrect_msg="Are you share you used the flag `-n +7`?")
+    has_output('2017-09-07,molar', incorrect_msg="`tail` buyrug‘ini `seasonal/spring.csv` faylida bajaryapsizmi?"),
+    has_expr_output(strict=True, incorrect_msg="`-n +7` bayrog‘idan foydalanganingizga ishonchingiz komilmi?")
 )
-
 ```
 
 ---
 
-## How can I select columns from a file?
+## Fayldan ustunlarni qanday tanlaş mumkin?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -533,35 +528,35 @@ key: 925e9d645a
 xp: 50
 ```
 
-`head` and `tail` let you select rows from a text file.
-If you want to select columns,
-you can use the command `cut`.
-It has several options (use `man cut` to explore them),
-but the most common is something like:
+`head` va `tail` matnli fayldan satrlarni tanlaş imkonini beradi.
+Ustunlarni tanlaş uçun esa
+`cut` buyruğidan foydalanishingiz mumkin.
+Uning bir neçta opsiyasi bor (ularni `man cut` orqali örganing),
+lekin eng köp işlatiladigani quyidagiça:
 
 ```{shell}
 cut -f 2-5,8 -d , values.csv
 ```
 
-which means
-"select columns 2 through 5 and columns 8,
-using comma as the separator".
-`cut` uses `-f` (meaning "fields") to specify columns
-and `-d` (meaning "delimiter") to specify the separator.
-You need to specify the latter because some files may use spaces, tabs, or colons to separate columns.
+Bu buyruq
+"vergulni ajratgiç sifatida işlatib,
+2-ustundan 5-ustungacha va 8-ustunni tanlaş" degani.
+`cut` ustunlarni körsatiş uçun `-f` ("maydonlar"),
+ajratgiçni körsatiş uçun esa `-d` ("ajratgiç") opsiyasidan foydalanadi.
+Ajratgiçni körsatiş kerak, çunki ayrim fayllarda ustunlar boşliq, tabulyatsiya yoki ikki nuqta bilan ajratiladi.
 
 <hr>
 
-What command will select the first column (containing dates) from the  file `spring.csv`?
+`spring.csv` faylidagi birinçi ustunni (sanalarni) qaysi buyruq tanlaydi?
 
 `@possible_answers`
 - `cut -d , -f 1 seasonal/spring.csv`
 - `cut -d, -f1 seasonal/spring.csv`
-- Either of the above.
-- Neither of the above, because `-f` must come before `-d`.
+- Yuqoridagilardan istalgani.
+- Yuqoridagilardan heç biri, çunki `-f` `-d` dan oldin kelişi kerak.
 
 `@hint`
-The order of the flags doesn't matter.
+Bayroqlar tartibi ahamiyatga ega emas.
 
 `@pre_exercise_code`
 ```{python}
@@ -570,12 +565,12 @@ The order of the flags doesn't matter.
 
 `@sct`
 ```{python}
-Ex().has_chosen(3, ['Yes, but that is not all', 'Yes, but that is not all', 'Correct! Adding a space after the flag is good style, but not compulsory.', 'No, flag order doesn\'t matter'])
+Ex().has_chosen(3, ['Ha, lekin bu hammasi emas', 'Ha, lekin bu hammasi emas', 'To‘g‘ri! Bayroqdan keyin bo‘sh joy qo‘shish yaxshi uslub, ammo majburiy emas.', 'Yo‘q, bayroqlarning tartibi muhim emas'])
 ```
 
 ---
 
-## What can't cut do?
+## cut nima qila olmaydi?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -583,10 +578,10 @@ key: b9bb10ae87
 xp: 50
 ```
 
-`cut` is a simple-minded command.
-In particular,
-it doesn't understand quoted strings.
-If, for example, your file is:
+`cut` oddiy buyruq.
+Xususan,
+u qöştirnoq içidagi satrlarni tuşunmaydi.
+Masalan, faylingiz quyidagiça bölsa:
 
 ```
 Name,Age
@@ -594,13 +589,13 @@ Name,Age
 "Sharma,Rupinder",26
 ```
 
-then:
+unda:
 
 ```{shell}
 cut -f 2 -d , everyone.csv
 ```
 
-will produce:
+quyidagini çiqaradi:
 
 ```
 Age
@@ -608,27 +603,27 @@ Ranjit"
 Rupinder"
 ```
 
-rather than everyone's age,
-because it will think the comma between last and first names is a column separator.
+Yaʼni hammaning yoşini emas,
+çunki u familiya va ism orasidagi vergulni ustun ajratgiçi deb hisoblaydi.
 
 <hr>
 
-What is the output of `cut -d : -f 2-4` on the line:
+`cut -d : -f 2-4` quyidagi satr uçun qanday natija çiqaradi:
 
 ```
 first:second:third:
 ```
 
-(Note the trailing colon.)
+(Oxiridagi ikki nuqtaga eʼtibor bering.)
 
 `@possible_answers`
 - `second`
 - `second:third`
 - `second:third:`
-- None of the above, because there aren't four fields.
+- Yuqoridagilarning heç biri, çunki törtta maydon yöq.
 
 `@hint`
-Pay attention to the trailing colon.
+Oxiridagi ikki nuqtaga eʼtibor bering.
 
 `@pre_exercise_code`
 ```{python}
@@ -637,12 +632,12 @@ Pay attention to the trailing colon.
 
 `@sct`
 ```{python}
-Ex().has_chosen(3, ['No, there is more.', 'No, there is more.', 'Correct! The trailing colon creates an empty fourth field.', 'No, `cut` does the best it can.'])
+Ex().has_chosen(3, ['Yo‘q, yana bor.', 'Yo‘q, yana bor.', 'To‘g‘ri! Oxiridagi ikki nuqta bo‘sh to‘rtinchi maydonni hosil qiladi.', 'Yo‘q, `cut` qo‘lidan kelganini qiladi.'])
 ```
 
 ---
 
-## How can I repeat commands?
+## Buyruqlarni qanday takrorlaş mumkin?
 
 ```yaml
 type: TabConsoleExercise
@@ -650,19 +645,19 @@ key: 32c0d30049
 xp: 100
 ```
 
-One of the biggest advantages of using the shell is that
-it makes it easy for you to do things over again.
-If you run some commands,
-you can then press the up-arrow key to cycle back through them.
-You can also use the left and right arrow keys and the delete key to edit them.
-Pressing return will then run the modified command.
+Shellʼdan foydalanişning eng katta afzalliklaridan biri –
+amallarni takroran bajariş osonligidir.
+Bir neçta buyruqni bajarganingizdan söng,
+yuqoriga yöngan strelka tugmasi bilan ularga qaytişingiz mumkin.
+Buyruqlarni tahrirlaş uçun çap va öng strelka hamda delete tugmalaridan foydalanişingiz mumkin.
+Söng return tugmasi özgartirilgan buyruqni bajaradi.
 
-Even better, `history` will print a list of commands you have run recently.
-Each one is preceded by a serial number to make it easy to re-run particular commands:
-just type `!55` to re-run the 55th command in your history (if you have that many).
-You can also re-run a command by typing an exclamation mark followed by the command's name,
-such as `!head` or `!cut`,
-which will re-run the most recent use of that command.
+Bundan ham qulaii, `history` yaqinda bajargan buyruqlaringiz röyxatini çiqaradi.
+Muayyan buyruqni qayta bajariş oson bölişi uçun har birining oldida tartib raqami turadi:
+tarixdagi 55-buyruqni qayta bajariş uçun `!55` deb yozing (agar şunça buyruq mavjud bölsa).
+Undov belgisi va undan keyin buyruq nomini yozib ham buyruqni qayta bajariş mumkin,
+masalan, `!head` yoki `!cut`.
+Bunda oşa buyruqning oxirgi qöllangan varianti qayta bajariladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -678,10 +673,10 @@ xp: 20
 ```
 
 `@instructions`
-Run `head summer.csv` in your home directory (which should fail).
+Uy katalogingizda `head summer.csv` buyrüğini bajaring (u xato berişi kerak).
 
 `@hint`
-Tab completion won't work if there isn't a matching filename.
+Mos fayl nomi bölmasa, Tab bilan töldiriş işlamaydi.
 
 `@solution`
 ```{shell}
@@ -693,9 +688,8 @@ head summer.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_code(r'\s*head\s+summer.csv\s*', incorrect_msg="Use `head` and a filename, `summer.csv`. Don't worry if it fails. It should.")
+    has_code(r'\s*head\s+summer.csv\s*', incorrect_msg="`head` va fayl nomi `summer.csv` dan foydalaning. Xato chiqsa, xavotir olmang. Shunday bo‘lishi kerak.")
 )
-
 ```
 
 ***
@@ -707,10 +701,10 @@ xp: 20
 ```
 
 `@instructions`
-Change directory to `seasonal`.
+`seasonal` katalogiga öting.
 
 `@hint`
-Remember that `cd` stands for "change directory".
+Esingizda bölsin, `cd` "change directory" degani.
 
 `@solution`
 ```{shell}
@@ -722,7 +716,7 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Agar joriy ishchi katalogingiz (`pwd` buyrug‘i bilan bilib olishingiz mumkin) `/home/repl` bo‘lsa, `cd seasonal` buyrug‘i bilan `seasonal` papkasiga o‘tishingiz mumkin.")
 )
 
 ```
@@ -736,10 +730,10 @@ xp: 20
 ```
 
 `@instructions`
-Re-run the `head` command with `!head`.
+`head` buyrüğini `!head` bilan qayta bajaring.
 
 `@hint`
-Do not type any spaces between `!` and what follows.
+`!` va undan keyingi matn orasiga boşliq qoymang.
 
 `@solution`
 ```{shell}
@@ -755,7 +749,7 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_or(
         has_expr_output(expr = 'head summer.csv',
-                        incorrect_msg='Use `!head` to repeat the `head` command.'),
+                        incorrect_msg='`head` buyrug‘ini takrorlash uchun `!head` dan foydalaning.'),
         has_code('!head')
     )
 )
@@ -771,10 +765,10 @@ xp: 20
 ```
 
 `@instructions`
-Use `history` to look at what you have done.
+Nimalar bajarganingizni kör iş uçun `history` buyrüğidan foydalaning.
 
 `@hint`
-Notice that `history` shows the most recent commands last, so that they are left on your screen when it finishes running.
+Eʼtibor bering, `history` eng sönggi buyruqlarni oxirida körsatadi, şuning uçun ular buyruq bajarilganda ekraningizda qoladi.
 
 `@solution`
 ```{shell}
@@ -784,8 +778,7 @@ history
 
 `@sct`
 ```{python}
-Ex().has_code(r'history', incorrect_msg='Use `history` without flags to get a list of previous commands.')
-
+Ex().has_code(r'history', incorrect_msg='Avvalgi buyruqlar roʻyxatini olish uchun `history` buyrugʻidan bayroqlarsiz foydalaning.')
 ```
 
 ***
@@ -797,10 +790,10 @@ xp: 20
 ```
 
 `@instructions`
-Re-run `head` again using `!` followed by a command number.
+`!` belgisidan keyin buyruq raqamini yozib, `head` buyrüğini yana qayta bajaring.
 
 `@hint`
-Do *not* type any spaces between `!` and what follows.
+`!` va undan keyingi matn orasiga *boşliq qoymang*.
 
 `@solution`
 ```{shell}
@@ -816,7 +809,7 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_or(
         has_expr_output(expr = 'head summer.csv',
-                        incorrect_msg='Have you used `!<a_number>` to rerun the last `head` from the history?'),
+                        incorrect_msg='Tarixdagi oxirgi `head` buyrug‘ini qayta ishga tushirish uchun `!<a_number>` dan foydalandingizmi?'),
         # The head cmd should appear twice, at positions 1 and 3, though this will change 
         # if the student typed a wrong answer.
         # Since we're also checking output, this should be niche enough to ignore.
@@ -824,13 +817,12 @@ Ex().multi(
         has_code(r'!1') 
     )
 )
-Ex().success_msg("Well done! To the next one!")
-
+Ex().success_msg("Barakalla! Keyingisiga o‘ting!")
 ```
 
 ---
 
-## How can I select lines containing specific values?
+## Muayyan qiymatlar bor qatorlarni qanday tanlayman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -838,26 +830,26 @@ key: adf1516acf
 xp: 100
 ```
 
-`head` and `tail` select rows,
-`cut` selects columns,
-and `grep` selects lines according to what they contain.
-In its simplest form,
-`grep` takes a piece of text followed by one or more filenames
-and prints all of the lines in those files that contain that text.
-For example,
+`head` va `tail` qatorlarni,
+`cut` ustunlarni,
+`grep` esa tarkibiga qarab qatorlarni tanlaydi.
+Eng sodda shaklda
+`grep` matn va undan keyin bir yoki bir neçta fayl nomini qabul qiladi
+hamda şu matn bor bölgan barça qatorlarni çiqaradi.
+Masalan,
 `grep bicuspid seasonal/winter.csv`
-prints lines from `winter.csv` that contain "bicuspid".
+buyruği `winter.csv` faylidan "bicuspid" bor qatorlarni çiqaradi.
 
-`grep` can search for patterns as well;
-we will explore those in the next course.
-What's more important right now is some of `grep`'s more common flags:
+`grep` andozalarni ham izlaya oladi;
+ularni keyingi kursda örganamiz.
+Hozir esa `grep` buyruğining köproq işlatiladigan bayroqlari muhimroq:
 
-- `-c`: print a count of matching lines rather than the lines themselves
-- `-h`: do *not* print the names of files when searching multiple files
-- `-i`: ignore case (e.g., treat "Regression" and "regression" as matches)
-- `-l`: print the names of files that contain matches, not the matches
-- `-n`: print line numbers for matching lines
-- `-v`: invert the match, i.e., only show lines that *don't* match
+- `-c`: mos qatorlarning özini emas, sonini çiqariş
+- `-h`: bir neçta faylda qidirganda fayl nomlarini *çiqarmaslik*
+- `-i`: katta-kiçik harflarni farqlamaslik (masalan, "Regression" va "regression" ni mos deb hisoblaş)
+- `-l`: mos qatorlarni emas, ular bor fayllar nomlarini çiqariş
+- `-n`: mos qatorlarning raqamlarini çiqariş
+- `-v`: moslikni teskarilaş, yaʼni faqat mos *kelmaydigan* qatorlarni körsatiş
 
 `@pre_exercise_code`
 ```{python}
@@ -873,11 +865,10 @@ xp: 35
 ```
 
 `@instructions`
-Print the contents of all of the lines containing the word `molar` in `seasonal/autumn.csv`
-by running a single command while in your home directory. Don't use any flags.
+Uy katalogingizda bitta buyruqni işga tuşirib, `seasonal/autumn.csv` faylidagi `molar` sözi bor barça qatorlarni çiqaring. Bayroqlardan foydalanmang.
 
 `@hint`
-Use `grep` with the word you are searching for and the name of the file(s) to search in.
+`grep` bilan birga izlayotgan sözingiz va qidiriladigan fayl yoki fayllar nomini kiriting.
 
 `@solution`
 ```{shell}
@@ -892,9 +883,9 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("molar", incorrect_msg = "Did you search for `molar`?"),
-      has_code("seasonal/autumn.csv", incorrect_msg = "Did you search the `seasonal/autumn.csv` file?")
+      has_code("grep", incorrect_msg = "`grep` funksiyasini chaqirdingizmi?"),
+      has_code("molar", incorrect_msg = "`molar` so‘zini qidirdingizmi?"),
+      has_code("seasonal/autumn.csv", incorrect_msg = "`seasonal/autumn.csv` faylini qidirdingizmi?")
     )
   )
 )
@@ -910,8 +901,8 @@ xp: 35
 ```
 
 `@instructions`
-Invert the match to find all of the lines that *don't* contain the word `molar` in `seasonal/spring.csv`, and show their line numbers.
-Remember, it's considered good style to put all of the flags *before* other values like filenames or the search term "molar".
+Moslikni teskarilab, `seasonal/spring.csv` faylidan `molar` sözi *yöq* barça qatorlarni toping va ularning raqamlarini körsating.
+Unutmang, barça bayroqlarni fayl nomlari yoki "molar" kabi qidiruv sözidan *oldin* yöziş yaxşi uslub hisoblanadi.
 
 `@hint`
 
@@ -929,15 +920,14 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("-n", incorrect_msg = "Did you show line numbers with `-n`?"),
-      has_code("molar", incorrect_msg = "Did you search for `molar`?"),
-      has_code("seasonal/spring.csv", incorrect_msg = "Did you search the `seasonal/spring.csv` file?")
+      has_code("grep", incorrect_msg = "`grep` buyrug‘ini chaqirdingizmi?"),
+      has_code("-v", incorrect_msg = "`-v` yordamida moslikni teskari qildingizmi?"),
+      has_code("-n", incorrect_msg = "`-n` yordamida satr raqamlarini ko‘rsatdingizmi?"),
+      has_code("molar", incorrect_msg = "`molar` so‘zini qidirdingizmi?"),
+      has_code("seasonal/spring.csv", incorrect_msg = "`seasonal/spring.csv` faylini qidirdingizmi?")
     )
   )
 )
-
 ```
 
 ***
@@ -949,11 +939,11 @@ xp: 30
 ```
 
 `@instructions`
-Count how many lines contain the word `incisor` in `autumn.csv` and `winter.csv` combined.
-(Again, run a single command from your home directory.)
+`autumn.csv` va `winter.csv` fayllarida jami neçta qatorda `incisor` sözi borligini hisoblang.
+(Yana uy katalogingizdan bitta buyruqni işga tuşiring.)
 
 `@hint`
-Remember to use `-c` with `grep` to count lines.
+Qatorlarni sanaş uçun `grep` bilan `-c` bayroğini işlatişni unutmang.
 
 `@solution`
 ```{shell}
@@ -968,20 +958,19 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-c", incorrect_msg = "Did you get counts with `-c`?"),
-      has_code("incisor", incorrect_msg = "Did you search for `incisor`?"),
-      has_code("seasonal/autumn.csv", incorrect_msg = "Did you search the `seasonal/autumn.csv` file?"),
-      has_code("seasonal/winter.csv", incorrect_msg = "Did you search the `seasonal/winter.csv` file?")
+      has_code("grep", incorrect_msg = "`grep` ni chaqirdingizmi?"),
+      has_code("-c", incorrect_msg = "`-c` bilan hisoblarni oldingizmi?"),
+      has_code("incisor", incorrect_msg = "`incisor` ni qidirdingizmi?"),
+      has_code("seasonal/autumn.csv", incorrect_msg = "`seasonal/autumn.csv` faylidan qidirdingizmi?"),
+      has_code("seasonal/winter.csv", incorrect_msg = "`seasonal/winter.csv` faylidan qidirdingizmi?")
     )
   )
 )
-
 ```
 
 ---
 
-## Why isn't it always safe to treat data as text?
+## Nega maʼlumotlarni matn sifatida işlaş har doim ham xavfsiz emas?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -989,24 +978,24 @@ key: 11914639fc
 xp: 50
 ```
 
-The `SEE ALSO` section of the manual page for `cut` refers to a command called `paste`
-that can be used to combine data files instead of cutting them up.
+`cut` qöllanmasining `SEE ALSO` bölimida `paste` buyruği tilga olingan.
+Undan maʼlumot fayllarini kesiş örniga birlaştiriş uçun foydalanib böladi.
 
 <hr>
 
-Read the manual page for `paste`,
-and then run `paste` to combine the autumn and winter data files in a single table
-using a comma as a separator.
-What's wrong with the output from a data analysis point of view?
+`paste` qöllanmasini öqing,
+söng vergulni ajratgıç sifatida işlatib, kuz va qiş maʼlumotlari fayllarini
+`paste` yordamida bitta jadvalga birlaştiring.
+Maʼlumotlar tahlili nuqtayi nazaridan natijada qanday muammo bor?
 
 `@possible_answers`
-- The column headers are repeated.
-- The last few rows have the wrong number of columns.
-- Some of the data from `winter.csv` is missing.
+- Ustun sarlavhalari takrorlangan.
+- Oxirgi bir neçta qatorda ustunlar soni notöğri.
+- `winter.csv` faylidagi ayrim maʼlumotlar yetişmaydi.
 
 `@hint`
-If you `cut` the output of `paste` using commas as a separator,
-would it produce the right answer?
+Agar `paste` natijasini vergulni ajratgıç sifatida işlatib `cut` bilan kessangiz,
+toğri javob çiqadimi?
 
 `@pre_exercise_code`
 ```{python}
@@ -1015,8 +1004,8 @@ would it produce the right answer?
 
 `@sct`
 ```{python}
-err1 = 'True, but it is not necessarily an error.'
-correct2 = 'Correct: joining the lines with columns creates only one empty column at the start, not two.'
-err3 = 'No, all of the winter data is there.'
+err1 = 'To‘g‘ri, ammo bu albatta xato degani emas.'
+correct2 = 'To‘g‘ri: satrlarni ustunlar bilan birlashtirish boshida ikkita emas, faqat bitta bo‘sh ustun hosil qiladi.'
+err3 = 'Yo‘q, qishki ma’lumotlarning barchasi mavjud.'
 Ex().has_chosen(2, [err1, correct2, err3])
 ```

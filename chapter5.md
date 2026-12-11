@@ -1,15 +1,15 @@
 ---
-title: Creating new tools
+title: Yanği vositalar yaratiş
 description: >-
-  History lets you repeat things with just a few keystrokes, and pipes let you
-  combine existing commands to create new ones. In this chapter, you will see
-  how to go one step further and create new commands of your own.
+  Buyruqlar tarixi bir neçta tugmani bosib işlarni takrorlaş, kanallar esa
+  mavjud buyruqlarni birlaştirib, yanğilarini yaratiş imkonini beradi. Bu bobda
+  yana bir qadam ilgari yurib, öz buyruqlaringizni yaratişni örganasiz.
 lessons:
   - nb_of_exercises: 9
-    title: How can I edit a file?
+    title: Faylni qanday tahrirlasam böladi?
 ---
 
-## How can I edit a file?
+## Faylni qanday tahrirlasam böladi?
 
 ```yaml
 type: ConsoleExercise
@@ -17,24 +17,24 @@ key: 39eee3cfc0
 xp: 100
 ```
 
-Unix has a bewildering variety of text editors.
-For this course,
-we will use a simple one called Nano.
-If you type `nano filename`,
-it will open `filename` for editing
-(or create it if it doesn't already exist).
-You can move around with the arrow keys,
-delete characters using backspace,
-and do other operations with control-key combinations:
+Unixʼda juda köp turli matn muharrirlari bor.
+Bu kursda
+Nano deb nomlangan oddiy muharrirdan foydalanamiz.
+Agar `nano filename` deb yozsangiz,
+u `filename` faylini tahrirlaş uçun açadi
+(yoki fayl mavjud bölmasa, uni yaratadi).
+Strelka tugmalari bilan harakatlanişingiz,
+backspace bilan belgilarni öçirişingiz
+va control tugmasi kombinatsiyalari bilan boşqa amallarni bajarişingiz mumkin:
 
-- `Ctrl` + `K`: delete a line.
-- `Ctrl` + `U`: un-delete a line.
-- `Ctrl` + `O`: save the file ('O' stands for 'output'). _You will also need to press Enter to confirm the filename!_
-- `Ctrl` + `X`: exit the editor.
+- `Ctrl` + `K`: qatorni öçiriş.
+- `Ctrl` + `U`: öçirilgan qatorni tiklaş.
+- `Ctrl` + `O`: faylni saqlaş ('O' 'output' sözini bildiradi). _Fayl nomini tasdiqlaş uçun Enter tugmasini ham bosişingiz kerak!_
+- `Ctrl` + `X`: muharrirdan çiqiş.
 
 `@instructions`
-Run `nano names.txt` to edit a new file in your home directory
-and enter the following four lines:
+Uy katalogingizda yangi faylni tahrirlaş uçun `nano names.txt` buyrüğini işga tuşiring
+va quyidagi tört qatorni kiriting:
 
 ```
 Lovelace
@@ -43,10 +43,10 @@ Johnson
 Wilson
 ```
 
-To save what you have written,
-type `Ctrl` + `O` to write the file out,
-then Enter to confirm the filename,
-then `Ctrl` + `X` to exit the editor.
+Yozganlaringizni saqlaş uçun
+faylni saqlaydigan `Ctrl` + `O` tugmalarini,
+söng fayl nomini tasdiqlaş uçun Enter tugmasini,
+keyin muharrirdan çiqiş uçun `Ctrl` + `X` tugmalarini bosing.
 
 `@hint`
 
@@ -65,7 +65,7 @@ cp /solutions/names.txt /home/repl
 
 `@sct`
 ```{python}
-patt = "Have you included the line `%s` in the `names.txt` file? Use `nano names.txt` again to update your file. Use `Ctrl` + `O` to save and `Ctrl` + `X` to exit."
+patt = "`%s` qatorini `names.txt` fayliga kiritdingizmi? Faylni yangilash uchun `nano names.txt` buyrug‘ini yana ishlating. Saqlash uchun `Ctrl` + `O` tugmalarini, chiqish uchun esa `Ctrl` + `X` tugmalarini bosing."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/names.txt').multi(
@@ -75,12 +75,12 @@ Ex().multi(
         has_code(r'Wilson', incorrect_msg=patt%'Wilson')
     )
 )
-Ex().success_msg("Well done! Off to the next one!")
+Ex().success_msg("Barakalla! Keyingisiga o‘ting!")
 ```
 
 ---
 
-## How can I record what I just did?
+## Hozirgina bajargan işimni qanday saqlayman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -88,20 +88,8 @@ key: 80c3532985
 xp: 100
 ```
 
-When you are doing a complex analysis,
-you will often want to keep a record of the commands you used.
-You can do this with the tools you have already seen:
-
-1. Run `history`.
-2. Pipe its output to `tail -n 10` (or however many recent steps you want to save).
-3. Redirect that to a file called something like `figure-5.history`.
-
-This is better than writing things down in a lab notebook
-because it is guaranteed not to miss any steps.
-It also illustrates the central idea of the shell:
-simple tools that produce and consume lines of text
-can be combined in a wide variety of ways
-to solve a broad range of problems.
+Murakkab tahlil qilayotganingizda,
+k yö
 
 `@pre_exercise_code`
 ```{python}
@@ -117,10 +105,10 @@ xp: 35
 ```
 
 `@instructions`
-Copy the files `seasonal/spring.csv` and `seasonal/summer.csv` to your home directory.
+`seasonal/spring.csv` va `seasonal/summer.csv` fayllaridan uy jildingizga nusxa köçiring.
 
 `@hint`
-Use `cp` to copy and `~` as a shortcut for the path to your home directory.
+Nusxalaş uçun `cp` buyrugʼidan, uy jildingiz yolining qisqa ifodasi sifatida `~` belgisidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -130,7 +118,7 @@ cp seasonal/s* ~
 
 `@sct`
 ```{python}
-msg="Have you used `cp seasonal/s* ~` to copy the required files to your home directory?"
+msg="Kerakli fayllarni uy katalogingizga nusxalash uchun `cp seasonal/s* ~` buyrug‘idan foydalandingizmi?"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/spring.csv', missing_msg=msg).\
@@ -138,8 +126,7 @@ Ex().multi(
     check_file('/home/repl/summer.csv', missing_msg=msg).\
         has_code(r'2017-01-11,canine', incorrect_msg=msg)
 )
-Ex().success_msg("Remarkable record-keeping! If you mistyped any commands, you can always use `nano` to clean up the saves history file afterwards.")
-
+Ex().success_msg("Ajoyib qaydlar! Biror buyruqni noto‘g‘ri yozgan bo‘lsangiz, saqlashlar tarixini keyin tozalash uchun har doim `nano` buyrug‘idan foydalanishingiz mumkin.")
 ```
 
 ***
@@ -151,13 +138,13 @@ xp: 35
 ```
 
 `@instructions`
-Use `grep` with the `-h` flag (to stop it from printing filenames)
-and `-v Tooth` (to select lines that *don't* match the header line)
-to select the data records from `spring.csv` and `summer.csv` in that order
-and redirect the output to `temp.csv`.
+`grep` buyrugʼida `-h` flagidan (fayl nomlarini çap etmaslik uçun)
+va `-v Tooth` ifodasidan (sarlavha qatoriga mos *kelmaydigan* qatorlarni tanlaş uçun)
+foydalanib, `spring.csv` va `summer.csv` fayllaridagi yozuvlarni şu tartibda tanlang
+va natijani `temp.csv` fayliga yönaltiring.
 
 `@hint`
-Put the flags before the filenames.
+Flaglarni fayl nomlaridan oldin yozing.
 
 `@solution`
 ```{shell}
@@ -167,8 +154,8 @@ grep -h -v Tooth spring.csv summer.csv > temp.csv
 
 `@sct`
 ```{python}
-msg1 = "Make sure you redirect the output of the `grep` command to `temp.csv` with `>`!"
-msg2 = "Have you used `grep -h -v ___ ___ ___` (fill in the blanks) to populate `temp.csv`?"
+msg1 = "`grep` buyrug'i chiqishini `>` yordamida `temp.csv` fayliga yo'naltirganingizga ishonch hosil qiling!"
+msg2 = "`temp.csv` faylini to'ldirish uchun `grep -h -v ___ ___ ___` buyrug'idan foydalandingizmi (bo'sh joylarni to'ldiring)?"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/temp.csv', missing_msg=msg1).multi(
@@ -177,7 +164,6 @@ Ex().multi(
         has_code(r'2017-03-12,wisdom', incorrect_msg=msg2)
     )
 )
-
 ```
 
 ***
@@ -189,14 +175,14 @@ xp: 30
 ```
 
 `@instructions`
-Pipe `history` into `tail -n 3`
-and redirect the output to `steps.txt`
-to save the last three commands in a file.
-(You need to save three instead of just two
-because the `history` command itself will be in the list.)
+`history` natijasini pipe orqali `tail -n 3` buyrugʼiga uzating
+va oxirgi uçta buyruqni faylga saqlaş uçun
+natijani `steps.txt` fayliga yönaltiring.
+(Ikkita emas, uçta buyruqni saqlaş kerak,
+çunki röyxatda `history` buyrugʼining özi ham böladi.)
 
 `@hint`
-Remember that redirection with `>` comes at the end of the sequence of piped commands.
+`>` bilan yönaltiriş pipe orqali boğlangan buyruqlar ketma-ketligining oxirida kelişini unutmang.
 
 `@solution`
 ```{shell}
@@ -206,8 +192,8 @@ history | tail -n 3 > steps.txt
 
 `@sct`
 ```{python}
-msg1="Make sure to redirect the output of your command to `steps.txt`."
-msg2="Have you used `history | tail ___ ___` (fill in the blanks) to populate `steps.txt`?"
+msg1="Buyrug‘ingiz chiqishini `steps.txt` fayliga yo‘naltirganingizga ishonch hosil qiling."
+msg2="`steps.txt` faylini to‘ldirish uchun `history | tail ___ ___` buyrug‘idan foydalandingizmi (bo‘sh joylarni to‘ldiring)?"
 Ex().multi(
     has_cwd('/home/repl'),
     # When run by the validator, solution3 doesn't pass, so including a has_code for that
@@ -219,13 +205,12 @@ Ex().multi(
         has_code(r'history\s+|\s+tail\s+-n\s+4\s+>\s+steps\.txt')
     )
 )
-Ex().success_msg("Well done! Let's step it up!")
-
+Ex().success_msg("Barakalla! Keling, mashqni biroz qiyinlashtiramiz!")
 ```
 
 ---
 
-## How can I save commands to re-run later?
+## Buyruqlarni keyin qayta işga tuşiriş uçun qanday saqlayman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -233,27 +218,27 @@ key: 4507a0dbd8
 xp: 100
 ```
 
-You have been using the shell interactively so far.
-But since the commands you type in are just text,
-you can store them in files for the shell to run over and over again.
-To start exploring this powerful capability,
-put the following command in a file called `headers.sh`:
+Şu paytgaça shell bilan interaktiv işlab keldingiz.
+Lekin kiritgan buyruqlaringiz şunçaki matn bölgani uçun
+ularni fayllarda saqlab, shell yordamida qayta-qayta işga tuşirişingiz mumkin.
+Bu qulay imkoniyatni örganişni boşlaş uçun
+quyidagi buyruqni `headers.sh` nomli faylga yozing:
 
 ```{shell}
 head -n 1 seasonal/*.csv
 ```
 
-This command selects the first row from each of the CSV files in the `seasonal` directory.
-Once you have created this file,
-you can run it by typing:
+Bu buyruq `seasonal` katalogidagi har bir CSV faylning birinçi satrini ajratib oladi.
+Faylni yaratganingizdan söng,
+uni quyidagini kiritib işga tuşirişingiz mumkin:
 
 ```{shell}
 bash headers.sh
 ```
 
-This tells the shell (which is just a program called `bash`)
-to run the commands contained in the file `headers.sh`,
-which produces the same output as running the commands directly.
+Bu shellʼga (yaʼni `bash` nomli dasturga)
+`headers.sh` faylidagi buyruqlarni bajarişni aytadi.
+Natija buyruqlarni töğridan töğri işga tuşirgandagi bilan bir xil bóladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -269,17 +254,17 @@ xp: 50
 ```
 
 `@instructions`
-Use `nano dates.sh` to create a file called `dates.sh`
-that contains this command:
+`nano dates.sh` yordamida `dates.sh` nomli fayl yarating
+va unga quyidagi buyruqni yozing:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv
 ```
 
-to extract the first column from all of the CSV files in `seasonal`.
+Bu buyruq `seasonal` katalogidagi barça CSV fayllarning birinçi ustunini ajratib oladi.
 
 `@hint`
-Put the commands shown into the file without extra blank lines or spaces.
+Körsatilgan buyruqlarni faylga ortiqça boş satr va boşliqlarsiz yozing.
 
 `@solution`
 ```{shell}
@@ -291,13 +276,12 @@ cp /solutions/dates.sh ~
 
 `@sct`
 ```{python}
-msg = "Have you included the line `cut -d , -f 1 seasonal/*.csv` in the `dates.sh` file? Use `nano dates.sh` again to update your file. Use `Ctrl` + `O` to save and `Ctrl` + `X` to exit."
+msg = "`cut -d , -f 1 seasonal/*.csv` qatorini `dates.sh` fayliga kiritdingizmi? Faylingizni yangilash uchun `nano dates.sh` buyrug‘ini yana ishlating. Saqlash uchun `Ctrl` + `O` tugmalarini, chiqish uchun esa `Ctrl` + `X` tugmalarini bosing."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/dates.sh').\
         has_code('cut -d *, *-f +1 +seasonal\/\*\.csv', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -309,10 +293,10 @@ xp: 50
 ```
 
 `@instructions`
-Use `bash` to run the file `dates.sh`.
+`dates.sh` faylini `bash` yordamida işga tuşiring.
 
 `@hint`
-Use `bash filename` to run the file.
+Faylni işga tuşiriş uçun `bash filename` dan foydalaning.
 
 `@solution`
 ```{shell}
@@ -327,17 +311,16 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("dates.sh", incorrect_msg = 'Did you specify the `dates.sh` file?')
+      has_code("bash", incorrect_msg = '`bash` buyrug‘ini chaqirdingizmi?'),
+      has_code("dates.sh", incorrect_msg = '`dates.sh` faylini ko‘rsatdingizmi?')
     )
   )
 )
-
 ```
 
 ---
 
-## How can I re-use pipes?
+## Kanallardan qanday qayta foydalanaman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -345,27 +328,27 @@ key: da13667750
 xp: 100
 ```
 
-A file full of shell commands is called a ***shell script**,
-or sometimes just a "script" for short. Scripts don't have to have names ending in `.sh`,
-but this lesson will use that convention
-to help you keep track of which files are scripts.
+Shell buyruqlari yozilgan fayl ***shell skripti**
+yoki qisqaça "skript" deb ataladi. Skript nomi `.sh` bilan tugamasa ham böladi,
+ammo qaysi fayllar skript ekanini ajratişingiz uçun
+bu darsda şu qoidadan foydalanamiz.
 
-Scripts can also contain pipes.
-For example,
-if `all-dates.sh` contains this line:
+Skriptlarda kanallar ham bölişi mumkin.
+Masalan,
+agar `all-dates.sh` faylida şu qator bölsa:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv | grep -v Date | sort | uniq
 ```
 
-then:
+u holda:
 
 ```{shell}
 bash all-dates.sh > dates.out
 ```
 
-will extract the unique dates from the seasonal data files
-and save them in `dates.out`.
+buyruği mavsumiy maʼlumot fayllaridagi takrorlanmas sanalarni ajratib oladi
+va `dates.out` fayliga saqlaydi.
 
 `@pre_exercise_code`
 ```{python}
@@ -382,13 +365,13 @@ xp: 35
 ```
 
 `@instructions`
-A file `teeth.sh` in your home directory has been prepared for you, but contains some blanks.
-Use Nano to edit the file and replace the two `____` placeholders
-with `seasonal/*.csv` and `-c` so that this script prints a count of the
-number of times each tooth name appears in the CSV files in the `seasonal` directory.
+Uy katalogingizda siz uçun `teeth.sh` fayli tayyorlangan, ammo unda ayrim qisimlar boş qoldirilgan.
+Nano yordamida faylni tahrirlang va ikkita `____` örin tutkiçini
+`seasonal/*.csv` va `-c` bilan almashtiring. Natijada skript `seasonal` katalogidagi
+CSV fayllarda har bir tiş nomi neça marta uçraşini çiqaradi.
 
 `@hint`
-Use `nano teeth.sh` to edit the file.
+Faylni tahrirlaş uçun `nano teeth.sh` buyrüğidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -400,13 +383,12 @@ cp /solutions/teeth.sh ~
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `teeth.sh` reads `cut -d , -f 2 seasonal/*.csv | grep -v Tooth | sort | uniq -c`? Use `nano teeth.sh` again to make the required changes."
+msg="`teeth.sh` faylidagi buyruq `cut -d , -f 2 seasonal/*.csv | grep -v Tooth | sort | uniq -c` ko‘rinishida bo‘lishi uchun bo‘sh joylarni to‘g‘ri almashtirdingizmi? Kerakli o‘zgartirishlarni kiritish uchun `nano teeth.sh` buyrug‘ini yana ishlating."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/teeth.sh').\
         has_code(r'cut\s+-d\s+,\s+-f\s+2\s+seasonal/\*\.csv\s+\|\s+grep\s+-v\s+Tooth\s+\|\s+sort\s+\|\s+uniq\s+-c', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -418,10 +400,10 @@ xp: 35
 ```
 
 `@instructions`
-Use `bash` to run `teeth.sh` and `>` to redirect its output to `teeth.out`.
+`teeth.sh` skriptini `bash` yordamida işga tuşiring va `>` yordamida natijani `teeth.out` fayliga yönaltiring.
 
 `@hint`
-Remember that `> teeth.out` must come *after* the command that is producing output.
+Unutmang, `> teeth.out` natija çiqaradigan buyruqdan *keyin* kelişi kerak.
 
 `@solution`
 ```{shell}
@@ -434,7 +416,7 @@ bash teeth.sh > teeth.out
 
 `@sct`
 ```{python}
-msg="Have you correctly redirected the result of `bash teeth.sh` to `teeth.out` with the `>`?"
+msg="`bash teeth.sh` buyrug‘i natijasini `>` yordamida `teeth.out` fayliga to‘g‘ri yo‘naltirdingizmi?"
 Ex().multi(
   has_cwd('/home/repl'),
   check_correct(
@@ -443,13 +425,12 @@ Ex().multi(
       has_code(r'17 wisdom', incorrect_msg=msg)
     ),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+teeth.sh", incorrect_msg = 'Did you run the `teeth.sh` file?'),
-      has_code(">\s+teeth.out", incorrect_msg = 'Did you redirect to the `teeth.out` file?')
+      has_code("bash", incorrect_msg = '`bash` buyrug‘ini chaqirdingizmi?'),
+      has_code("bash\s+teeth.sh", incorrect_msg = '`teeth.sh` faylini ishga tushirdingizmi?'),
+      has_code(">\s+teeth.out", incorrect_msg = '`teeth.out` fayliga yo‘naltirdingizmi?')
     )
   )
 )
-
 ```
 
 ***
@@ -461,10 +442,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `cat teeth.out` to inspect your results.
+Natijalarni tekşiriş uçun `cat teeth.out` buyrüğini bajaring.
 
 `@hint`
-Remember, you can type the first few characters of a filename and then press the tab key to auto-complete.
+Unutmang, fayl nomining dastlabki bir neçta harfini yozib, uni avtomatik toldiriş uçun tab tugmasini bosişingiz mumkin.
 
 `@solution`
 ```{shell}
@@ -479,18 +460,17 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("cat", incorrect_msg = 'Did you call `cat`?'),
-      has_code("teeth.out", incorrect_msg = 'Did you specify the `teeth.out` file?')
+      has_code("cat", incorrect_msg = '`cat` buyrug‘ini chaqirdingizmi?'),
+      has_code("teeth.out", incorrect_msg = '`teeth.out` faylini ko‘rsatdingizmi?')
     )
   )
 )
-Ex().success_msg("Nice! This all may feel contrived at first, but the nice thing is that you are automating parts of your workflow step by step. Something that comes in really handy as a data scientist!")
-
+Ex().success_msg("Ajoyib! Avvaliga bularning barchasi sun’iydek tuyulishi mumkin, ammo ish jarayoningizning ayrim qismlarini bosqichma-bosqich avtomatlashtirishingiz juda foydali. Bu data olimi sifatida sizga juda qo‘l keladi!")
 ```
 
 ---
 
-## How can I pass filenames to scripts?
+## Skriptlarga fayl nomlarini qanday uzataman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -498,26 +478,26 @@ key: c2623b9c14
 xp: 100
 ```
 
-A script that processes specific files is useful as a record of what you did, but one that allows you to process any files you want is more useful.
-To support this,
-you can use the special expression `$@` (dollar sign immediately followed by at-sign)
-to mean "all of the command-line parameters given to the script".
+Muayyan fayllarni qayta işlaydigan skript bajargan işlaringizni qayd etiş uçun foydali, ammo istalgan fayllarni qayta işlaydigan skript yanada foydaliroq.
+Buning uçun
+`$@` maxsus ifodasidan (dollar belgisidan keyin darhol at belgisi keladi)
+"skriptga uzatilgan barça buyruq satri parametrları" maʼnosida foydalanişingiz mumkin.
 
-For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
+Masalan, agar `unique-lines.sh` skriptida `sort $@ | uniq` bölsa, quyidagini işga tuşirganingizda:
 
 ```{shell}
 bash unique-lines.sh seasonal/summer.csv
 ```
 
-the shell replaces `$@` with `seasonal/summer.csv` and processes one file. If you run this:
+shell `$@` ifodasini `seasonal/summer.csv` bilan almashtiradi va bitta faylni qayta işlaydi. Agar quyidagini işga tuşirsangiz:
 
 ```{shell}
 bash unique-lines.sh seasonal/summer.csv seasonal/autumn.csv
 ```
 
-it processes two data files, and so on.
+ikkita maʼlumot fayli qayta işlanadi va hokazo.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Eslatma: Nanoʼda yozganlaringizni saqlaş uçun `Ctrl` + `O` tuğmalarini bosing, söng fayl nomini tasdiqlaş uçun Enterʼni va muharrirdan çiqiş uçun `Ctrl` + `X` tuğmalarini bosing._
 
 `@pre_exercise_code`
 ```{python}
@@ -534,13 +514,13 @@ xp: 50
 ```
 
 `@instructions`
-Edit the script `count-records.sh` with Nano and fill in the two `____` placeholders
-with `$@` and `-l` (_the letter_) respectively so that it counts the number of lines in one or more files,
-excluding the first line of each.
+Nano yordamida `count-records.sh` skriptini tahrirlang va ikkita `____` örnini
+mos ravişda `$@` va `-l` (_harf_) bilan töldiring. Skript bir yoki bir neçta fayldagi satrlar sonini,
+har birining birinçi satrini hisobga olmasdan hisoblasi n.
 
 `@hint`
-* Use `nano count-records.sh` to edit the filename.
-* Make sure you are specifying the _letter_ `-l`, and not the number one.
+* Faylni tahrirlaş uçun `nano count-records.sh` buyrüğidan foydalaning.
+* Bir raqamini emas, `-l` _harfini_ kiritganingizga işonç hosil qiling.
 
 `@solution`
 ```{shell}
@@ -552,13 +532,12 @@ cp /solutions/count-records.sh ~
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `count-records.sh` reads `tail -q -n +2 $@ | wc -l`? Use `nano count-records.sh` again to make the required changes."
+msg="Bo‘sh joylarni to‘g‘ri almashtirdingizmi, shunda `count-records.sh` faylidagi buyruq `tail -q -n +2 $@ | wc -l` ko‘rinishida bo‘ladi? Kerakli o‘zgarishlarni kiritish uchun `nano count-records.sh` buyrug‘ini yana ishga tushiring."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/count-records.sh').\
         has_code('tail\s+-q\s+-n\s+\+2\s+\$\@\s+\|\s+wc\s+-l', incorrect_msg=msg)
 )
-
 ```
 
 ***
@@ -570,11 +549,11 @@ xp: 50
 ```
 
 `@instructions`
-Run `count-records.sh` on `seasonal/*.csv`
-and redirect the output to `num-records.out` using `>`.
+`count-records.sh` skriptini `seasonal/*.csv` fayllari uçun işga tuşiring
+va `>` yordamida çıqişni `num-records.out` fayliga yönaltiring.
 
 `@hint`
-Use `>` to redirect the output.
+Çıkişni yönaltiriş uçun `>` belgisidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -589,20 +568,19 @@ Ex().multi(
   check_correct(
     check_file('/home/repl/num-records.out').has_code(r'92'),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+count-records.sh", incorrect_msg = 'Did you run the `count-records.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-      has_code(">\s+num-records.out", incorrect_msg = 'Did you redirect to the `num-records.out` file?')
+      has_code("bash", incorrect_msg = '`bash` buyrug‘ini chaqirdingizmi?'),
+      has_code("bash\s+count-records.sh", incorrect_msg = '`count-records.sh` faylini ishga tushirdingizmi?'),
+      has_code("seasonal/\*", incorrect_msg = 'Qayta ishlanadigan fayllarni `seasonal/*` orqali ko‘rsatdingizmi?'),
+      has_code(">\s+num-records.out", incorrect_msg = '`num-records.out` fayliga yo‘naltirdingizmi?')
     )
   )
 )
-Ex().success_msg("A job well done! Your shell power is ever-expanding!")
-
+Ex().success_msg("Juda yaxshi ish! Shell bo‘yicha mahoratingiz tobora oshib bormoqda!")
 ```
 
 ---
 
-## How can I process a single argument?
+## Bitta argumentni qanday qayta işlaş mumkin?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -610,42 +588,42 @@ key: 4092cb4cda
 xp: 50
 ```
 
-As well as `$@`,
-the shell lets you use `$1`, `$2`, and so on to refer to specific command-line parameters.
-You can use this to write commands that feel simpler or more natural than the shell's.
-For example,
-you can create a script called `column.sh` that selects a single column from a CSV file
-when the user provides the filename as the first parameter and the column as the second:
+Shell `$@` dan taşqari,
+muayyan buyruq qatori parametrlariga murojaat qiliş uçun `$1`, `$2` va hokazolardan foydalanış imkonini beradi.
+Bundan foydalanib, shell buyruqlariga qaraganda soddaroq yoki qulayroq buyruqlar yozişingiz mumkin.
+Masalan,
+CSV fayldan bitta ustunni tanlaydigan `column.sh` nomli skript yaratişingiz mumkin.
+Bunda foydalanuvçi birinçi parametr sifatida fayl nomini, ikkinçisi sifatida esa ustunni kiritadi:
 
 ```{shell}
 cut -d , -f $2 $1
 ```
 
-and then run it using:
+Söng uni quyidagiça işgа tuşiriş mumkin:
 
 ```{shell}
 bash column.sh seasonal/autumn.csv 1
 ```
 
-Notice how the script uses the two parameters in reverse order.
+Eʼtibor bering, skript ikki parametrdan teskari tartibda foydalanadi.
 
 <hr>
 
-The script `get-field.sh` is supposed to take a filename,
-the number of the row to select,
-the number of the column to select,
-and print just that field from a CSV file.
-For example:
+`get-field.sh` skripti fayl nomini,
+tanlanadigan qator raqamini,
+tanlanadigan ustun raqamini qabul qilib,
+CSV fayldan faqat şu maydonni çiqarişы kerak.
+Masalan:
 
 ```
 bash get-field.sh seasonal/summer.csv 4 2
 ```
 
-should select the second field from line 4 of `seasonal/summer.csv`.
-Which of the following commands should be put in `get-field.sh` to do that?
+buyruği `seasonal/summer.csv` faylining 4-qatoridan ikkinçi maydonni tanlaşi kerak.
+Buni bajariş uçun quyidagi buyruqlardan qaysi birini `get-field.sh` skriptiga joylaş kerak?
 
 `@hint`
-Remember that command-line parameters are numbered left to right.
+Buyruq qatori parametrlari çopdan öngga qarab raqamlanadi.
 
 `@possible_answers`
 - `head -n $1 $2 | tail -n 1 | cut -d , -f $3`
@@ -654,14 +632,14 @@ Remember that command-line parameters are numbered left to right.
 - `head -n $2 $3 | tail -n 1 | cut -d , -f $1`
 
 `@feedback`
-- No: that will try to use the filename as the number of lines to select with `head`.
-- Correct!
-- No: that will try to use the column number as the line number and vice versa.
-- No: that will use the field number as the filename and vice versa.
+- Yöq: bunda `head` tanlaydigan qatorlar soni sifatida fayl nomidan foydalanilmoqçi bölinadi.
+- Töğri!
+- Yöq: bunda ustun raqamidan qator raqami sifatida va aksinça foydalanilmoqçi bölinadi.
+- Yöq: bunda maydon raqamidan fayl nomi sifatida va aksinça foydalaniladi.
 
 ---
 
-## How can one shell script do many things?
+## Bitta shell skripti qanday qilib köp iş bajaradi?
 
 ```yaml
 type: TabConsoleExercise
@@ -669,11 +647,11 @@ key: 846bc70e9d
 xp: 100
 ```
 
-Our shells scripts so far have had a single command or pipe, but a script can contain many lines of commands. For example, you can create one that tells you how many records are in the shortest and longest of your data files, i.e., the range of your datasets' lengths.
+Hozirgacha shell skriptlarimizda bitta buyruq yoki buyruqlar zanjiri bor edi, ammo skript bir neça qator buyruqlardan iborat bölişi mumkin. Masalan, maʼlumot fayllaringizning eng qısqasi va eng uzunida neçta yozuv borligini, yaʼni maʼlumotlar töplamlari uzunliklari oralığını körsatadigan skript yaratişingiz mumkin.
 
-Note that in Nano, "copy and paste" is achieved by navigating to the line you want to copy, pressing `CTRL` + `K` to cut the line, then `CTRL` + `U` twice to paste two copies of it.
+Nanoʼda nusxa köçiriş va joylaş uçun kerakli qatorga öting, uni kesib oliş uçun `CTRL` + `K` ni, söng ikki nusxasini joylaş uçun `CTRL` + `U` ni ikki marta bosing.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Eslatib ötamiz, Nanoʼda yozganlaringizni saqlaş uçun faylni yozişga `Ctrl` + `O` ni, fayl nomini tasdiqlaşga Enter tugmasini, söng muharrirdan çiqişga `Ctrl` + `X` ni bosing._
 
 `@pre_exercise_code`
 ```{python}
@@ -690,15 +668,15 @@ xp: 25
 ```
 
 `@instructions`
-Use Nano to edit the script `range.sh`
-and replace the two `____` placeholders
-with `$@` and `-v`
-so that it lists the names and number of lines in all of the files given on the command line
-*without* showing the total number of lines in all files.
-(Do not try to subtract the column header lines from the files.)
+Nano yordamida `range.sh` skriptini tahrirlang
+va ikkita `____` örin töldirgichini
+`$@` va `-v` bilan almaştiring.
+Natijada buyruq satrida berilgan barça fayllarning nomi va qatorlar soni röyxati çiqsin,
+lekin barça fayllardagi qatorlarning umumiy soni körsatil*masin*.
+(Fayllardagi ustun sarlavhasi qatorlarini ayirişga urinmang.)
 
 `@hint`
-Use `wc -l $@` to count lines in all the files given on the command line.
+Buyruq satrida berilgan barça fayllardagi qatorlarni sanaş uçun `wc -l $@` dan foydalaning.
 
 `@solution`
 ```{shell}
@@ -710,7 +688,7 @@ cp /solutions/range-1.sh range.sh
 
 `@sct`
 ```{python}
-msg="Have you a replaced the blanks properly so the command in `range.sh` reads `wc -l $@ | grep -v total`? Use `nano range.sh` again to make the required changes."
+msg="`range.sh` faylidagi buyruq `wc -l $@ | grep -v total` ko‘rinishida bo‘lishi uchun bo‘sh joylarni to‘g‘ri to‘ldirdingizmi? Kerakli o‘zgarishlarni kiritish uchun `nano range.sh` buyrug‘ini yana bajaring."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').\
@@ -728,9 +706,9 @@ xp: 25
 ```
 
 `@instructions`
-Use Nano again to add `sort -n` and `head -n 1` in that order
-to the pipeline in `range.sh`
-to display the name and line count of the shortest file given to it.
+Skriptga berilgan eng qısqa faylning nomi va qatorlar sonini körsatiş uçun
+Nano yordamida `range.sh` dagi buyruqlar zanjiriga
+yana `sort -n` va `head -n 1` buyruqlarini şu tartibda qöşing.
 
 `@hint`
 
@@ -745,7 +723,7 @@ cp /solutions/range-2.sh range.sh
 
 `@sct`
 ```{python}
-msg="Have you added `sort -n` and `head -n 1` with pipes to the `range.sh` file? Use `nano range.sh` again to make the required changes."
+msg="`range.sh` fayliga `sort -n` va `head -n 1` buyruqlarini pipe orqali qo‘shdingizmi? Kerakli o‘zgarishlarni kiritish uchun `nano range.sh` buyrug‘ini yana ishlating."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').\
@@ -763,13 +741,13 @@ xp: 25
 ```
 
 `@instructions`
-Again using Nano, add a second line to `range.sh` to print the name and record count of
-the *longest* file in the directory *as well as* the shortest.
-This line should be a duplicate of the one you have already written,
-but with `sort -n -r` rather than `sort -n`.
+Nano yordamida `range.sh` ga ikkinçi qatorni qöşing. U katalogdagi eng qısqa fayl *bilan birga*
+*eng uzun* faylning ham nomi va yozuvlar sonini chiqarsin.
+Bu qator avval yozgan qatoringizning nusxasi bölsin,
+ammo `sort -n` örniga `sort -n -r` işlatilsin.
 
 `@hint`
-Copy the first line and modify the sorting order.
+Birinçi qatordan nusxa oling va saralaş tartibini özgartiring.
 
 `@solution`
 ```{shell}
@@ -781,8 +759,8 @@ cp /solutions/range-3.sh range.sh
 
 `@sct`
 ```{python}
-msg1="Keep the first line in the `range.sh` file: `wc -l $@ | grep -v total | sort -n | head -n 1`"
-msg2="Have you duplicated the first line in `range.sh` and made a small change? `sort -n -r` instead of `sort -n`!"
+msg1="`range.sh` faylidagi birinchi qatorni saqlab qoling: `wc -l $@ | grep -v total | sort -n | head -n 1`"
+msg2="`range.sh` faylidagi birinchi qatorni nusxalab, ozgina o‘zgartirdingizmi? `sort -n` o‘rniga `sort -n -r`!"
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/range.sh').multi(
@@ -802,13 +780,13 @@ xp: 25
 ```
 
 `@instructions`
-Run the script on the files in the `seasonal` directory
-using `seasonal/*.csv` to match all of the files
-and redirect the output using `>`
-to a file called `range.out` in your home directory.
+Skriptni `seasonal` katalogidagi fayllarda işga tuşiring.
+Barça fayllarni tanlaş uçun `seasonal/*.csv` dan foydalaning
+va natijani `>` yordamida
+uy katalogingizdagi `range.out` nomli faylga yönaltiring.
 
 `@hint`
-Use `bash range.sh` to run your script, `seasonal/*.csv` to specify files, and `> range.out` to redirect the output.
+Skriptni işga tuşiriş uçun `bash range.sh` dan, fayllarni körsatiş uçun `seasonal/*.csv` dan va natijani yönaltiriş uçun `> range.out` dan foydalaning.
 
 `@solution`
 ```{shell}
@@ -818,24 +796,23 @@ bash range.sh seasonal/*.csv > range.out
 
 `@sct`
 ```{python}
-msg="Have you correctly redirected the result of `bash range.sh seasonal/*.csv` to `range.out` with the `>`?"
+msg="`bash range.sh seasonal/*.csv` buyrug‘i natijasini `>` yordamida `range.out` fayliga to‘g‘ri yo‘naltirdingizmi?"
 Ex().multi(
 has_cwd('/home/repl'),
 multi(
-has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-has_code("bash\s+range.sh", incorrect_msg = 'Did you run the `range.sh` file?'),
-has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-has_code(">\s+range.out", incorrect_msg = 'Did you redirect to the `range.out` file?')
+has_code("bash", incorrect_msg = '`bash` buyrug‘ini chaqirdingizmi?'),
+has_code("bash\s+range.sh", incorrect_msg = '`range.sh` faylini ishga tushirdingizmi?'),
+has_code("seasonal/\*", incorrect_msg = 'Qayta ishlanadigan fayllarni `seasonal/*` orqali ko‘rsatdingizmi?'),
+has_code(">\s+range.out", incorrect_msg = '`range.out` fayliga yo‘naltirdingizmi?')
 )
 )
 
-Ex().success_msg("This is going well. Head over to the next exercise to learn about writing loops!")
-
+Ex().success_msg("Ishlaringiz yaxshi ketmoqda. Sikllarni yozishni o‘rganish uchun keyingi mashqqa o‘ting!")
 ```
 
 ---
 
-## How can I write loops in a shell script?
+## Shell skriptida sikllarni qanday yoziş mumkin?
 
 ```yaml
 type: BulletConsoleExercise
@@ -843,7 +820,7 @@ key: 6be8ca6009
 xp: 100
 ```
 
-Shell scripts can also contain loops. You can write them using semi-colons, or split them across lines without semi-colons to make them more readable:
+Shell skriptlarida sikllardan ham foydalanasiz. Ularni nuqtali vergul bilan bir qatorda yozişingiz yoki öqiş oson bölişi uçun nuqtali vergulsiz alohida qatorlarga bölişingiz mumkin:
 
 ```{shell}
 # Print the first and last data records of each file.
@@ -854,11 +831,11 @@ do
 done
 ```
 
-(You don't have to indent the commands inside the loop, but doing so makes things clearer.)
+(Sikl içidagi buyruqlarni içkaridan yoziş şart emas, lekin bu kodni tuşunarlıroq qiladi.)
 
-The first line of this script is a **comment** to tell readers what the script does. Comments start with the `#` character and run to the end of the line. Your future self will thank you for adding brief explanations like the one shown here to every script you write.
+Skriptning birinçi qatori uning vazifasini tuşuntiruvçi **izoh**dir. Izohlar `#` belgisi bilan boşlanadi va qator oxirigaça davom etadi. Har bir skriptga şu kabi qisqa izohlar qöysangiz, keyinçalik özingizga rahmat aytasiz.
 
-_As a reminder, to save what you have written in Nano, type `Ctrl` + `O` to write the file out, then Enter to confirm the filename, then `Ctrl` + `X` to exit the editor._
+_Eslatma: Nano'da yozganlaringizni saqlaş uçun `Ctrl` + `O` tugmalarini bosing, söng fayl nomini tasdiqlaş uçun Enter tugmasini, muharrirdan çiqiş uçun esa `Ctrl` + `X` tugmalarini bosing._
 
 `@pre_exercise_code`
 ```{python}
@@ -875,12 +852,12 @@ xp: 35
 ```
 
 `@instructions`
-Fill in the placeholders in the script `date-range.sh`
-with `$filename` (twice), `head`, and `tail`
-so that it prints the first and last date from one or more files.
+`date-range.sh` skriptidagi boş joylarni
+`$filename` (ikki marta), `head` va `tail` bilan töldiring.
+Skript bir yoki bir neçta fayldagi birinçi va oxirgi sanani çiqarsin.
 
 `@hint`
-Remember to use `$filename` to get the current value of the loop variable.
+Sikl özgaruvçisining joriy qiymatini oliş uçun `$filename` dan foydalaning.
 
 `@solution`
 ```{shell}
@@ -892,7 +869,7 @@ cp /solutions/date-range.sh date-range.sh
 
 `@sct`
 ```{python}
-msgpatt="In `date-range.sh`, have you changed the %s line in the loop to be `%s`? Use `nano date-range.sh` to make changes."
+msgpatt="`date-range.sh` faylida sikldagi %s qatorini `%s` qilib o‘zgartirdingizmi? O‘zgartirish kiritish uchun `nano date-range.sh` buyrug‘idan foydalaning."
 cmdpatt = 'cut -d , -f 1 $filename | grep -v Date | sort | %s -n 1'
 msg1=msgpatt%('first', cmdpatt%'head')
 msg2=msgpatt%('second', cmdpatt%'tail')
@@ -918,11 +895,11 @@ xp: 35
 ```
 
 `@instructions`
-Run `date-range.sh` on all four of the seasonal data files
-using `seasonal/*.csv` to match their names.
+Mavsumiy maʼlumotlarga oid törtala fayl uçun `date-range.sh` skriptini işga tuşiring.
+Fayl nomlarini tanlaş uçun `seasonal/*.csv` ifodasidan foydalaning.
 
 `@hint`
-The wildcard expression should start with the directory name.
+Niqob ifodasi katalog nomi bilan boşlanişi kerak.
 
 `@solution`
 ```{shell}
@@ -937,13 +914,12 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+date-range.sh", incorrect_msg = 'Did you run the `date-range.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?')
+      has_code("bash", incorrect_msg = '`bash` buyrug‘ini chaqirdingizmi?'),
+      has_code("bash\s+date-range.sh", incorrect_msg = '`date-range.sh` faylini ishga tushirdingizmi?'),
+      has_code("seasonal/\*", incorrect_msg = 'Qayta ishlanadigan fayllarni `seasonal/*` bilan ko‘rsatdingizmi?')
     )
   )
 )
-
 ```
 
 ***
@@ -955,11 +931,11 @@ xp: 30
 ```
 
 `@instructions`
-Run `date-range.sh` on all four of the seasonal data files using `seasonal/*.csv` to match their names,
-and pipe its output to `sort` to see that your scripts can be used just like Unix's built-in commands.
+Mavsumiy maʼlumotlarga oid törtala fayl uçun `date-range.sh` skriptini işga tuşiring, fayllarni `seasonal/*.csv` yordamida tanlang
+va natijani `sort` buyrüğiga uzating. Şunda skriptlaringizdan Unixʼning ichki buyruqlari kabi foydalaniş mumkinligini körasiz.
 
 `@hint`
-Use the same wildcard expression you used earlier.
+Avval foydalangan niqob ifodasini işlating.
 
 `@solution`
 ```{shell}
@@ -974,21 +950,20 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code("bash", incorrect_msg = 'Did you call `bash`?'),
-      has_code("bash\s+date-range.sh", incorrect_msg = 'Did you run the `date-range.sh` file?'),
-      has_code("seasonal/\*", incorrect_msg = 'Did you specify the files to process with `seasonal/*`?'),
-      has_code("|", incorrect_msg = 'Did you pipe from the script output to `sort`?'),
-      has_code("sort", incorrect_msg = 'Did you call `sort`?')
+      has_code("bash", incorrect_msg = '`bash` buyrug‘ini ishlatdingizmi?'),
+      has_code("bash\s+date-range.sh", incorrect_msg = '`date-range.sh` faylini ishga tushirdingizmi?'),
+      has_code("seasonal/\*", incorrect_msg = 'Qayta ishlanadigan fayllarni `seasonal/*` yordamida ko‘rsatdingizmi?'),
+      has_code("|", incorrect_msg = 'Skript chiqishini `sort` buyrug‘iga uzatdingizmi?'),
+      has_code("sort", incorrect_msg = '`sort` buyrug‘ini ishlatdingizmi?')
     )
   )
 )
-Ex().success_msg("Magic! Notice how composable all the things we've learned are.")
-
+Ex().success_msg("Ajoyib! O‘rganganlarimizning barchasini birgalikda qo‘llash mumkinligini ko‘ring.")
 ```
 
 ---
 
-## What happens when I don't provide filenames?
+## Fayl nomlarini bermasam, nima böladi?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -996,42 +971,42 @@ key: 8a162c4d54
 xp: 50
 ```
 
-A common mistake in shell scripts (and interactive commands) is to put filenames in the wrong place.
-If you type:
+Shell skriptlarida (va interaktiv buyruqlarda) fayl nomlarini notöğri joyga yoziş keng tarqalgan xatodir.
+Agar quyidagini yozsangiz:
 
 ```{shell}
 tail -n 3
 ```
 
-then since `tail` hasn't been given any filenames,
-it waits to read input from your keyboard.
-This means that if you type:
+`tail` buyruğiga fayl nomi berilmagani uçun,
+u klaviaturadan kiriş maʼlumotlarini kutişni boşlaydi.
+Demak, agar quyidagini yozsangiz:
 
 ```{shell}
 head -n 5 | tail -n 3 somefile.txt
 ```
 
-then `tail` goes ahead and prints the last three lines of `somefile.txt`,
-but `head` waits forever for keyboard input,
-since it wasn't given a filename and there isn't anything ahead of it in the pipeline.
+`tail` buyruği `somefile.txt` faylining oxirgi uç qatorini çiqaradi,
+ammo `head` klaviaturadan kiriş maʼlumotlarini çeksiz kutadi,
+çunki unga fayl nomi berilmagan va quvurda undan oldin hech narsa yöq.
 
 <hr>
 
-Suppose you do accidentally type:
+Faraz qiling, siz tasodifan quyidagini yozdingiz:
 
 ```{shell}
 head -n 5 | tail -n 3 somefile.txt
 ```
 
-What should you do next?
+Keyin nima qilişingiz kerak?
 
 `@possible_answers`
-- Wait 10 seconds for `head` to time out.
-- Type `somefile.txt` and press Enter to give `head` some input.
-- Use `Ctrl` + `C` to stop the running `head` program.
+- `head` vaqt tuğab töxtagunça 10 soniya kuting.
+- `head` buyruğiga kiriş maʼlumoti beriş uçun `somefile.txt` deb yozing va Enter tugmasini bosing.
+- Işlayotgan `head` dasturini töxtatiş uçun `Ctrl` + `C` tugmalarini bosing.
 
 `@hint`
-What does `head` do if it doesn't have a filename and nothing is upstream from it?
+Agar `head` buyruğiga fayl nomi berilmasa va undan oldin hech narsa kelmasa, u nima qiladi?
 
 `@pre_exercise_code`
 ```{python}
@@ -1040,8 +1015,8 @@ What does `head` do if it doesn't have a filename and nothing is upstream from i
 
 `@sct`
 ```{python}
-a1 = 'No, commands will not time out.'
-a2 = 'No, that will give `head` the text `somefile.txt` to process, but then it will hang up waiting for still more input.'
-a3 = "Yes! You should use `Ctrl` + `C` to stop a running program. This concludes this introductory course! If you're interested to learn more command line tools, we thoroughly recommend taking our free intro to Git course!"
+a1 = 'Yo‘q, buyruqlar uchun vaqt chegarasi belgilanmaydi.'
+a2 = 'Yo‘q, bu `head` buyrug‘iga qayta ishlash uchun `somefile.txt` matnini beradi, lekin keyin u yana ko‘proq kiritiladigan ma’lumotni kutib, to‘xtab qoladi.'
+a3 = "Ha! Ishlayotgan dasturni to‘xtatish uchun `Ctrl` + `C` tugmalaridan foydalaning. Shu bilan ushbu kirish kursi yakunlanadi! Agar buyruq qatori vositalari haqida ko‘proq bilmoqchi bo‘lsangiz, bepul Git’ga kirish kursimizni o‘tishni qat’iy tavsiya qilamiz!"
 Ex().has_chosen(3, [a1, a2, a3])
 ```

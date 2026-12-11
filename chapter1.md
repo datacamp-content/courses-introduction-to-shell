@@ -1,17 +1,17 @@
 ---
-title: Manipulating files and directories
+title: Fayl va kataloglar bilan işlaş
 description: >-
-  This chapter is a brief introduction to the Unix shell. You'll learn why it is
-  still in use after almost 50 years, how it compares to the graphical tools you
-  may be more familiar with, how to move around in the shell, and how to create,
-  modify, and delete files and folders.
+  Bu bobda Unix shell bilan qisqaça tanişasiz. Uning nega deyarli 50 yildan beri
+  qöllanayotgani, sizga tanişroq bölişi mumkin bölgan grafik vositalardan qanday
+  farqlanişi, shellʼda qanday harakatlaniş hamda fayl va jildlarni yaratiş,
+  özgartiriş va öçirişni örganasiz.
 free_preview: true
 lessons:
   - nb_of_exercises: 12
-    title: How does the shell compare to a desktop interface?
+    title: Shell iş stoli interfeysidan qanday farq qiladi?
 ---
 
-## How does the shell compare to a desktop interface?
+## Shell va grafik interfeys qanday farqlanadi?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -19,51 +19,51 @@ key: badd717ea4
 xp: 50
 ```
 
-An operating system like Windows, Linux, or Mac OS is a special kind of program.
-It controls the computer's processor, hard drive, and network connection,
-but its most important job is to run other programs.
+Windows, Linux yoki Mac OS kabi operatsion tizim dasturlarning maxsus turidir.
+U kompyuter protsessori, qattiq diski va tarmoq ulanişini boşqaradi,
+ammo uning eng muhim vazifasi boşqa dasturlarni işga tuşirişdir.
 
-Since human beings aren't digital,
-they need an interface to interact with the operating system.
-The most common one these days is a graphical file explorer,
-which translates clicks and double-clicks into commands to open files and run programs.
-Before computers had graphical displays,
-though,
-people typed instructions into a program called a **command-line shell**.
-Each time a command is entered,
-the shell runs some other programs,
-prints their output in human-readable form,
-and then displays a *prompt* to signal that it's ready to accept the next command.
-(Its name comes from the notion that it's the "outer shell" of the computer.)
+Odamlar raqamli emasligi uçun
+operatsion tizim bilan muloqot qilişda interfeysga muhtoj.
+Bugungi kunda eng keng tarqalgan interfeys grafik fayl menejeri bölib,
+u bir yoki ikki marta boşilişni fayllarni oçiş va dasturlarni işga tuşiriş buyruqlariga aylantiradi.
+Kompyuterlarda grafik displeylar paydo bölişidan oldin esa
+odamlar körsatmalarni
+**buyruqlar qatori qobIği** deb atalgan dasturga kiritgan.
+Har safar buyruq kiritilganda,
+qobiq biror dastur yoki dasturlarni işga tuşiradi,
+ularning natijasini inson öqiy oladigan şaklda çiqaradi
+va keyingi buyruqni qabul qilişga tayyorligini bildiruvçi *taklif belgisi*ni körsatadi.
+(Uning nomi kompyuterning "taşqi qobIği" ekani haqidagi tasavvurdan kelib çiqqan.)
 
-Typing commands instead of clicking and dragging may seem clumsy at first,
-but as you will see,
-once you start spelling out what you want the computer to do,
-you can combine old commands to create new ones
-and automate repetitive operations
-with just a few keystrokes.
+Boşiş va sudraş örniga buyruqlarni teriş avvaliga noqulay tuyulişi mumkin,
+lekin körganingizdek,
+kompyuter bajarişini istagan vazifalarni yozişni boşlaganingizdan söng,
+eski buyruqlarni birlaştirib, yangilarini yarata olasiz
+va takroriy amallarni
+bir neçta tugmani boşiş orqali avtomatlaştira olasiz.
 
 <hr>
-What is the relationship between the graphical file explorer that most people use and the command-line shell?
+Köpçilik foydalanadigan grafik fayl menejeri va buyruqlar qatori qobIği örtasida qanday boğliqlik bor?
 
 `@hint`
-Remember that a user can only interact with an operating system through a program.
+Esda tuting, foydalanuvçi operatsion tizim bilan faqat dastur orqali muloqot qila oladi.
 
 `@possible_answers`
-- The file explorer lets you view and edit files, while the shell lets you run programs.
-- The file explorer is built on top of the shell.
-- The shell is part of the operating system, while the file explorer is separate.
-- [They are both interfaces for issuing commands to the operating system.]
+- Fayl menejeri fayllarni körib çiqiş va tahrirlaş imkonini beradi, qobiq esa dasturlarni işga tuşiradi.
+- Fayl menejeri qobiq asosida qurilgan.
+- Qobiq operatsion tizimning bir qismi, fayl menejeri esa alohida dastur.
+- [Ikkalasi ham operatsion tizimga buyruq beriş uçun interfeysdir.]
 
 `@feedback`
-- Both allow you to view and edit files and run programs.
-- Graphical file explorers and the shell both call the same underlying operating system functions.
-- The shell and the file explorer are both programs that translate user commands (typed or clicked) into calls to the operating system.
-- Correct! Both take the user's commands (whether typed or clicked) and send them to the operating system.
+- Ikkalasi ham fayllarni körib çiqiş, tahrirlaş va dasturlarni işga tuşiriş imkonini beradi.
+- Grafik fayl menejerlari ham, shell ham operatsion tizimning bir xil funksiyalariga murojaat qiladi.
+- Shell ham, fayl menejeri ham foydalanuvçi buyruqlarini (kiritilgan yoki boşiliş orqali berilgan) operatsion tizimga murojaatlarga aylantiruvçi dasturlardir.
+- Töğri! Ikkalasi ham foydalanuvçi buyruqlarini (kiritilgan yoki boşiliş orqali berilgan) operatsion tizimga yuboradi.
 
 ---
 
-## Where am I?
+## Men qayerdaman?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -71,22 +71,22 @@ key: 7c1481dbd3
 xp: 50
 ```
 
-The **filesystem** manages files and directories (or folders).
-Each is identified by an **absolute path**
-that shows how to reach it from the filesystem's **root directory**:
-`/home/repl` is the directory `repl` in the directory `home`,
-while `/home/repl/course.txt` is a file `course.txt` in that directory,
-and `/` on its own is the root directory.
+**Fayl tizimi** fayllar va kataloglarni (yoki papkalarni) boşqaradi.
+Ularning har biri **mutlaq yöl** bilan belgilanadi.
+Bu yöl fayl tizimining **ildiz katalogi**dan unga qanday yetib borişni körsatadi:
+`/home/repl` – `home` katalogi içidagi `repl` katalogi,
+`/home/repl/course.txt` esa şu katalogdagi `course.txt` fayli,
+`/` belgisining özi esa ildiz katalogidir.
 
-To find out where you are in the filesystem,
-run the command `pwd`
-(short for "**p**rint **w**orking **d**irectory").
-This prints the absolute path of your **current working directory**,
-which is where the shell runs commands and looks for files by default.
+Fayl tizimining qayerida ekaningizni biliş uçun
+`pwd` buyruğini bajaring
+("**p**rint **w**orking **d**irectory" iborasining qisqartmasi).
+Bu buyruq **joriy iş katalogingiz**ning mutlaq yölini çiqaradi.
+Shell odatda buyruqlarni şu katalogda bajaradi va fayllarni ham şundan izlaydi.
 
 <hr>
-Run `pwd`.
-Where are you right now?
+`pwd` buyruğini bajaring.
+Hozir qayerdasiz?
 
 `@possible_answers`
 - `/home`
@@ -94,7 +94,7 @@ Where are you right now?
 - `/home/repl`
 
 `@hint`
-Unix systems typically place all users' home directories underneath `/home`.
+Unix tizimlarida odatda barça foydalanuvçilarning uy kataloglari `/home` içida joylaşadi.
 
 `@pre_exercise_code`
 ```{python}
@@ -103,15 +103,15 @@ Unix systems typically place all users' home directories underneath `/home`.
 
 `@sct`
 ```{python}
-err = "That is not the correct path."
-correct = "Correct - you are in `/home/repl`."
+err = "Bu to‘g‘ri yo‘l emas."
+correct = "To‘g‘ri — siz `/home/repl` manzilisiz."
 
 Ex().has_chosen(3, [err, err, correct])
 ```
 
 ---
 
-## How can I identify files and directories?
+## Fayl va kataloglarni qanday aniqlaş mumkin?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -119,24 +119,24 @@ key: f5b0499835
 xp: 50
 ```
 
-`pwd` tells you where you are.
-To find out what's there,
-type `ls` (which is short for "**l**i**s**ting") and press the enter key.
-On its own,
-`ls` lists the contents of your current directory
-(the one displayed by `pwd`).
-If you add the names of some files,
-`ls` will list them,
-and if you add the names of directories,
-it will list their contents.
-For example,
-`ls /home/repl` shows you what's in your starting directory
-(usually called your **home directory**).
+`pwd` qayerda ekaningizni körsatadi.
+U yerda nimalar borligini biliş uçun
+`ls` buyrüğini yozing (bu "**l**i**s**ting" sözining qisqartmasi) va enter tugmasini bosing.
+Özi işlatilganda,
+`ls` joriy katalogingiz tarkibini
+(`pwd` körsatgan katalogni) röyxatlaydi.
+Agar bir neçta fayl nomini qöşsangiz,
+`ls` ularni röyxatlaydi,
+katalog nomlarini qöşsangiz esa,
+ularning tarkibini körsatadi.
+Masalan,
+`ls /home/repl` boşlanğiç katalogingizda nimalar borligini körsatadi
+(odatda u **uy katalogi** deb ataladi).
 
 <hr>
-Use `ls` with an appropriate argument to list the files in the directory `/home/repl/seasonal`
-(which holds information on dental surgeries by date, broken down by season).
-Which of these files is *not* in that directory?
+`/home/repl/seasonal` katalogidagi fayllarni röyxatlaş uçun `ls` buyrüğini tegişli argument bilan işlating
+(bu katalogda tiş jarrohlik amaliyotlari haqidagi maʼlumotlar sana va fasl böyiça ajratilgan).
+Bu fayllardan qaysi biri şol katalogda *yöq*?
 
 `@possible_answers`
 - `autumn.csv`
@@ -145,7 +145,7 @@ Which of these files is *not* in that directory?
 - `winter.csv`
 
 `@hint`
-If you give `ls` a path, it shows what's in that path.
+`ls` buyrüğiga yöl bersangiz, u şol yölda nimalar borligini körsatadi.
 
 `@pre_exercise_code`
 ```{python}
@@ -154,15 +154,15 @@ If you give `ls` a path, it shows what's in that path.
 
 `@sct`
 ```{python}
-err = "That file is in the `seasonal` directory."
-correct = "Correct - that file is *not* in the `seasonal` directory."
+err = "Bu fayl `seasonal` katalogida."
+correct = "To‘g‘ri — bu fayl *seasonal* katalogida emas."
 
 Ex().has_chosen(2, [err, correct, err, err])
 ```
 
 ---
 
-## How else can I identify files and directories?
+## Fayl va kataloglarni yana qanday körsatiş mumkin?
 
 ```yaml
 type: BulletConsoleExercise
@@ -170,13 +170,13 @@ key: a766184b59
 xp: 100
 ```
 
-An absolute path is like a latitude and longitude: it has the same value no matter where you are. A **relative path**, on the other hand, specifies a location starting from where you are: it's like saying "20 kilometers north".
+Absolyut yöl geografik kenglik va uzunlikka öxşaydi: qayerda bölişingizdan qatʼi nazar, uning qiymati özgarmaydi. **Nisbiy yöl** esa joylaşuvni siz turgan joydan boşlab körsatadi: bu "şimolga 20 kilometr" deyişga öxşaydi.
 
-As examples:
-- If you are in the directory `/home/repl`, the **relative** path `seasonal` specifies the same directory as the **absolute** path `/home/repl/seasonal`. 
-- If you are in the directory `/home/repl/seasonal`, the **relative** path `winter.csv` specifies the same file as the **absolute** path `/home/repl/seasonal/winter.csv`.
+Masalan:
+- Agar siz `/home/repl` katalogida bölsangiz, **nisbiy** yöl `seasonal` va **absolyut** yöl `/home/repl/seasonal` bir xil katalogni körsatadi. 
+- Agar siz `/home/repl/seasonal` katalogida bölsangiz, **nisbiy** yöl `winter.csv` va **absolyut** yöl `/home/repl/seasonal/winter.csv` bir xil faylni körsatadi.
 
-The shell decides if a path is absolute or relative by looking at its first character: If it begins with `/`, it is absolute. If it *does not* begin with `/`, it is relative.
+Shell yölning absolyut yoki nisbiy ekanini uning birinçi belgisiga qarab aniqlaşadi: agar yöl `/` bilan boşlansa, u absolyut böлади. Agar `/` bilan *boşlanmasa*, u nisbiy bëladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -192,12 +192,12 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`. Use `ls` with a **relative path** to list the file that has an absolute path of `/home/repl/course.txt` (and only that file).
+Siz `/home/repl` katalogidasiz. Absolyut yöli `/home/repl/course.txt` bëlgan faylni (faqat şu faylni) körsatiş uçun `ls` buyrüğidan **nisbiy yöl** bilan foydalaning.
 
 `@hint`
-You can often construct the relative path to a file or directory below your current location
-by subtracting the absolute path of your current location
-from the absolute path of the thing you want.
+Joriy joylaşuvingizdan quyi darajada joylaşgan fayl yoki katalogning nisbiy yölini
+köpinça uning absolyut yölidan joriy joylaşuvingizning
+absolyut yölini ayiriş orqali hosil qilişingiz mumkin.
 
 `@solution`
 ```{shell}
@@ -209,13 +209,12 @@ ls course.txt
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), # to prevent `echo "course.txt"`
+    has_code("ls", incorrect_msg = "`ls` buyrug‘ini fayllar ro‘yxatini yaratish uchun ishlatmadingiz."), # to prevent `echo "course.txt"`
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +course.txt", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/course.txt`.")
+      has_code("ls +course.txt", incorrect_msg = "Buyrug‘ingiz to‘g‘ri fayllar ro‘yxatini yaratmadi. `ls` buyrug‘idan so‘ng `/home/repl/course.txt` fayliga nisbiy yo‘lni kiriting.")
     )
 )
-
 ```
 
 ***
@@ -227,12 +226,12 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Use `ls` with a **relative** path
-to list the file `/home/repl/seasonal/summer.csv` (and only that file).
+Siz `/home/repl` katalogidasiz.
+`/home/repl/seasonal/summer.csv` faylini (faqat şu faylni) körsatiş uçun
+`ls` buyrüğidan **nisbiy** yöl bilan foydalaning.
 
 `@hint`
-Relative paths do *not* start with a leading '/'.
+Nisbiy yöлlar '/' belgisi bilan *boşlanmaydi*.
 
 `@solution`
 ```{shell}
@@ -244,10 +243,10 @@ ls seasonal/summer.csv
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), 
+    has_code("ls", incorrect_msg = "`ls` buyrug‘ini fayllar ro‘yxatini hosil qilish uchun chaqirmadingiz."), 
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +seasonal/summer.csv", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/seasonal/summer.csv`.")
+      has_code("ls +seasonal/summer.csv", incorrect_msg = "Buyrug‘ingiz to‘g‘ri fayllar ro‘yxatini hosil qilmadi. `/home/repl/seasonal/summer.csv` ga nisbiy yo‘lni ko‘rsatib, undan keyin `ls` buyrug‘ini ishlating.")
     )
 )
 ```
@@ -261,12 +260,12 @@ xp: 30
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Use `ls` with a **relative** path
-to list the contents of the directory `/home/repl/people`.
+Siz `/home/repl` katalogidasiz.
+`/home/repl/people` katalogi tarkibini körsatiş uçun
+`ls` buyrüğidan **nisbiy** yöl bilan foydalaning.
 
 `@hint`
-Relative paths do not start with a leading '/'.
+Nisbiy yöлlar '/' belgisi bilan boşlanmaydi.
 
 `@solution`
 ```{shell}
@@ -278,19 +277,19 @@ ls people
 ```{python}
 Ex().multi(
     has_cwd("/home/repl"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."), 
+    has_code("ls", incorrect_msg = "`ls` buyrug‘ini fayllar ro‘yxatini yaratish uchun ishlatmadingiz."), 
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls +people", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` followed by a relative path to `/home/repl/people`.")
+      has_code("ls +people", incorrect_msg = "Buyrug‘ingiz to‘g‘ri fayllar ro‘yxatini yaratmadi. `/home/repl/people` ga nisbiy yo‘lni ko‘rsatgan holda `ls` buyrug‘idan foydalaning.")
     )
 )
-Ex().success_msg("Well done. Now that you know about listing files and directories, let's see how you can move around the filesystem!")
+Ex().success_msg("Yaxshi ish. Endi fayllar va kataloglarni ro‘yxatlashni bilganingizdan so‘ng, fayl tizimida qanday harakatlanishingiz mumkinligini ko‘rib chiqamiz!")
 
 ```
 
 ---
 
-## How can I move to another directory?
+## Boşqa katalogga qanday ötaman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -298,17 +297,17 @@ key: dbdaec5610
 xp: 100
 ```
 
-Just as you can move around in a file browser by double-clicking on folders,
-you can move around in the filesystem using the command `cd`
-(which stands for "change directory").
+Fayl brauzerida papkalarni ikki marta bosib biridan boşqasiga ötganingiz kabi,
+fayl tizimida `cd` buyrukidan foydalanib ötişingiz mumkin
+(bu "change directory", yaʼni "katalogni özgartiriş" degani).
 
-If you type `cd seasonal` and then type `pwd`,
-the shell will tell you that you are now in `/home/repl/seasonal`.
-If you then run `ls` on its own,
-it shows you the contents of `/home/repl/seasonal`,
-because that's where you are.
-If you want to get back to your home directory `/home/repl`,
-you can use the command `cd /home/repl`.
+Agar `cd seasonal` deb, söng `pwd` deb yozsangiz,
+shell hozir `/home/repl/seasonal` katalogida ekaningizni körsatadi.
+Agar keyin `ls` buyrukini yolğiz özini işga tuşirsangiz,
+u `/home/repl/seasonal` içidagi fayllarni körsatadi,
+çunki siz şu katalogdasiz.
+Asosiy katalogingiz `/home/repl` ga qaytmoqçi bölsangiz,
+`cd /home/repl` buyrukidan foydalanishingiz mumkin.
 
 `@pre_exercise_code`
 ```{python}
@@ -324,11 +323,11 @@ xp: 35
 ```
 
 `@instructions`
-You are in `/home/repl`/.
-Change directory to `/home/repl/seasonal` using a relative path.
+Siz `/home/repl`/ katalogidasiz.
+Nisbiy yoldan foydalanib, `/home/repl/seasonal` katalogiga öting.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that relative paths do not start with a leading '/'.
+Esda tuting, `cd` "change directory" (katalogni özgartiriş) degani va nisbiy yollar '/' belgisi bilan boşlanmaydi.
 
 `@solution`
 ```{shell}
@@ -340,7 +339,7 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Agar joriy ish katalogingiz (`pwd` buyrug‘i bilan bilib olishingiz mumkin) `/home/repl` bo‘lsa, `cd seasonal` buyrug‘i bilan `seasonal` papkasiga o‘tishingiz mumkin.")
 )
 
 ```
@@ -354,10 +353,10 @@ xp: 35
 ```
 
 `@instructions`
-Use `pwd` to check that you're there.
+Şu katalogda ekaningizni `pwd` yordamida tekşiring.
 
 `@hint`
-Remember to press "enter" or "return" after entering the command.
+Buyruqni kiritgandan söng "enter" yoki "return" tugmasini bosişni unutmang.
 
 `@solution`
 ```{shell}
@@ -386,10 +385,10 @@ xp: 30
 ```
 
 `@instructions`
-Use `ls` without any paths to see what's in that directory.
+Katalog içidagilarni köriş uçun `ls` buyrukini yolsiz işlating.
 
 `@hint`
-Remember to press "enter" or "return" after the command.
+Buyruqdan söng "enter" yoki "return" tugmasini bosişni unutmang.
 
 `@solution`
 ```{shell}
@@ -403,17 +402,16 @@ Ex().multi(
     has_cwd('/home/repl/seasonal'),
     check_correct(
       has_expr_output(),
-      has_code('ls', incorrect_msg="Your command did not generate the correct output. Have you used `ls` with no paths to show the contents of the current directory?")
+      has_code('ls', incorrect_msg="Buyrug'ingiz to'g'ri chiqishni hosil qilmadi. Joriy jild tarkibini ko'rsatish uchun `ls` buyrug'ini yo'llarsiz ishlatdingizmi?")
     )
 )
 
-Ex().success_msg("Neat! This was about navigating down to subdirectories. What about moving up? Let's find out!")
-
+Ex().success_msg("Ajoyib! Bu quyi jildlarga o'tish haqida edi. Yuqoriga o'tish haqida-chi? Keling, bilib olamiz!")
 ```
 
 ---
 
-## How can I move up a directory?
+## Yuqoridagi katalogga qanday ötaman?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -421,56 +419,55 @@ key: 09c717ef76
 xp: 50
 ```
 
-The **parent** of a directory is the directory above it.
-For example, `/home` is the parent of `/home/repl`,
-and `/home/repl` is the parent of `/home/repl/seasonal`.
-You can always give the absolute path of your parent directory to commands like `cd` and `ls`.
-More often,
-though,
-you will take advantage of the fact that the special path `..`
-(two dots with no spaces) means "the directory above the one I'm currently in".
-If you are in `/home/repl/seasonal`,
-then `cd ..` moves you up to `/home/repl`.
-If you use `cd ..` once again,
-it puts you in `/home`.
-One more `cd ..` puts you in the *root directory* `/`,
-which is the very top of the filesystem.
-(Remember to put a space between `cd` and `..` - it is a command and a path, not a single four-letter command.)
+Katalogning **asosiy katalogi** – undan yuqorida joylaşgan katalog.
+Masalan, `/home` – `/home/repl` katalogining asosiy katalogi,
+`/home/repl` esa `/home/repl/seasonal` katalogining asosiy katalogidir.
+Siz `cd` va `ls` kabi buyruqlarda asosiy katalogingizning mutlaq yölini har doim körsatişingiz mumkin.
+Lekin
+köpinça
+`..` maxsus yölidan foydalanasiz.
+Bu belgi (orasida böş joy bölmagan ikkita nuqta) "hozirgi katalogimdan yuqoridagi katalog" degan maʼnoni bildiradi.
+Agar siz `/home/repl/seasonal` katalogida bölsangiz,
+`cd ..` sizni yuqoridagi `/home/repl` katalogiga ötkazadi.
+Agar `cd ..` buyrüğini yana bir marta ishlatsangiz,
+`/home` katalogiga ötasiz.
+Yana bir `cd ..` sizni fayl tizimining eng yuqori qismidagi
+*kök katalog* `/` ga ötkazadi.
+(`cd` va `..` orasiga böş joy qöyişni unutmang - bu törtta belgili bitta buyruq emas, balki buyruq va yöldir.)
 
-A single dot on its own, `.`, always means "the current directory",
-so `ls` on its own and `ls .` do the same thing,
-while `cd .` has no effect
-(because it moves you into the directory you're currently in).
+Bitta nuqta, `.`, har doim "joriy katalog" degan maʼnoni bildiradi,\ şuning uçun `ls` va `ls .` bir xil vazifani bajaradi,
+ammo `cd .` heç narsani özgartirmaydi
+(çunki u sizni ayni paytda turgan katalogingizga ötkazadi).
 
-One final special path is `~` (the tilde character),
-which means "your home directory",
-such as `/home/repl`.
-No matter where you are,
-`ls ~` will always list the contents of your home directory,
-and `cd ~` will always take you home.
+Yana bir maxsus yöl – `~` (tilda belgisi),
+u "uy katalogingiz" degan maʼnoni bildiradi,
+masalan, `/home/repl`.
+Qayerda bölişingizdan qatʼi nazar,
+`ls ~` har doim uy katalogingiz tarkibini körsatadi,
+`cd ~` esa sizni uy katalogingizga ötkazadi.
 
 <hr>
-If you are in `/home/repl/seasonal`,
-where does `cd ~/../.` take you?
+Agar siz `/home/repl/seasonal` katalogida bölsangiz,
+`cd ~/../.` sizni qayerga ötkazadi?
 
 `@hint`
-Trace the path one directory at a time.
+Yölni bir vaqtda bitta katalog böyiça kuzating.
 
 `@possible_answers`
 - `/home/repl`
 - [`/home`]
 - `/home/repl/seasonal`
-- `/` (the root directory)
+- `/` (kök katalog)
 
 `@feedback`
-- No, but either `~` or `..` on its own would take you there.
-- Correct! The path means 'home directory', 'up a level', 'here'.
-- No, but `.` on its own would do that.
-- No, the final part of the path is `.` (meaning "here") rather than `..` (meaning "up").
+- Yöq, ammo `~` yoki `..` belgilarining har biri sizni u yerga olib boradi.
+- Töğri! Yöl 'uy katalogi', 'bir poğona yuqoriga', 'şu yer' degan maʼnoni bildiradi.
+- Yöq, ammo `.` belgisining özi buni bajaradi.
+- Yöq, yölning oxirgi qismi `..` ("yuqoriga") emas, balki `.` ("şu yer") belgisidir.
 
 ---
 
-## How can I copy files?
+## Fayllardan qanday nusxa olaman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -478,28 +475,28 @@ key: 832de9e74c
 xp: 100
 ```
 
-You will often want to copy files,
-move them into other directories to organize them,
-or rename them.
-One command to do this is `cp`, which is short for "copy".
-If `original.txt` is an existing file,
-then:
+Sizga tez-tez fayllardan nusxa oliş,
+ularni tartiblaş uçun boşqa kataloglarga köçiriş
+yoki nomini özgartiriş kerak böladi.
+Buning uçun `cp` buyrüğidan foydalaniladi, bu "copy" sözining qisqartmasi.
+Agar `original.txt` mavjud fayl bölsa,
+unda:
 
 ```{shell}
 cp original.txt duplicate.txt
 ```
 
-creates a copy of `original.txt` called `duplicate.txt`.
-If there already was a file called `duplicate.txt`,
-it is overwritten.
-If the last parameter to `cp` is an existing directory,
-then a command like:
+buyruği `original.txt` faylidan `duplicate.txt` nomli nusxa yaratadi.
+Agar `duplicate.txt` nomli fayl avvaldan mavjud bölsa,
+uning ustiga yoziladi.
+Agar `cp` buyrüğining oxirgi parametri mavjud katalog bölsa,
+quyidagi kabi buyruq:
 
 ```{shell}
 cp seasonal/autumn.csv seasonal/winter.csv backup
 ```
 
-copies *all* of the files into that directory.
+*barcha* fayllardan oşa katalogga nusxa oladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -515,12 +512,12 @@ xp: 50
 ```
 
 `@instructions`
-Make a copy of `seasonal/summer.csv` in the `backup` directory (which is also in `/home/repl`),
-calling the new file `summer.bck`.
+`seasonal/summer.csv` faylidan `backup` katalogiga nusxa oling (u ham `/home/repl` içida),
+yangi faylni `summer.bck` deb nomlang.
 
 `@hint`
-Combine the name of the destination directory and the name of the copied file
-to create a relative path for the new file.
+Yangi faylning nisbiy yölini yaratiş uçun maqsad katalog nomini
+va nusxa fayl nomini birlaştiring.
 
 `@solution`
 ```{shell}
@@ -531,10 +528,9 @@ cp seasonal/summer.csv backup/summer.bck
 `@sct`
 ```{python}
 Ex().check_correct(
-    check_file('/home/repl/backup/summer.bck', missing_msg="`summer.bck` doesn't appear to exist in the `backup` directory. Provide two paths to `cp`: the existing file (`seasonal/summer.csv`) and the destination file (`backup/summer.bck`)."),
+    check_file('/home/repl/backup/summer.bck', missing_msg="`summer.bck` `backup` katalogida mavjud emasga o‘xshaydi. `cp` buyrug‘iga ikkita yo‘lni ko‘rsating: mavjud fayl (`seasonal/summer.csv`) va manzil fayli (`backup/summer.bck`)."),
     has_cwd('/home/repl')
 )
-
 ```
 
 ***
@@ -546,12 +542,12 @@ xp: 50
 ```
 
 `@instructions`
-Copy `spring.csv` and `summer.csv` from the `seasonal` directory into the `backup` directory
-*without* changing your current working directory (`/home/repl`).
+Joriy işçi katalogni (`/home/repl`) özgartirmasdan,
+`seasonal` katalogidagi `spring.csv` va `summer.csv` fayllaridan `backup` katalogiga nusxa oling.
 
 `@hint`
-Use `cp` with the names of the files you want to copy
-and *then* the name of the directory to copy them to.
+`cp` buyrüğidan söng nusxa olmoqçi bölgan fayllar nomini,
+*keyin* esa nusxalar saqlanadigan katalog nomini yozing.
 
 `@solution`
 ```{shell}
@@ -561,18 +557,18 @@ cp seasonal/spring.csv seasonal/summer.csv backup
 
 `@sct`
 ```{python}
-patt = "`%s` doesn't appear to have been copied into the `backup` directory. Provide two filenames and a directory name to `cp`."
+patt = "`%s` fayli `backup` katalogiga nusxalanmaganga o‘xshaydi. `cp` buyrug‘iga ikkita fayl nomi va katalog nomini kiriting."
 Ex().multi(
-    has_cwd('/home/repl', incorrect_msg="Make sure to copy the files while in `{{dir}}`! Use `cd {{dir}}` to navigate back there."),
+    has_cwd('/home/repl', incorrect_msg="Fayllarni `{{dir}}` katalogida turgan holda nusxalashga ishonch hosil qiling! U yerga qaytish uchun `cd {{dir}}` buyrug‘idan foydalaning."),
     check_file('/home/repl/backup/spring.csv', missing_msg=patt%'spring.csv'),
     check_file('/home/repl/backup/summer.csv', missing_msg=patt%'summer.csv')
 )
-Ex().success_msg("Good job. Other than copying, we should also be able to move files from one directory to another. Learn about it in the next exercise!")
+Ex().success_msg("Barakalla. Fayllarni nusxalashdan tashqari, ularni bir katalogdan boshqasiga ko‘chira olishimiz ham kerak. Bu haqda keyingi mashqda bilib oling!")
 ```
 
 ---
 
-## How can I move a file?
+## Faylni qanday köçiriş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -580,23 +576,23 @@ key: 663a083a3c
 xp: 100
 ```
 
-While `cp` copies a file,
-`mv` moves it from one directory to another,
-just as if you had dragged it in a graphical file browser.
-It handles its parameters the same way as `cp`,
-so the command:
+`cp` fayldan nusxa olsa,
+`mv` uni bir katalogdan boşqasiga köçiradi.
+Bu grafik fayl brauzerida faylni sudrab ötkazişga öxşaydi.
+U parametrlarni `cp` kabi qabul qiladi,
+şuning uçun:
 
 ```{shell}
 mv autumn.csv winter.csv ..
 ```
 
-moves the files `autumn.csv` and `winter.csv` from the current working directory
-up one level to its parent directory
-(because `..` always refers to the directory above your current location).
+buyruği `autumn.csv` va `winter.csv` fayllarini joriy işçi katalogdan
+bir poğona yuqoridagi asosiy katalogga köçiradi
+(çunki `..` har doim joriy joylaşuvingizdan yuqoridagi katalogni bildiradi).
 
 `@instructions`
-You are in `/home/repl`, which has sub-directories `seasonal` and `backup`.
-Using a single command, move `spring.csv` and `summer.csv` from `seasonal` to `backup`.
+Siz `/home/repl` katalogidasiz. Unda `seasonal` va `backup` içki kataloglari bor.
+Bitta buyruq yordamida `spring.csv` va `summer.csv` fayllarini `seasonal` katalogidan `backup` katalogiga köçiring.
 
 `@hint`
 
@@ -613,20 +609,20 @@ mv seasonal/spring.csv seasonal/summer.csv backup
 
 `@sct`
 ```{python}
-backup_patt="The file `%s` is not in the `backup` directory. Have you used `mv` correctly? Use two filenames and a directory as parameters to `mv`."
-seasonal_patt="The file `%s` is still in the `seasonal` directory. Make sure to move the files with `mv` rather than copying them with `cp`!"
+backup_patt="`%s` fayli `backup` katalogida yo‘q. `mv` buyrug‘idan to‘g‘ri foydalandingizmi? `mv` buyrug‘iga parametr sifatida ikkita fayl nomi va bitta katalogni kiriting."
+seasonal_patt="`%s` fayli hali ham `seasonal` katalogida. Fayllarni `cp` buyrug‘i bilan nusxalash o‘rniga `mv` buyrug‘i bilan ko‘chirganingizga ishonch hosil qiling!"
 Ex().multi(
     check_file('/home/repl/backup/spring.csv', missing_msg=backup_patt%'spring.csv'),
     check_file('/home/repl/backup/summer.csv', missing_msg=backup_patt%'summer.csv'),
     check_not(check_file('/home/repl/seasonal/spring.csv'), incorrect_msg=seasonal_patt%'spring.csv'),
     check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg=seasonal_patt%'summer.csv')
 )
-Ex().success_msg("Well done, let's keep this shell train going!")
+Ex().success_msg("Barakalla, qobiq poyezdini davom ettiraylik!")
 ```
 
 ---
 
-## How can I rename files?
+## Fayllar nomini qanday özgartiraman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -634,23 +630,22 @@ key: 001801a652
 xp: 100
 ```
 
-`mv` can also be used to rename files. If you run:
+Fayllar nomini özgartiriş uçun ham `mv` dan foydalaniş mumkin. Agar quyidagini bajarsangiz:
 
 ```{shell}
 mv course.txt old-course.txt
 ```
 
-then the file `course.txt` in the current working directory is "moved" to the file `old-course.txt`.
-This is different from the way file browsers work,
-but is often handy.
+joriy işçi katalogdagi `course.txt` fayli `old-course.txt` fayliga "köçiriladi".
+Bu fayl menedjerlarining işlaşidan farq qiladi,
+ammo köpinça qulay keladi.
 
-One warning:
-just like `cp`,
-`mv` will overwrite existing files.
-If,
-for example,
-you already have a file called `old-course.txt`,
-then the command shown above will replace it with whatever is in `course.txt`.
+Bir ogohlantiriş:
+`cp` kabi,
+`mv` ham mavjud fayllarni ustidan yozadi.
+Masalan,
+agar sizda `old-course.txt` nomli fayl mavjud bölsa,
+yuqoridagi buyruq uni `course.txt` tarkibi bilan almashtiradi.
 
 `@pre_exercise_code`
 ```{python}
@@ -666,10 +661,10 @@ xp: 35
 ```
 
 `@instructions`
-Go into the `seasonal` directory.
+`seasonal` katalogiga öting.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that relative paths do not start with a leading '/'.
+Esda tuting, `cd` "katalogni özgartiriş" degan maʼnoni anglatadi, nisbiy yöʻllar esa '/' belgisi bilan boşlanmaydi.
 
 `@solution`
 ```{shell}
@@ -681,9 +676,8 @@ cd seasonal
 ```{python}
 Ex().check_correct(
   has_cwd('/home/repl/seasonal'),
-  has_code('cd +seasonal', incorrect_msg="If your current working directory (find out with `pwd`) is `/home/repl`, you can move to the `seasonal` folder with `cd seasonal`.")
+  has_code('cd +seasonal', incorrect_msg="Agar joriy ishchi katalogingiz (uni `pwd` buyrug‘i bilan aniqlang) `/home/repl` bo‘lsa, `cd seasonal` buyrug‘i bilan `seasonal` jildiga o‘tishingiz mumkin.")
 )
-
 ```
 
 ***
@@ -695,10 +689,10 @@ xp: 35
 ```
 
 `@instructions`
-Rename the file `winter.csv` to be `winter.csv.bck`.
+`winter.csv` faylining nomini `winter.csv.bck` ga özgartiring.
 
 `@hint`
-Use `mv` with the current name of the file and the name you want it to have in that order.
+`mv` dan keyin faylning joriy nomini, söngra yangi nomini yozing.
 
 `@solution`
 ```{shell}
@@ -712,8 +706,8 @@ hint = " Use `mv` with two arguments: the file you want to rename (`winter.csv`)
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
     multi(
-        check_file('/home/repl/seasonal/winter.csv.bck', missing_msg="We expected to find `winter.csv.bck` in the directory." + hint),
-        check_not(check_file('/home/repl/seasonal/winter.csv'), incorrect_msg="We were no longer expecting `winter.csv` to be in the directory." + hint)
+        check_file('/home/repl/seasonal/winter.csv.bck', missing_msg="Katalogda `winter.csv.bck` fayli topilmadi deb kutgandik." + hint),
+        check_not(check_file('/home/repl/seasonal/winter.csv'), incorrect_msg="Katalogda `winter.csv` fayli endi bo‘lmasligi kerak deb kutgandik." + hint)
     )
 )
 
@@ -728,10 +722,10 @@ xp: 30
 ```
 
 `@instructions`
-Run `ls` to check that everything has worked.
+Hammasi töğri bajarilganini tekşiriş uçun `ls` ni işga tuşiring.
 
 `@hint`
-Remember to press "enter" or "return" to run the command.
+Buyruqni işga tuşiriş uçun "enter" yoki "return" tugmasini bosişni unutmang.
 
 `@solution`
 ```{shell}
@@ -743,22 +737,21 @@ ls
 ```{python}
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
-    has_expr_output(incorrect_msg="Have you used `ls` to list the contents of your current working directory?")
+    has_expr_output(incorrect_msg="Joriy ish katalogingiz tarkibini roʻyxatlash uchun `ls` buyrugʻidan foydalandingizmi?")
 )
 Ex().multi(
     has_cwd("/home/repl/seasonal"),
     check_correct(
       has_expr_output(strict=True),
-      has_code("ls", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` without arguments to list the contents of your current working directory.")
+      has_code("ls", incorrect_msg = "Buyrugʻingiz toʻgʻri fayllar roʻyxatini yaratmadi. Joriy ish katalogingiz tarkibini roʻyxatlash uchun argumentlarsiz `ls` buyrugʻidan foydalaning.")
     )
 )
-Ex().success_msg("Copying, moving, renaming, you've all got it figured out! Next up: deleting files.")
-
+Ex().success_msg("Nusxalash, koʻchirish, nomini oʻzgartirish — bularning barchasini oʻzlashtirdingiz! Endi navbat: fayllarni oʻchirishga.")
 ```
 
 ---
 
-## How can I delete files?
+## Fayllarni qanday öçiriş mumkin?
 
 ```yaml
 type: BulletConsoleExercise
@@ -766,25 +759,25 @@ key: '2734680614'
 xp: 100
 ```
 
-We can copy files and move them around;
-to delete them,
-we use `rm`,
-which stands for "remove".
-As with `cp` and `mv`,
-you can give `rm` the names of as many files as you'd like, so:
+Biz fayllardan nusxa olişimiz va ularni köçirişimiz mumkin;
+ularni öçiriş uçun esa
+`rm` dan foydalanamiz,
+bu "remove" (öçiriş) sözining qisqartmasi.
+`cp` va `mv` kabi,
+`rm` ga ham istalgança fayl nomini berişingiz mumkin, masalan:
 
 ```{shell}
 rm thesis.txt backup/thesis-2017-08.txt
 ```
 
-removes both `thesis.txt` and `backup/thesis-2017-08.txt`
+ham `thesis.txt`, ham `backup/thesis-2017-08.txt` faylini öçiradi.
 
-`rm` does exactly what its name says,
-and it does it right away:
-unlike graphical file browsers,
-the shell doesn't have a trash can,
-so when you type the command above,
-your thesis is gone for good.
+`rm` aynan nomida aytilgan işni bajaradi
+va buni darhol amalga oşiradi:
+grafik fayl boşqaruvçilaridan farqli ölaroq,
+shellʼda savat yöq,
+şuning uçun yuqoridagi buyruqni kiritsangiz,
+dissertatsiyangiz butunlay öçiriladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -800,11 +793,11 @@ xp: 25
 ```
 
 `@instructions`
-You are in `/home/repl`.
-Go into the `seasonal` directory.
+Siz `/home/repl` katalogidasiz.
+`seasonal` katalogiga öting.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that a relative path does not start with a leading '/'.
+Esda tuting, `cd` "change directory" (katalogni özgartiriş) sözlarining qisqartmasi va nisbiy yöl '/' belgisi bilan boşlanmaydi.
 
 `@solution`
 ```{shell}
@@ -815,7 +808,6 @@ cd seasonal
 `@sct`
 ```{python}
 Ex().has_cwd('/home/repl/seasonal')
-
 ```
 
 ***
@@ -827,10 +819,10 @@ xp: 25
 ```
 
 `@instructions`
-Remove `autumn.csv`.
+`autumn.csv` faylini öçiring.
 
 `@hint`
-Remember that `rm` stands for "remove".
+Esda tuting, `rm` "remove" (öçiriş) sözining qisqartmasi.
 
 `@solution`
 ```{shell}
@@ -842,10 +834,9 @@ rm autumn.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl/seasonal'),
-    check_not(check_file('/home/repl/seasonal/autumn.csv'), incorrect_msg="We weren't expecting `autumn.csv` to still be in the `seasonal` directory. Use `rm` with the path to the file you want to remove."),
-    has_code('rm', incorrect_msg = 'Use `rm` to remove the file, rather than moving it.')
+    check_not(check_file('/home/repl/seasonal/autumn.csv'), incorrect_msg="`autumn.csv` fayli hali ham `seasonal` katalogida bo‘lishini kutmagandik. O‘chirmoqchi bo‘lgan faylingiz yo‘lini ko‘rsatib, `rm` buyrug‘idan foydalaning."),
+    has_code('rm', incorrect_msg = '`rm` buyrug‘i bilan faylni ko‘chirish o‘rniga o‘chiring.')
 )
-
 ```
 
 ***
@@ -857,10 +848,10 @@ xp: 25
 ```
 
 `@instructions`
-Go back to your home directory.
+Uy katalogingizga qayting.
 
 `@hint`
-If you use `cd` without any paths, it takes you home.
+`cd` buyrüğini yölsiz işlatsangiz, u sizni uy katalogingizga qaytaradi.
 
 `@solution`
 ```{shell}
@@ -870,7 +861,7 @@ cd
 
 `@sct`
 ```{python}
-Ex().has_cwd('/home/repl', incorrect_msg="Use `cd ..` or `cd ~` to return to the home directory.")
+Ex().has_cwd('/home/repl', incorrect_msg="Bosh katalogga qaytish uchun `cd ..` yoki `cd ~` buyrug‘idan foydalaning.")
 
 ```
 
@@ -883,10 +874,10 @@ xp: 25
 ```
 
 `@instructions`
-Remove `seasonal/summer.csv` without changing directories again.
+Katalogni qayta özgartirmasdan `seasonal/summer.csv` faylini öçiring.
 
 `@hint`
-Remember that `rm` stands for "remove".
+Esda tuting, `rm` "remove" (öçiriş) sözining qisqartmasi.
 
 `@solution`
 ```{shell}
@@ -898,16 +889,15 @@ rm seasonal/summer.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg="We weren't expecting `summer.csv` to still be in the `seasonal` directory. Use `rm` with the path to the file you want to remove."),
-    has_code('rm', incorrect_msg = 'Use `rm` to remove the file, rather than moving it.')
+    check_not(check_file('/home/repl/seasonal/summer.csv'), incorrect_msg="`summer.csv` fayli `seasonal` katalogida hali ham turishini kutmagandik. O‘chirmoqchi bo‘lgan fayl yo‘li bilan `rm` buyrug‘idan foydalaning."),
+    has_code('rm', incorrect_msg = 'Faylni ko‘chirish o‘rniga, uni o‘chirish uchun `rm` buyrug‘idan foydalaning.')
 )
-Ex().success_msg("Impressive stuff! Off to the next one!")
-
+Ex().success_msg("Ajoyib! Keyingisiga o‘tamiz!")
 ```
 
 ---
 
-## How can I create and delete directories?
+## Direktoriyalarni qanday yarataman va öçiraman?
 
 ```yaml
 type: BulletConsoleExercise
@@ -915,23 +905,24 @@ key: 63e8fbd0c2
 xp: 100
 ```
 
-`mv` treats directories the same way it treats files:
-if you are in your home directory and run `mv seasonal by-season`,
-for example,
-`mv` changes the name of the `seasonal` directory to `by-season`.
-However,
-`rm` works differently.
+`mv` direktoriyalar bilan fayllar kabi işlaydi:
+masalan, uy direktoriyangizda turib `mv seasonal by-season` buyrüğini bajarsangiz,
+`mv` buyruği `seasonal` direktoriyasi nomini
+`by-season` ga özgartiradi.
+Ammo
+`rm` boşqaça işlaydi.
 
-If you try to `rm` a directory,
-the shell prints an error message telling you it can't do that,
-primarily to stop you from accidentally deleting an entire directory full of work.
-Instead,
-you can use a separate command called `rmdir`.
-For added safety,
-it only works when the directory is empty,
-so you must delete the files in a directory *before* you delete the directory.
-(Experienced users can use the `-r` option to `rm` to get the same effect;
-we will discuss command options in the next chapter.)
+Agar `rm` bilan direktoriyani öçirişga urinsangiz,
+shell buni bajara olmasligi haqida xatolik xabarini çiqaradi.
+Bu asosan fayllar bilan tölgan butun bir direktoriyani
+tasodifan öçirib yubormasligingiz uçun kerak.
+Buning örniga
+`rmdir` deb nomlangan alohida buyruqdan foydalaning.
+Xavfsizlik uçun
+u faqat böş direktoriyalarda işlaydi,
+şuning uçun direktoriyani öçirişdan *oldin* içidagi fayllarni öçirishingiz kerak.
+(Tajribali foydalanuvçilar ayni natijaga eririş uçun `rm` buyrüğining `-r` opsiyasidan foydalanadi;
+buyruq opsiyalarini keyingi bobda körib chiqamiz.)
 
 `@pre_exercise_code`
 ```{python}
@@ -947,11 +938,11 @@ xp: 25
 ```
 
 `@instructions`
-Without changing directories,
-delete the file `agarwal.txt` in the `people` directory.
+Boshqa direktoriyaga ötmasdan,
+`people` direktoriyasidagi `agarwal.txt` faylini öçiring.
 
 `@hint`
-Remember that `rm` stands for "remove" and that a relative path does not start with a leading '/'.
+Esda tuting, `rm` "remove" sözining qisqartmasi va nisbiy yöl boşida '/' belgisi bölmaydi.
 
 `@solution`
 ```{shell}
@@ -963,10 +954,9 @@ rm people/agarwal.txt
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_not(check_file('/home/repl/people/agarwal.txt'), incorrect_msg="`agarwal.txt` should no longer be in `/home/repl/people`. Have you used `rm` correctly?"),
-    has_expr_output(expr = 'ls people', output = '', incorrect_msg = 'There are still files in the `people` directory. If you simply moved `agarwal.txt`, or created new files, delete them all.')
+    check_not(check_file('/home/repl/people/agarwal.txt'), incorrect_msg="`agarwal.txt` endi `/home/repl/people` ichida bo‘lmasligi kerak. `rm` buyrug‘idan to‘g‘ri foydalandingizmi?"),
+    has_expr_output(expr = 'ls people', output = '', incorrect_msg = '`people` katalogida hali ham fayllar bor. Agar `agarwal.txt` faylini shunchaki ko‘chirgan yoki yangi fayllar yaratgan bo‘lsangiz, ularning barchasini o‘chiring.')
 )
-
 ```
 
 ***
@@ -978,11 +968,11 @@ xp: 25
 ```
 
 `@instructions`
-Now that the `people` directory is empty,
-use a single command to delete it.
+Endi `people` direktoriyasi böş,
+uni bitta buyruq bilan öçiring.
 
 `@hint`
-Remember that `rm` only works on files.
+Esda tuting, `rm` faqat fayllar bilan işlaydi.
 
 `@solution`
 ```{shell}
@@ -995,9 +985,8 @@ rmdir people
 Ex().multi(
     has_cwd('/home/repl'),
     check_not(has_dir('/home/repl/people'),
-              incorrect_msg = "The 'people' directory should no longer be in your home directory. Use `rmdir` to remove it!")
+              incorrect_msg = "Uy katalogingizda endi 'people' katalogi bo‘lmasligi kerak. Uni o‘chirish uchun `rmdir` buyrug‘idan foydalaning!")
 )
-
 ```
 
 ***
@@ -1009,13 +998,13 @@ xp: 25
 ```
 
 `@instructions`
-Since a directory is not a file,
-you must use the command `mkdir directory_name`
-to create a new (empty) directory.
-Use this command to create a new directory called `yearly` below your home directory.
+Direktoriya fayl bölmagani uçun
+yangi (böş) direktoriya yaratişda
+`mkdir directory_name` buyrüğidan foydalanasiz.
+Bu buyruq yordamida uy direktoriyangiz içida `yearly` nomli yangi direktoriya yarating.
 
 `@hint`
-Run `mkdir` with the name of the directory you want to create.
+`mkdir` buyrüğini yaratmoqçi bölgan direktoriyangiz nomi bilan bajaring.
 
 `@solution`
 ```{shell}
@@ -1027,9 +1016,8 @@ mkdir yearly
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_dir('/home/repl/yearly', msg="There is no `yearly` directory in your home directory. Use `mkdir yearly` to make one!")
+    has_dir('/home/repl/yearly', msg="Uy katalogingizda `yearly` katalogi mavjud emas. Uni yaratish uchun `mkdir yearly` buyrug‘idan foydalaning!")
 )
-
 ```
 
 ***
@@ -1041,12 +1029,12 @@ xp: 25
 ```
 
 `@instructions`
-Now that `yearly` exists,
-create another directory called `2017` inside it
-*without* leaving your home directory.
+Endi `yearly` yaratildi,
+uy direktoriyangizdan çiqmagan *holda*
+uning içida `2017` nomli yana bir direktoriya yarating.
 
 `@hint`
-Use a relative path for the sub-directory you want to create.
+Yaratmoqçi bölgan içki direktoriyangiz uçun nisbiy yölnı işlating.
 
 `@solution`
 ```{shell}
@@ -1059,15 +1047,14 @@ mkdir yearly/2017
 Ex().multi(
     has_cwd('/home/repl'),
     has_dir('/home/repl/yearly/2017',
-            msg="Cannot find a '2017' directory in '/home/repl/yearly'. You can make this directory using the relative path `yearly/2017`.")
+            msg="'/home/repl/yearly' ichidan '2017' katalogini topib bo‘lmadi. Bu katalogni `yearly/2017` nisbiy yo‘li orqali yaratishingiz mumkin.")
 )
-Ex().success_msg("Cool! Let's wrap up this chapter with an exercise that repeats some of its concepts!")
-
+Ex().success_msg("Ajoyib! Ushbu bobni uning ba’zi tushunchalarini takrorlaydigan mashq bilan yakunlaymiz!")
 ```
 
 ---
 
-## Wrapping up
+## Yakunlaş
 
 ```yaml
 type: BulletConsoleExercise
@@ -1075,13 +1062,13 @@ key: b1990e9a42
 xp: 100
 ```
 
-You will often create intermediate files when analyzing data.
-Rather than storing them in your home directory,
-you can put them in `/tmp`,
-which is where people and programs often keep files they only need briefly.
-(Note that `/tmp` is immediately below the root directory `/`,
-*not* below your home directory.)
-This wrap-up exercise will show you how to do that.
+Maʼlumotlarni tahlil qilayotganda közpinça oraliq fayllar yaratasiz.
+Ularni uy katalogingizda saqlaş örniga,
+`/tmp` katalogiga joylaştirishingiz mumkin.
+Bu yerda foydalanuvçilar va dasturlar vaqtinçalik fayllarni saqlaydi.
+(Eʼtibor bering, `/tmp` bevosita ildiz katalogi `/` ostida,
+uy katalogingiz ostida *emas*.)
+Bu yakuniy maşq buni qanday bajarişni körsatadi.
 
 `@pre_exercise_code`
 ```{python}
@@ -1097,10 +1084,10 @@ xp: 25
 ```
 
 `@instructions`
-Use `cd` to go into `/tmp`.
+`cd` yordamida `/tmp` katalogiga öting.
 
 `@hint`
-Remember that `cd` stands for "change directory" and that an absolute path starts with a '/'.
+Esda tuting, `cd` "katalogni özgartiriş" degan maʼnoni anglatadi va mutlaq yöl '/' belgisi bilan boşlanadi.
 
 `@solution`
 ```{shell}
@@ -1112,9 +1099,8 @@ cd /tmp
 ```{python}
 Ex().check_correct(
   has_cwd('/tmp'),
-  has_code('cd +/tmp', incorrect_msg = 'You are in the wrong directory. Use `cd` to change directory to `/tmp`.')
+  has_code('cd +/tmp', incorrect_msg = 'Siz noto‘g‘ri katalogdasiz. Katalogni `/tmp` ga o‘zgartirish uchun `cd` dan foydalaning.')
 )
-
 ```
 
 ***
@@ -1126,10 +1112,10 @@ xp: 25
 ```
 
 `@instructions`
-List the contents of `/tmp` *without* typing a directory name.
+Katalog nomini yoz*masdan*, `/tmp` mazmunini röyxatlang.
 
 `@hint`
-If you don't tell `ls` what to list, it shows you what's in your current directory.
+Agar `ls` buyruğiga qaysi katalog mazmunini körsatişni aytmasangiz, u joriy katalogingiz mazmunini körsatadi.
 
 `@solution`
 ```{shell}
@@ -1141,13 +1127,12 @@ ls
 ```{python}
 Ex().multi(
     has_cwd("/tmp"),
-    has_code("ls", incorrect_msg = "You didn't call `ls` to generate the file listing."),
+    has_code("ls", incorrect_msg = "Fayllar roʻyxatini yaratish uchun `ls` buyrugʻini kiritmadingiz."),
     check_correct(
       has_expr_output(strict=True),
-      has_code("^\s*ls\s*$", incorrect_msg = "Your command didn't generate the correct file listing. Use `ls` without`.")
+      has_code("^\s*ls\s*$", incorrect_msg = "Buyrugʻingiz toʻgʻri fayllar roʻyxatini yaratmadi. `ls` buyrugʻini parametrsiz ishlating.")
     )
 )
-
 ```
 
 ***
@@ -1159,10 +1144,10 @@ xp: 25
 ```
 
 `@instructions`
-Make a new directory inside `/tmp` called `scratch`.
+`/tmp` içida `scratch` nomli yangi katalog yarating.
 
 `@hint`
-Use `mkdir` to make directories.
+Kataloglar yaratiş uçun `mkdir` buyrüğidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -1176,10 +1161,9 @@ Ex().multi(
     has_cwd('/tmp'),
     check_correct(
       has_dir('/tmp/scratch'),
-      has_code('mkdir +scratch', incorrect_msg="Cannot find a 'scratch' directory under '/tmp'. Make sure to use `mkdir` correctly.")
+      has_code('mkdir +scratch', incorrect_msg="'/tmp' ichida 'scratch' katalogi topilmadi. `mkdir` buyrug‘idan to‘g‘ri foydalanayotganingizga ishonch hosil qiling.")
     )
 )
-
 ```
 
 ***
@@ -1191,8 +1175,8 @@ xp: 25
 ```
 
 `@instructions`
-Move `/home/repl/people/agarwal.txt` into `/tmp/scratch`.
-We suggest you use the `~` shortcut for your home directory and a relative path for the second rather than the absolute path.
+`/home/repl/people/agarwal.txt` faylini `/tmp/scratch` katalogiga köçiring.
+Uy katalogingiz uçun `~` qisqartmasidan, ikkinçi yöl uçun esa mutlaq yöl örniga nisbiy yöʼldan foydalaning.
 
 `@hint`
 
@@ -1207,8 +1191,8 @@ mv ~/people/agarwal.txt scratch
 ```{python}
 Ex().multi(
     has_cwd('/tmp'),
-    check_file('/tmp/scratch/agarwal.txt', missing_msg="Cannot find 'agarwal.txt' in '/tmp/scratch'. Use `mv` with `~/people/agarwal.txt` as the first parameter and `scratch` as the second.")
+    check_file('/tmp/scratch/agarwal.txt', missing_msg="'/tmp/scratch' ichidan 'agarwal.txt' topilmadi. Birinchi parametr sifatida `~/people/agarwal.txt`, ikkinchi parametr sifatida `scratch` ni ko‘rsatib, `mv` dan foydalaning.")
 )
-Ex().success_msg("This concludes Chapter 1 of Introduction to Shell! Rush over to the next chapter to learn more about manipulating data!")
+Ex().success_msg("Bu Shell bilan tanishuv kursining 1-bobini yakunlaydi! Ma’lumotlarni boshqarish haqida ko‘proq bilish uchun keyingi bobga o‘ting!")
 
 ```

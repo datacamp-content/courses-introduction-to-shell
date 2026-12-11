@@ -1,16 +1,16 @@
 ---
-title: Combining tools
+title: Vositalarni birlaştiriş
 description: >-
-  The real power of the Unix shell lies not in the individual commands, but in
-  how easily they can be combined to do new things. This chapter will show you
-  how to use this power to select the data you want, and introduce commands for
-  sorting values and removing duplicates.
+  Unix shellʼning haqiqiy kuçi alohida buyruqlarda emas, balki yanği işlarni
+  bajariş uçun ularni oson birlaştiriş mumkinligidadir. Bu bobda kerakli
+  maʼlumotlarni tanlaş uçun bu imkoniyatdan foydalanishni örganasiz, qiymatlarni
+  saralaş va takroriylarini öçiriş buyruqlari bilan tanişasiz.
 lessons:
   - nb_of_exercises: 12
-    title: How can I store a command's output in a file?
+    title: Buyruq natijasini faylga qanday saqlasam böladi?
 ---
 
-## How can I store a command's output in a file?
+## Buyruq natijasini faylda qanday saqlash mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -18,42 +18,42 @@ key: 07a427d50c
 xp: 100
 ```
 
-All of the tools you have seen so far let you name input files.
-Most don't have an option for naming an output file because they don't need one.
-Instead,
-you can use **redirection** to save any command's output anywhere you want.
-If you run this command:
+Hozirgacha ko'rgan barcha vositalaringiz kirish fayllarini ko'rsatish imkonini beradi.
+Ularning aksariyatida chiqish faylini ko'rsatish opsiyasi yo'q, chunki bunga hojat yo'q.
+Buning o'rniga,
+istalgan buyruq natijasini xohlagan joyingizda saqlash uchun **yo'naltirish** usulidan foydalanishingiz mumkin.
+Agar quyidagi buyruqni bajarsangiz:
 
 ```{shell}
 head -n 5 seasonal/summer.csv
 ```
 
-it prints the first 5 lines of the summer data on the screen.
-If you run this command instead:
+yozgi maʼlumotlarning dastlabki 5 ta qatori ekranga chiqariladi.
+Agar buning o'rniga quyidagi buyruqni bajarsangiz:
 
 ```{shell}
 head -n 5 seasonal/summer.csv > top.csv
 ```
 
-nothing appears on the screen.
-Instead,
-`head`'s output is put in a new file called `top.csv`.
-You can take a look at that file's contents using `cat`:
+ekranda hech narsa ko'rinmaydi.
+Buning o'rniga,
+`head` natijasi `top.csv` nomli yangi faylga yoziladi.
+Fayl mazmunini `cat` yordamida ko'rishingiz mumkin:
 
 ```{shell}
 cat top.csv
 ```
 
-The greater-than sign `>` tells the shell to redirect `head`'s output to a file.
-It isn't part of the `head` command;
-instead,
-it works with every shell command that produces output.
+Katta belgisi `>` shellʼga `head` natijasini faylga yo'naltirishni bildiradi.
+U `head` buyrug'ining bir qismi emas;
+aksincha,
+u natija chiqaradigan har qanday shell buyrug'i bilan ishlaydi.
 
 `@instructions`
-Combine `tail` with redirection to save the last 5 lines of `seasonal/winter.csv` in a file called `last.csv`.
+`seasonal/winter.csv` faylining oxirgi 5 ta qatorini `last.csv` nomli faylda saqlash uchun `tail` va yo'naltirishdan birgalikda foydalaning.
 
 `@hint`
-Use `tail -n 5` to get the last 5 lines.
+Oxirgi 5 ta qatorni olish uchun `tail -n 5` dan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -71,17 +71,17 @@ patt = "The line `%s` should be in the file `last.csv`, but it isn't. Redirect t
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/last.csv').multi(
-        check_not(has_code('2017-07-01,incisor'), incorrect_msg='`last.csv` has too many lines. Did you use the flag `-n 5` with `tail`?'),
+        check_not(has_code('2017-07-01,incisor'), incorrect_msg='`last.csv` faylida qatorlar juda ko‘p. `tail` bilan `-n 5` bayrog‘idan foydalandingizmi?'),
         has_code('2017-07-17,canine', incorrect_msg=patt%'2017-07-17,canine'),
         has_code('2017-08-13,canine', incorrect_msg=patt%'2017-08-13,canine')
     )
 )
-Ex().success_msg("Nice! Let's practice some more!")
+Ex().success_msg("Ajoyib! Keling, yana mashq qilamiz!")
 ```
 
 ---
 
-## How can I use a command's output as an input?
+## Buyruq natijasidan kiruvchi maʼlumot sifatida qanday foydalaniş mumkin?
 
 ```yaml
 type: BulletConsoleExercise
@@ -89,20 +89,20 @@ key: f47d337593
 xp: 100
 ```
 
-Suppose you want to get lines from the middle of a file.
-More specifically,
-suppose you want to get lines 3-5 from one of our data files.
-You can start by using `head` to get the first 5 lines
-and redirect that to a file,
-and then use `tail` to select the last 3:
+Aytaylik, siz fayl örtasidagi satrlarni olmoqçisiz.
+Aniğroği,
+maʼlumotlar fayllarimizdan birining 3–5-satrlarini olmoqçisiz.
+Avval `head` yordamida dastlabki 5 ta satrni olib,
+natijani faylga yö-naltirişingiz,
+söng `tail` yordamida oxirgi 3 ta satrni tanlaşingiz mumkin:
 
 ```{shell}
 head -n 5 seasonal/winter.csv > top.csv
 tail -n 3 top.csv
 ```
 
-A quick check confirms that this is lines 3-5 of our original file,
-because it is the last 3 lines of the first 5.
+Tekşirib körsak, bular asl faylimizning 3–5-satrlari ekanini köramiz,
+çunki ular dastlabki 5 ta satrning oxirgi 3 tasidir.
 
 `@pre_exercise_code`
 ```{python}
@@ -118,11 +118,11 @@ xp: 50
 ```
 
 `@instructions`
-Select the last two lines from `seasonal/winter.csv`
-and save them in a file called `bottom.csv`.
+`seasonal/winter.csv` faylidan oxirgi ikkita satrni tanlang
+va ularni `bottom.csv` nomli faylga saqlang.
 
 `@hint`
-Use `tail` to select lines and `>` to redirect `tail`'s output.
+Satrlarni tanlaş uçun `tail` buyrüğidan, uning natijasini yö-naltiriş uçun esa `>` belgisidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -132,16 +132,15 @@ tail -n 2 seasonal/winter.csv > bottom.csv
 
 `@sct`
 ```{python}
-patt="The line `%s` should be in the file `bottom.csv`, but it isn't. Redirect the output of `tail -n 2 seasonal/winter.csv` to `bottom.csv` with `>`."
+patt="`%s` qatori `bottom.csv` faylida bo‘lishi kerak, ammo unda yo‘q. `tail -n 2 seasonal/winter.csv` buyrug‘i chiqishini `>` yordamida `bottom.csv` fayliga yo‘naltiring."
 Ex().multi(
     has_cwd('/home/repl'),
     check_file('/home/repl/bottom.csv').multi(
-        check_not(has_code('2017-08-11,bicuspid'), incorrect_msg = '`bottom.csv` has too many lines. Did you use the flag `-n 2` with `tail`?'),
+        check_not(has_code('2017-08-11,bicuspid'), incorrect_msg = '`bottom.csv` faylida qatorlar juda ko‘p. `tail` bilan `-n 2` bayrog‘idan foydalandingizmi?'),
         has_code('2017-08-11,wisdom', incorrect_msg=patt%"2017-08-11,wisdom"),
         has_code('2017-08-13,canine', incorrect_msg=patt%"2017-08-13,canine")
     )
 )
-
 ```
 
 ***
@@ -153,11 +152,11 @@ xp: 50
 ```
 
 `@instructions`
-Select the first line from `bottom.csv`
-in order to get the second-to-last line of the original file.
+Asl faylning oxiridan ikkinçi satrini oliş uçun
+`bottom.csv` faylidan birinçi satrni tanlang.
 
 `@hint`
-Use `head` to select the line you want.
+Kerakli satrni tanlaş uçun `head` buyrüğidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -169,17 +168,16 @@ head -n 1 bottom.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    check_file('/home/repl/bottom.csv').has_code('2017-08-11,wisdom', incorrect_msg="There's something wrong with the `bottom.csv` file. Make sure you don't change it!"),
-    has_expr_output(strict=True, incorrect_msg="Have you used `head` correctly on `bottom.csv`? Make sure to use the `-n` flag correctly.")
+    check_file('/home/repl/bottom.csv').has_code('2017-08-11,wisdom', incorrect_msg="`bottom.csv` faylida nimadir noto‘g‘ri. Uni o‘zgartirmaganingizga ishonch hosil qiling!"),
+    has_expr_output(strict=True, incorrect_msg="`bottom.csv` faylida `head` buyrug‘idan to‘g‘ri foydalandingizmi? `-n` bayrog‘idan to‘g‘ri foydalaning.")
 )
 
-Ex().success_msg("Well done. Head over to the next exercise to find out about better ways to combine commands.")                             
-
+Ex().success_msg("Barakalla. Buyruqlarni birlashtirishning yaxshiroq usullarini bilib olish uchun keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## What's a better way to combine commands?
+## Buyruqlarni yaxşiroq qanday birlaştiriş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -187,35 +185,35 @@ key: b36aea9a1e
 xp: 100
 ```
 
-Using redirection to combine commands has two drawbacks:
+Buyruqlarni yönaltiriş orqali birlaştirişning ikkita kamçiligi bor:
 
-1. It leaves a lot of intermediate files lying around (like `top.csv`).
-2. The commands to produce your final result are scattered across several lines of history.
+1. Köp oraliq fayllar qolib ketadi (masalan, `top.csv`).
+2. Yakuniy natijani oladigan buyruqlar tarixning bir neça qatoriga tarqalib ketadi.
 
-The shell provides another tool that solves both of these problems at once called a **pipe**.
-Once again,
-start by running `head`:
+Shell har ikkala muammoni birdan hal qiladigan **pipe** deb ataluvçi yana bir vositani taqdim etadi.
+Yana bir bor,
+avval `head` buyrüğini işga tuşiring:
 
 ```{shell}
 head -n 5 seasonal/summer.csv
 ```
 
-Instead of sending `head`'s output to a file,
-add a vertical bar and the `tail` command *without* a filename:
+`head` çiqişini faylga yönaltiriş örniga,
+tik çiziq va fayl nomisiz `tail` buyrüğini qöşing:
 
 ```{shell}
 head -n 5 seasonal/summer.csv | tail -n 3
 ```
 
-The pipe symbol tells the shell to use the output of the command on the left
-as the input to the command on the right.
+Pipe belgisi shellʼga çapdagi buyruq çiqişini
+öngdagi buyruq uçun kiriş sifatida işlatişni bildiradi.
 
 `@instructions`
-Use `cut` to select all of the tooth names from column 2 of the comma delimited file `seasonal/summer.csv`, then pipe the result to `grep`, with an inverted match, to exclude the header line containing the word "Tooth". *`cut` and `grep` were covered in detail in Chapter 2, exercises 8 and 11 respectively.*
+Vergul bilan ajratilgan `seasonal/summer.csv` faylining 2-ustunidagi barça tiş nomlarini `cut` yordamida ajrating, söng natijani `grep` buyrüğiga pipe orqali uzating va teskari moslaş yordamida "Tooth" sözi bor sarlavha qatorini çiqarib taşlang. *`cut` va `grep` mos ravişda 2-bobning 8- va 11-maşqlarida batafsil körib çiqilgan.*
 
 `@hint`
-- The first part of the command takes the form `cut -d field_delimiter -f column_number filename`.
-- The second part of the command takes the form `grep -v thing_to_match`.
+- Buyruqning birinchi qismi `cut -d field_delimiter -f column_number filename` şaklida böladi.
+- Buyruqning ikkinçi qismi `grep -v thing_to_match` şaklida böladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -231,15 +229,15 @@ cut -d , -f 2 seasonal/summer.csv | grep -v Tooth
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg = 'Have you piped the result of `cut -d , -f 2 seasonal/summer.csv` into `grep -v Tooth` with `|`?'),
-    check_not(has_output("Tooth"), incorrect_msg = 'Did you exclude the `"Tooth"` header line using `grep`?')
+    has_expr_output(incorrect_msg = '`cut -d , -f 2 seasonal/summer.csv` buyrug‘i natijasini `|` yordamida `grep -v Tooth` buyrug‘iga uzatdingizmi?'),
+    check_not(has_output("Tooth"), incorrect_msg = '`grep` yordamida `"Tooth"` sarlavha qatorini chiqarib tashladingizmi?')
 )
-Ex().success_msg("Perfect piping! This may be the first time you used `|`, but it's definitely not the last!")
+Ex().success_msg("Quvurlarni a’lo darajada ishlatdingiz! `|` belgisidan ilk bor foydalanayotgan bo‘lishingiz mumkin, ammo bu, albatta, oxirgisi emas!")
 ```
 
 ---
 
-## How can I combine many commands?
+## Bir neçta buyruqni qanday birlaş tirsam böladi?
 
 ```yaml
 type: ConsoleExercise
@@ -247,31 +245,31 @@ key: b8753881d6
 xp: 100
 ```
 
-You can chain any number of commands together.
-For example,
-this command:
+Siz istalgan sayıda buyruqni zanjirga birlaştirişingiz mumkin.
+Masalan,
+quyidagi buyruq:
 
 ```{shell}
 cut -d , -f 1 seasonal/spring.csv | grep -v Date | head -n 10
 ```
 
-will:
+quyidagilarni bajaradi:
 
-1. select the first column from the spring data;
-2. remove the header line containing the word "Date"; and
-3. select the first 10 lines of actual data.
+1. bahor maʼlumotlarining birinçi ustunini tanlaydi;
+2. "Date" sözi bor sarlavha qatorini olib taşlaydi; va
+3. maʼlumotlarning dastlabki 10 qatorini tanlaydi.
 
 `@instructions`
-In the previous exercise, you used the following command to select all the tooth names from column 2 of `seasonal/summer.csv`:
+Oldingi maşqda `seasonal/summer.csv` faylining 2-ustunidan barça tiş nomlarini tanlaş uçun quyidagi buyruqdan foydalandingiz:
 
 ```
 cut -d , -f 2 seasonal/summer.csv | grep -v Tooth
 ```
 
-Extend this pipeline with a `head` command to only select the very first tooth name.
+Faqat eng birinçi tiş nomini tanlaş uçun bu buyruqlar zanjiriga `head` buyrüğini qöşing.
 
 `@hint`
-Copy and paste the code in the instructions, append a pipe, then call `head` with the `-n` flag.
+Körsatmalardagi koddan nusxa olib joylang, unga pipe qöşing, söng `head` buyrüğini `-n` bayroği bilan çaliring.
 
 `@pre_exercise_code`
 ```{python}
@@ -288,16 +286,16 @@ cut -d , -f 2 seasonal/summer.csv | grep -v Tooth | head -n 1
 Ex().multi(
     has_cwd('/home/repl'),
     # for some reason has_expr_output with strict=True does not work here...
-    has_output('^\s*canine\s*$', incorrect_msg = "Have you used `|` to extend the pipeline with a `head` command? Make sure to set the `-n` flag correctly."),
+    has_output('^\s*canine\s*$', incorrect_msg = "`head` buyrug‘i bilan quvur liniyasini kengaytirish uchun `|` belgisidan foydalandingizmi? `-n` bayrog‘ini to‘g‘ri sozlaganingizga ishonch hosil qiling."),
     # by coincidence, tail -n 1 returns the same as head -n 1, so check that head was called
-    has_code("head", "Have you used `|` to extend the pipeline with a `head` command?")
+    has_code("head", "`head` buyrug‘i bilan quvur liniyasini kengaytirish uchun `|` belgisidan foydalandingizmi?")
 )
-Ex().success_msg("Cheerful chaining! By chaining several commands together, you can build powerful data manipulation pipelines.")
+Ex().success_msg("Ajoyib zanjirlash! Bir nechta buyruqni zanjir qilib, ma’lumotlarni qayta ishlash uchun kuchli quvur liniyalarini yaratishingiz mumkin.")
 ```
 
 ---
 
-## How can I count the records in a file?
+## Fayldagi yozuvlarni qanday sanaş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -305,17 +303,17 @@ key: ae6a48d6aa
 xp: 100
 ```
 
-The command `wc` (short for "word count") prints the number of **c**haracters, **w**ords, and **l**ines in a file.
-You can make it print only one of these using `-c`, `-w`, or `-l` respectively.
+`wc` buyruği (inglizça "word count" qisqartmasi) fayldagi belgilar (**c**haracters), sözlar (**w**ords) va qatorlar (**l**ines) sonini çiqaradi.
+Faqat bittasini çiqariş uçun mos ravişda `-c`, `-w` yoki `-l` dan foydalaning.
 
 `@instructions`
-Count how many records in `seasonal/spring.csv` have dates in July 2017 (`2017-07`). 
-- To do this, use `grep` with a partial date to select the lines and pipe this result into `wc` with an appropriate flag to count the lines.
+`seasonal/spring.csv` faylida 2017-yil iyul oyiga (`2017-07`) tegişli qança yozuv borligini sanang. 
+- Buning uçun sananing bir qismi va `grep` yordamida qatorlarni tanlang, söng natijani quvur orqali `wc` buyrüğiga uzatib, qatorlarni sanaş uçun mos bayroqdan foydalaning.
 
 `@hint`
-- Use `head seasonal/spring.csv` to remind yourself of the date format.
-- The first part of the command takes the form `grep thing_to_match filename`.
-- After the pipe, `|`, call `wc` with the `-l` flag.
+- Sana formatini eslaş uçun `head seasonal/spring.csv` buyrüğidan foydalaning.
+- Buyruqning birinçi qismi `grep thing_to_match filename` körinişida böladi.
+- Quvur belgisi `|` dan keyin `wc` buyrüğini `-l` bayroği bilan çağiring.
 
 `@pre_exercise_code`
 ```{python}
@@ -334,21 +332,21 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("2017-07", incorrect_msg = "Did you search for `2017-07`?"),
-      has_code("seasonal/spring.csv", incorrect_msg = "Did you search the `seasonal/spring.csv` file?"),
-      has_code("|", incorrect_msg = "Did you pipe to `wc` using `|`?"),      
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count lines with `-l`?")
+      has_code("grep", incorrect_msg = "`grep` buyrug‘ini chaqirdingizmi?"),
+      has_code("2017-07", incorrect_msg = "`2017-07` uchun qidirdingizmi?"),
+      has_code("seasonal/spring.csv", incorrect_msg = "`seasonal/spring.csv` faylidan qidirdingizmi?"),
+      has_code("|", incorrect_msg = "`|` yordamida `wc` buyrug‘iga uzatdingizmi?"),      
+      has_code("wc", incorrect_msg = "`wc` buyrug‘ini chaqirdingizmi?"),
+      has_code("-l", incorrect_msg = "`-l` bilan satrlarni sanad­ingizmi?")
     )
   )
 )
-Ex().success_msg("Careful counting! Determining how much data you have is a great first step in any data analysis.")
+Ex().success_msg("Sinchkovlik bilan sanash! Maʼlumotlaringiz qancha ekanini aniqlash har qanday maʼlumot tahlilidagi ajoyib birinchi qadamdir.")
 ```
 
 ---
 
-## How can I specify many files at once?
+## Bir vaqtning özida köp faylni qanday körsataman?
 
 ```yaml
 type: ConsoleExercise
@@ -356,41 +354,41 @@ key: 602d47e70c
 xp: 100
 ```
 
-Most shell commands will work on multiple files if you give them multiple filenames.
-For example,
-you can get the first column from all of the seasonal data files at once like this:
+Aksariyat shell buyruqlariga bir neçta fayl nomini bersangiz, ular barça fayllar bilan işlaydi.
+Masalan,
+barça mavsumiy maʼlumotlar faylining birinçi ustunini bir vaqtning özida şunday olişingiz mumkin:
 
 ```{shell}
 cut -d , -f 1 seasonal/winter.csv seasonal/spring.csv seasonal/summer.csv seasonal/autumn.csv
 ```
 
-But typing the names of many files over and over is a bad idea:
-it wastes time,
-and sooner or later you will either leave a file out or repeat a file's name.
-To make your life better,
-the shell allows you to use **wildcards** to specify a list of files with a single expression.
-The most common wildcard is `*`,
-which means "match zero or more characters".
-Using it,
-we can shorten the `cut` command above to this:
+Ammo köp fayl nomini qayta-qayta yoziş yaxşi fikr emas:
+bu vaqtni oladi,
+ertami-keçmi esa biror faylni taşlab ketasiz yoki uning nomini takrorlaysiz.
+Işingizni osonlaş uçun
+shell fayllar röyxatini bitta ifoda bilan körsatişga yordam beradigan **öryn belgilar**dan foydalaniş imkonini beradi.
+Eng köp işlatiladigan öryn belgisi `*` bölib,
+u "nol yoki undan ortiq belgiga mos kelsin" degan maʼnoni bildiradi.
+Undan foydalanib,
+yuqoridagi `cut` buyruğini şunday qisqartirişimiz mumkin:
 
 ```{shell}
 cut -d , -f 1 seasonal/*
 ```
 
-or:
+yoki:
 
 ```{shell}
 cut -d , -f 1 seasonal/*.csv
 ```
 
 `@instructions`
-Write a single command using `head` to get the first three lines from both `seasonal/spring.csv` and `seasonal/summer.csv`, a total of six lines of data, but *not* from the autumn or winter data files.
-Use a wildcard instead of spelling out the files' names in full.
+`head` yordamida `seasonal/spring.csv` va `seasonal/summer.csv` fayllarining har biridan dastlabki uç qatorni, jami olti qator maʼlumotni oliş uçun bitta buyruq yozing. Kuzgi yoki qişki maʼlumotlar fayllaridan esa qatorlarni *olmang*.
+Fayl nomlarini töliq yoziş örniga öryn belgisidan foydalaning.
 
 `@hint`
-- The command takes the form `head -n number_of_lines filename_pattern`.
-- You could match files in directory `a`, starting with `b`, using `a/b*`, for example.
+- Buyruq şu körinişda böladi: `head -n number_of_lines filename_pattern`.
+- Masalan, `a` katalogidagi `b` bilan boşlanuvçi fayllarni `a/b*` yordamida topiş mumkin.
 
 `@pre_exercise_code`
 ```{python}
@@ -406,16 +404,16 @@ head -n 3 seasonal/s* # ...or seasonal/s*.csv, or even s*/s*.csv
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_expr_output(incorrect_msg = "You can use `seasonal/s*` to select `seasonal/spring.csv` and `seasonal/summer.csv`. Make sure to only include the first three lines of each file with the `-n` flag!"),
-    check_not(has_output('==> seasonal/autumn.csv <=='), incorrect_msg = "Don't include the output for `seasonal/autumn.csv`. You can use `seasonal/s*` to select `seasonal/spring.csv` and `seasonal/summer.csv`"),
-    check_not(has_output('==> seasonal/winter.csv <=='), incorrect_msg = "Don't include the output for `seasonal/winter.csv`. You can use `seasonal/s*` to select `seasonal/spring.csv` and `seasonal/summer.csv`")
+    has_expr_output(incorrect_msg = "`seasonal/spring.csv` va `seasonal/summer.csv` fayllarini tanlash uchun `seasonal/s*` dan foydalanishingiz mumkin. `-n` bayrog‘i bilan har bir faylning faqat dastlabki uchta qatorini kiritganingizga ishonch hosil qiling!"),
+    check_not(has_output('==> seasonal/autumn.csv <=='), incorrect_msg = "`seasonal/autumn.csv` faylining chiqishini kiritmang. `seasonal/spring.csv` va `seasonal/summer.csv` fayllarini tanlash uchun `seasonal/s*` dan foydalanishingiz mumkin"),
+    check_not(has_output('==> seasonal/winter.csv <=='), incorrect_msg = "`seasonal/winter.csv` faylining chiqishini kiritmang. `seasonal/spring.csv` va `seasonal/summer.csv` fayllarini tanlash uchun `seasonal/s*` dan foydalanishingiz mumkin")
 )
-Ex().success_msg("Wild wildcard work! This becomes even more important if your directory contains hundreds or thousands of files.")
+Ex().success_msg("Ajoyib wildcard ishlatdingiz! Bu katalogingizda yuzlab yoki minglab fayl bo‘lsa, yanada muhim ahamiyat kasb etadi.")
 ```
 
 ---
 
-## What other wildcards can I use?
+## Yana qanday maxsus belgilarni işlatsam böladi?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -423,19 +421,19 @@ key: f8feeacd8c
 xp: 50
 ```
 
-The shell has other wildcards as well,
-though they are less commonly used:
+Shellʼda boşqa maxsus belgilar ham bor,
+lekin ular kamroq işlatiladi:
 
-- `?` matches a single character, so `201?.txt` will match `2017.txt` or `2018.txt`, but not `2017-01.txt`.
-- `[...]` matches any one of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`, but not `2016.txt`.
-- `{...}` matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`, but not files whose names end with `.pdf`.
+- `?` bitta belgiga mos keladi, şuning uçun `201?.txt` ifodasi `2017.txt` yoki `2018.txt` fayliga mos keladi, ammo `2017-01.txt` fayliga mos kelmaydi.
+- `[...]` kvadrat qavs içidagi belgilardan istalgan bittasiga mos keladi, şuning uçun `201[78].txt` ifodasi `2017.txt` yoki `2018.txt` fayliga mos keladi, ammo `2016.txt` fayliga mos kelmaydi.
+- `{...}` figurali qavs içida vergul bilan ajratilgan andozalardan istalgan biriga mos keladi, şuning uçun `{*.txt, *.csv}` ifodasi nomi `.txt` yoki `.csv` bilan tugaydigan istalgan faylga mos keladi, ammo nomi `.pdf` bilan tugaydigan fayllarga mos kelmaydi.
 
 <hr/>
 
-Which expression would match `singh.pdf` and `johel.txt` but *not* `sandhu.pdf` or `sandhu.txt`?
+Qaysi ifoda `singh.pdf` va `johel.txt` fayllariga mos keladi, ammo `sandhu.pdf` yoki `sandhu.txt` fayllariga *mos kelmaydi*?
 
 `@hint`
-Match each expression against each filename in turn.
+Har bir ifodani har bir fayl nomi bilan navbatma-navbat soliştiring.
 
 `@possible_answers`
 - `[sj]*.{.pdf, .txt}`
@@ -444,14 +442,14 @@ Match each expression against each filename in turn.
 - [`{singh.pdf, j*.txt}`]
 
 `@feedback`
-- No: `.pdf` and `.txt` are not filenames.
-- No: this will match `sandhu.pdf`.
-- No: the expression in square brackets matches only one character, not entire words.
-- Correct!
+- Yöq: `.pdf` va `.txt` fayl nomlari emas.
+- Yöq: bu `sandhu.pdf` fayliga ham mos keladi.
+- Yöq: kvadrat qavs içidagi ifoda butun sözlarga emas, faqat bitta belgiga mos keladi.
+- Toğri!
 
 ---
 
-## How can I sort lines of text?
+## Matn satrlarini qanday saralaş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -459,26 +457,26 @@ key: f06d9e310e
 xp: 100
 ```
 
-As its name suggests,
-`sort` puts data in order.
-By default it does this in ascending alphabetical order,
-but the flags `-n` and `-r` can be used to sort numerically and reverse the order of its output,
-while `-b` tells it to ignore leading blanks
-and `-f` tells it to **f**old case (i.e., be case-insensitive).
-Pipelines often use `grep` to get rid of unwanted records
-and then `sort` to put the remaining records in order.
+Nomidan ham körinib turibdiki,
+`sort` maʼlumotlarni tartiblaydi.
+Standart holatda u maʼlumotlarni alifbo böyiça ösiş tartibida saralaydi,
+ammo `-n` va `-r` bayroqlari yordamida son böyiça saralaş va natija tartibini teskarilaş mumkin,
+`-b` esa satr boşidagi boş joylarni eʼtiborga olmaydi,
+`-f` esa katta-kiçik harflarni farqlamaydi.
+Quvurlarda köpinça keraksiz yozuvlarni çiqariş uçun `grep`,
+qolgan yozuvlarni tartiblaş uçun esa `sort` işlatiladi.
 
 `@instructions`
-Remember the combination of `cut` and `grep` to select all the tooth names from column 2 of `seasonal/summer.csv`?
+`seasonal/summer.csv` faylining 2-ustunidan barça tiş nomlarini ajratib oliş uçun `cut` va `grep` buyruqlari birgalikda qöllanilganini eslaysizmi?
 
 ```
 cut -d , -f 2 seasonal/summer.csv | grep -v Tooth
 ```
 
-Starting from this recipe, sort the names of the teeth in `seasonal/winter.csv` (not `summer.csv`) in descending alphabetical order. To do this, extend the pipeline with a `sort` step.
+Şu usuldan foydalanib, `seasonal/winter.csv` faylidagi (`summer.csv` emas) tiş nomlarini alifbo böyiça kamayiş tartibida saralang. Buning uçun quvurga `sort` bosqiçini qöşing.
 
 `@hint`
-Copy and paste the command in the instructions, change the filename, append a pipe, then call `sort` with the `-r` flag.
+Körsatmalardagi buyruqni nusxalab joylang, fayl nomini özgartiring, quvur belgisini qöşing, söng `sort` buyr uğini `-r` bayroği bilan çaqiring.
 
 `@pre_exercise_code`
 ```{python}
@@ -497,24 +495,24 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("cut", incorrect_msg = "Did you call `cut`?"),
-      has_code("-d", incorrect_msg = "Did you specify a field delimiter with `-d`?"),
-      has_code("seasonal/winter.csv", incorrect_msg = "Did you get data from the `seasonal/winter.csv` file?"),
-      has_code("|", incorrect_msg = "Did you pipe from `cut` to `grep` to `sort` using `|`?"),      
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("Tooth", incorrect_msg = "Did you search for `Tooth`?"),
-      has_code("sort", incorrect_msg = "Did you call `sort`?"),
-      has_code("-r", incorrect_msg = "Did you reverse the sort order with `-r`?")
+      has_code("cut", incorrect_msg = "`cut` buyrug‘ini chaqirdingizmi?"),
+      has_code("-d", incorrect_msg = "`-d` yordamida maydon ajratgichini ko‘rsatdingizmi?"),
+      has_code("seasonal/winter.csv", incorrect_msg = "`seasonal/winter.csv` faylidan ma’lumot oldingizmi?"),
+      has_code("|", incorrect_msg = "`cut` dan `grep` ga, so‘ng `sort` ga `|` yordamida uzatdingizmi?"),      
+      has_code("grep", incorrect_msg = "`grep` buyrug‘ini chaqirdingizmi?"),
+      has_code("-v", incorrect_msg = "`-v` yordamida moslikni teskarisiga o‘zgartirdingizmi?"),
+      has_code("Tooth", incorrect_msg = "`Tooth` so‘zini qidirdingizmi?"),
+      has_code("sort", incorrect_msg = "`sort` buyrug‘ini chaqirdingizmi?"),
+      has_code("-r", incorrect_msg = "`-r` yordamida saralash tartibini teskari qildingizmi?")
     )
   )
 )
-Ex().success_msg("Sorted! `sort` has many uses. For example, piping `sort -n` to `head` shows you the largest values.")
+Ex().success_msg("Saralandi! `sort` buyrug‘ining ko‘plab qo‘llanish usullari bor. Masalan, `sort -n` natijasini `head` ga uzatish eng katta qiymatlarni ko‘rsatadi.")
 ```
 
 ---
 
-## How can I remove duplicate lines?
+## Takroriy satrlarni qanday öçiriş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -522,11 +520,11 @@ key: ed77aed337
 xp: 100
 ```
 
-Another command that is often used with `sort` is `uniq`,
-whose job is to remove duplicated lines.
-More specifically,
-it removes *adjacent* duplicated lines.
-If a file contains:
+`sort` bilan köp işlatiladigan yana bir buyruq – `uniq`.
+U takroriy satrlarni öçiradi.
+Aniğroği,
+faqat *yonma-yon* kelgan takroriy satrlarni öçiradi.
+Agar faylda quyidagilar bölsa:
 
 ```
 2017-07-03
@@ -535,14 +533,14 @@ If a file contains:
 2017-08-03
 ```
 
-then `uniq` will produce:
+`uniq` quyidagilarni çiqaradi:
 
 ```
 2017-07-03
 2017-08-03
 ```
 
-but if it contains:
+Ammo faylda quyidagilar bölsa:
 
 ```
 2017-07-03
@@ -551,33 +549,33 @@ but if it contains:
 2017-08-03
 ```
 
-then `uniq` will print all four lines.
-The reason is that `uniq` is built to work with very large files.
-In order to remove non-adjacent lines from a file,
-it would have to keep the whole file in memory
-(or at least,
-all the unique lines seen so far).
-By only removing adjacent duplicates,
-it only has to keep the most recent unique line in memory.
+`uniq` törtta satrning hammasini çiqaradi.
+Sababi, `uniq` juda katta fayllar bilan işlaş uçun yaratilgan.
+Fayldagi yonma-yon kelmagan takroriy satrlarni öçiriş uçun
+u butun faylni xotirada saqlaşi kerak bölar edi
+(yoki heç bölmaganda,
+şu paytgaça uçragan barça noyob satrlarni).
+Faqat yonma-yon takrorlangan satrlarni öçirişda esa
+xotirada faqat oxirgi noyob satrni saqlaş kifoya.
 
 `@instructions`
-Write a pipeline to:
+Quyidagilarni bajaradigan buyruqlar zanjirini yozing:
 
-- get the second column from `seasonal/winter.csv`,
-- remove the word "Tooth" from the output so that only tooth names are displayed,
-- sort the output so that all occurrences of a particular tooth name are adjacent; and
-- display each tooth name once along with a count of how often it occurs.
+- `seasonal/winter.csv` faylidan ikkinçi ustunni oling,
+- natijadan "Tooth" sözini olib taşlang, şunda faqat tiş nomlari körinadi,
+- natijani saralang, şunda bir xil tiş nomlari yonma-yon joylaşadi; va
+- har bir tiş nomini neça marta uçraşi bilan birga bir martadan körsating.
 
-The start of your pipeline is the same as the previous exercise:
+Zanjirning boşlanişi oldingi maşqdagi bilan bir xil:
 
 ```
 cut -d , -f 2 seasonal/winter.csv | grep -v Tooth
 ```
 
-Extend it with a `sort` command, and use `uniq -c` to display unique lines with a count of how often each occurs rather than using `uniq` and `wc`.
+Unga `sort` buyrüğini qöşing va `uniq` hamda `wc` örniga `uniq -c` yordamida noyob satrlarni har biri neça marta uçraşi bilan birga körsating.
 
 `@hint`
-Copy and paste the command in the instructions, pipe to `sort` without flags, then pipe again to `uniq` with a `-c` flag.
+Körsatmadagi buyruqdan nusxa olib joylaştiring, natijani bayroqsiz `sort` buyrüğına, söng `-c` bayroği bilan `uniq` buyrüğına uzating.
 
 `@pre_exercise_code`
 ```{python}
@@ -597,19 +595,19 @@ Ex().multi(
         has_expr_output(),
         multi(
             has_code('cut\s+-d\s+,\s+-f\s+2\s+seasonal/winter.csv\s+\|\s+grep\s+-v\s+Tooth',
-                     incorrect_msg="You should start from this command: `cut -d , -f 2 seasonal/winter.csv | grep -v Tooth`. Now extend it!"),
-            has_code('\|\s+sort', incorrect_msg="Have you extended the command with `| sort`?"),
-            has_code('\|\s+uniq', incorrect_msg="Have you extended the command with `| uniq`?"),
-            has_code('-c', incorrect_msg="Have you included counts with `-c`?")
+                     incorrect_msg="Quyidagi buyruqdan boshlashingiz kerak: `cut -d , -f 2 seasonal/winter.csv | grep -v Tooth`. Endi uni kengaytiring!"),
+            has_code('\|\s+sort', incorrect_msg="Buyruqni `| sort` yordamida kengaytirdingizmi?"),
+            has_code('\|\s+uniq', incorrect_msg="Buyruqni `| uniq` yordamida kengaytirdingizmi?"),
+            has_code('-c', incorrect_msg="`-c` yordamida hisoblarni kiritdingizmi?")
         )
     )
 )
-Ex().success_msg("Great! After all of this work on a pipe, it would be nice if we could store the result, no?")
+Ex().success_msg("Ajoyib! Quvur bilan shuncha ish qilganimizdan so‘ng, natijani saqlab qo‘ysak yaxshi bo‘lardi, shunday emasmi?")
 ```
 
 ---
 
-## How can I save the output of a pipe?
+## Pipe çiqişini qanday saqlaş mumkin?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -617,38 +615,38 @@ key: 4115aa25b2
 xp: 50
 ```
 
-The shell lets us redirect the output of a sequence of piped commands:
+Shell pipe orqali ulangan buyruqlar ketma-ketligining çiqişini yönaltirişga imkon beradi:
 
 ```{shell}
 cut -d , -f 2 seasonal/*.csv | grep -v Tooth > teeth-only.txt
 ```
 
-However, `>` must appear at the end of the pipeline:
-if we try to use it in the middle, like this:
+Lekin `>` pipeline oxirida kelişi kerak:
+uni örtada işlatişga urinsak, masalan:
 
 ```{shell}
 cut -d , -f 2 seasonal/*.csv > teeth-only.txt | grep -v Tooth
 ```
 
-then all of the output from `cut` is written to `teeth-only.txt`,
-so there is nothing left for `grep`
-and it waits forever for some input.
+`cut` buyrüğining barça çiqişi `teeth-only.txt` fayliga yoziladi,
+şuning uçun `grep` buyrüğiga heç narsa qolmaydi
+va u kiriş maʼlumotini çeksiz kutadi.
 
 <hr>
 
-What happens if we put redirection at the front of a pipeline as in:
+Agar yönaltirişni quyidagidek pipeline boşiga qöysak, nima böladi?
 
 ```{shell}
 > result.txt head -n 3 seasonal/winter.csv
 ```
 
 `@possible_answers`
-- [The command's output is redirected to the file as usual.]
-- The shell reports it as an error.
-- The shell waits for input forever.
+- [Buyruq çiqişi odatdagidek faylga yönaltiriladi.]
+- Shell xato haqida xabar beradi.
+- Shell kiriş maʼlumotini çeksiz kutadi.
 
 `@hint`
-Try it out in the shell.
+Buni shellʼda sinab köring.
 
 `@pre_exercise_code`
 ```{python}
@@ -657,12 +655,12 @@ Try it out in the shell.
 
 `@sct`
 ```{python}
-Ex().has_chosen(1, ['Correct!', 'No; the shell can actually execute this.', 'No; the shell can actually execute this.'])
+Ex().has_chosen(1, ['To‘g‘ri!', 'Yo‘q; qobiq buni aslida bajara oladi.', 'Yo‘q; qobiq buni aslida bajara oladi.'])
 ```
 
 ---
 
-## How can I stop a running program?
+## Işlayotgan dasturni qanday töxtatiş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -670,27 +668,27 @@ key: d1694dbdcd
 xp: 100
 ```
 
-The commands and scripts that you have run so far have all executed quickly,
-but some tasks will take minutes, hours, or even days to complete.
-You may also mistakenly put redirection in the middle of a pipeline,
-causing it to hang up.
-If you decide that you don't want a program to keep running,
-you can type `Ctrl` + `C` to end it.
-This is often written `^C` in Unix documentation;
-note that the 'c' can be lower-case.
+Hozirgaça işlatgan buyruq va skriptlaringiz tez bajarildi,
+ammo ayrim vazifalar uçun daqiqalar, soatlar yoki hatto kunlar kerak böladi.
+Yönaltirişni xato qilib buyruqlar zanjirining örtasiga qöyib,
+uning osilib qolişiga ham sabab bölişingiz mumkin.
+Agar dastur işlaşda davom etişini istamasangiz,
+uni `Ctrl` + `C` tugmalari bilan töxtatişingiz mumkin.
+Unix hujjatlarida bu köpinça `^C` deb yoziladi;
+ʼeʼtibor bering, 'c' kiçik harf bölişi mumkin.
 
 `@instructions`
-Run the command:
+Buyruqni:
 
 ```{shell}
 head
 ```
 
-with no arguments (so that it waits for input that will never come)
-and then stop it by typing `Ctrl` + `C`.
+argumentlarsiz işga tuşiring (şunda u heç qaçon kelmaydigan kiriş maʼlumotini kutadi)
+söng uni `Ctrl` + `C` tugmalarini bosib töxtating.
 
 `@hint`
-Simply type head, hit Enter and exit the running program with `Ctrl` + `C`.
+Şunçaki head deb yozing, Enter tugmasini bosing va işlayotgan dasturni `Ctrl` + `C` bilan töxtating.
 
 `@pre_exercise_code`
 ```{python}
@@ -704,12 +702,12 @@ Simply type head, hit Enter and exit the running program with `Ctrl` + `C`.
 
 `@sct`
 ```{python}
-Ex().has_code(r'\s*head\s*', fixed=False, incorrect_msg="Have you used `head`?")
+Ex().has_code(r'\s*head\s*', fixed=False, incorrect_msg="`head` dan foydalandingizmi?")
 ```
 
 ---
 
-## Wrapping up
+## Yakunlaş
 
 ```yaml
 type: BulletConsoleExercise
@@ -717,8 +715,8 @@ key: 659d3caa48
 xp: 100
 ```
 
-To wrap up,
-you will build a pipeline to find out how many records are in the shortest of the seasonal data files.
+Yakunida siz
+eng qisqa mavsumiy maʼlumotlar faylida neçta yozuv borligini aniqlaş uçun buyruqlar zanjirini tuzasiz.
 
 `@pre_exercise_code`
 ```{python}
@@ -734,11 +732,11 @@ xp: 35
 ```
 
 `@instructions`
-Use `wc` with appropriate parameters to list the number of lines in all of the seasonal data files.
-(Use a wildcard for the filenames instead of typing them all in by hand.)
+Barça mavsumiy maʼlumotlar fayllaridagi satrlar sonini körsatiş uçun `wc` buyrüğini tegişli parametrlar bilan işlating.
+(Fayl nomlarini birma-bir yazmag angiz, joker belgidan foydalaning.)
 
 `@hint`
-Use `-l` to list only the lines and `*` to match filenames.
+Faqat satrlar sonini körsatiş uçun `-l`, fayl nomlarini moslaş uçun esa `*` belgisidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -753,13 +751,12 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count the number of lines with `-l`?"),
-      has_code("seasonal/\*", incorrect_msg = "Did you get data from all `seasonal/*` files?")
+      has_code("wc", incorrect_msg = "`wc` ni chaqirdingizmi?"),
+      has_code("-l", incorrect_msg = "`-l` yordamida qatorlar sonini sanadizmi?"),
+      has_code("seasonal/\*", incorrect_msg = "Barcha `seasonal/*` fayllaridan maʼlumot oldingizmi?")
     )
   )
 )
-
 ```
 
 ***
@@ -771,7 +768,7 @@ xp: 35
 ```
 
 `@instructions`
-Add another command to the previous one using a pipe to remove the line containing the word "total".
+"total" sözi bor satrni olib taşlaş uçun avvalgi buyruqqa pipe orqali yana bir buyruq qöşing.
 
 `@hint`
 
@@ -789,17 +786,16 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count the number of lines with `-l`?"),
-      has_code("seasonal/\*", incorrect_msg = "Did you get data from all `seasonal/*` files?"),
-      has_code("|", incorrect_msg = "Did you pipe from `wc` to `grep` using `|`?"),      
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("total", incorrect_msg = "Did you search for `total`?")
+      has_code("wc", incorrect_msg = "`wc` buyrug‘ini chaqirdingizmi?"),
+      has_code("-l", incorrect_msg = "`-l` yordamida satrlar sonini hisobladingizmi?"),
+      has_code("seasonal/\*", incorrect_msg = "Barcha `seasonal/*` fayllaridan ma’lumot oldingizmi?"),
+      has_code("|", incorrect_msg = "`|` yordamida `wc` buyrug‘idan `grep` buyrug‘iga yo‘naltirdingizmi?"),      
+      has_code("grep", incorrect_msg = "`grep` buyrug‘ini chaqirdingizmi?"),
+      has_code("-v", incorrect_msg = "`-v` yordamida moslikni teskari qildingizmi?"),
+      has_code("total", incorrect_msg = "`total` so‘zini qidirdingizmi?")
     )
   )
 )
-
 ```
 
 ***
@@ -811,11 +807,11 @@ xp: 30
 ```
 
 `@instructions`
-Add two more stages to the pipeline that use `sort -n` and `head -n 1` to find the file containing the fewest lines.
+Eng kam satrli faylni topiş uçun buyruqlar zanjiriga `sort -n` va `head -n 1` dan foydalanadigan yana ikki bosqiç qöşing.
 
 `@hint`
-- Use `sort`'s `-n` flag to sort numerically.
-- Use `head`'s `-n` flag to limit to keeping 1 line.
+- Son böyiça saralaş uçun `sort` buyrüğining `-n` bayroğidan foydalaning.
+- Faqat 1 ta satrni qoldiriş uçun `head` buyrüğining `-n` bayroğidan foydalaning.
 
 `@solution`
 ```{shell}
@@ -830,19 +826,19 @@ Ex().multi(
   check_correct(
     has_expr_output(strict=True),
     multi(
-      has_code("wc", incorrect_msg = "Did you call `wc`?"),
-      has_code("-l", incorrect_msg = "Did you count the number of lines with `-l`?"),
-      has_code("seasonal/\*", incorrect_msg = "Did you get data from all `seasonal/*` files?"),
-      has_code("|", incorrect_msg = "Did you pipe from `wc` to `grep` to `sort` to `head` using `|`?"),      
-      has_code("grep", incorrect_msg = "Did you call `grep`?"),
-      has_code("-v", incorrect_msg = "Did you invert the match with `-v`?"),
-      has_code("total", incorrect_msg = "Did you search for `total`?"),
-      has_code("sort", incorrect_msg = "Did you call `sort`?"),
-      has_code("-n", incorrect_msg = "Did you specify the number of lines to keep with `-n`?"),
-      has_code("1", incorrect_msg = "Did you specify 1 line to keep with `-n 1`?")
+      has_code("wc", incorrect_msg = "`wc` buyrug‘ini chaqirdingizmi?"),
+      has_code("-l", incorrect_msg = "`-l` yordamida qatorlar sonini sanadizmi?"),
+      has_code("seasonal/\*", incorrect_msg = "Barcha `seasonal/*` fayllaridan ma’lumot oldingizmi?"),
+      has_code("|", incorrect_msg = "`|` yordamida `wc` dan `grep` ga, so‘ng `sort` ga va `head` ga yo‘naltirdingizmi?"),      
+      has_code("grep", incorrect_msg = "`grep` buyrug‘ini chaqirdingizmi?"),
+      has_code("-v", incorrect_msg = "`-v` yordamida moslikni teskarisiga o‘zgartirdingizmi?"),
+      has_code("total", incorrect_msg = "`total` so‘zini qidirdingizmi?"),
+      has_code("sort", incorrect_msg = "`sort` buyrug‘ini chaqirdingizmi?"),
+      has_code("-n", incorrect_msg = "`-n` yordamida saqlanadigan qatorlar sonini ko‘rsatdingizmi?"),
+      has_code("1", incorrect_msg = "`-n 1` yordamida saqlash uchun 1 ta qatorni ko‘rsatdingizmi?")
     )
   )
 )
-Ex().success_msg("Great! It turns out `autumn.csv` is the file with the fewest lines. Rush over to chapter 4 to learn more about batch processing!")
+Ex().success_msg("Ajoyib! Ma’lum bo‘lishicha, `autumn.csv` eng kam qatorga ega fayl ekan. To‘plamli ishlov berish haqida ko‘proq bilish uchun 4-bobga o‘ting!")
 
 ```

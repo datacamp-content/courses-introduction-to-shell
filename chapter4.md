@@ -1,15 +1,15 @@
 ---
-title: Batch processing
+title: Toplu işlov beriş
 description: >-
-  Most shell commands will process many files at once. This chapter shows you
-  how to make your own pipelines do that. Along the way, you will see how the
-  shell uses variables to store information.
+  Shell buyruqlarining aksariyati bir vaqtda köp faylga işlov beradi. Bu bobda
+  öz konveyerlaringizda ham buni qanday bajarişni örganasiz. Şuningdek, shell
+  maʼlumotlarni saqlaş uçun özgaruvçilardan qanday foydalanishini körasiz.
 lessons:
   - nb_of_exercises: 10
-    title: How does the shell store information?
+    title: Shell maʼlumotlarni qanday saqlaydi?
 ---
 
-## How does the shell store information?
+## Shell maʼlumotlarni qanday saqlaydi?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -17,37 +17,37 @@ key: e4d5f4adea
 xp: 50
 ```
 
-Like other programs, the shell stores information in variables.
-Some of these,
-called **environment variables**,
-are available all the time.
-Environment variables' names are conventionally written in upper case,
-and a few of the more commonly-used ones are shown below.
+Boşqa dasturlar kabi shell ham maʼlumotlarni özgaruvçilarda saqlaydi.
+Ularning baʼzilari
+**muhit özgaruvçilari** deb ataladi va
+har doim mavjud böladi.
+Muhit özgaruvçilarining nomlari odatda katta harflarda yoziladi,
+quyida esa eng köp işlatiladigan ayrimlari körsatilgan.
 
-| Variable | Purpose                           | Value                 |
+| Özgaruvçi | Vazifasi                           | Qiymati               |
 |----------|-----------------------------------|-----------------------|
-| `HOME`   | User's home directory             | `/home/repl`          |
-| `PWD `   | Present working directory         | Same as `pwd` command |
-| `SHELL`  | Which shell program is being used | `/bin/bash`           |
-| `USER`   | User's ID                         | `repl`                |
+| `HOME`   | Foydalanuvçinin uy katalogi        | `/home/repl`          |
+| `PWD `   | Joriy işçi katalog                 | `pwd` buyruği bilan bir xil |
+| `SHELL`  | Qaysi shell dasturi işlatilayotgani | `/bin/bash`           |
+| `USER`   | Foydalanuvçi IDʼsi                 | `repl`                |
 
-To get a complete list (which is quite long),
-you can type `set` in the shell.
+Töliq röyxatni körmek uçun (u ança uzun)
+shellʼda `set` deb yozing.
 
 <hr>
 
-Use `set` and `grep` with a pipe to display the value of `HISTFILESIZE`,
-which determines how many old commands are stored in your command history.
-What is its value?
+Buyruqlar tarixida neçta eski buyruq saqlanişini belgilovçi `HISTFILESIZE` qiymatini körsatiş uçun
+`set` va `grep` buyruqlarini pipe orqali birlaştiring.
+Uning qiymati qança?
 
 `@possible_answers`
 - 10
 - 500
 - [2000]
-- The variable is not there.
+- Bu özgaruvçi mövcud emas.
 
 `@hint`
-Use `set | grep HISTFILESIZE` to get the line you need.
+Kerakli qatorni oliş uçun `set | grep HISTFILESIZE` dan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -56,16 +56,16 @@ Use `set | grep HISTFILESIZE` to get the line you need.
 
 `@sct`
 ```{python}
-err1 = "No: the shell records more history than that."
-err2 = "No: the shell records more history than that."
-correct3 = "Correct: the shell saves 2000 old commands by default on this system."
-err4 = "No: the variable `HISTFILESIZE` is there."
+err1 = "Yo‘q: qobiq bundan ko‘proq buyruqlar tarixini saqlaydi."
+err2 = "Yo‘q: qobiq bundan ko‘proq buyruqlar tarixini saqlaydi."
+correct3 = "To‘g‘ri: bu tizimda qobiq sukut bo‘yicha oldingi 2000 ta buyruqni saqlaydi."
+err4 = "Yo‘q: `HISTFILESIZE` o‘zgaruvchisi mavjud."
 Ex().has_chosen(3, [err1, err2, correct3, err4])
 ```
 
 ---
 
-## How can I print a variable's value?
+## Özgaruvçi qiymatini qanday çap etaman?
 
 ```yaml
 type: ConsoleExercise
@@ -73,50 +73,50 @@ key: afae0f33a7
 xp: 100
 ```
 
-A simpler way to find a variable's value is to use a command called `echo`, which prints its arguments. Typing
+Özgaruvçi qiymatini aniqlaşning osonroq yöli – argumentlarini çap etuvçi `echo` buyruğidan foydalan iş. Quyidagini kiritsangiz:
 
 ```{shell}
 echo hello DataCamp!
 ```
 
-prints
+quyidagi natija çap etiladi:
 
 ```
 hello DataCamp!
 ```
 
-If you try to use it to print a variable's value like this:
+Agar özgaruvçi qiymatini çap etiş uçun quyidagini kiritsangiz:
 
 ```{shell}
 echo USER
 ```
 
-it will print the variable's name, `USER`.
+özgaruvçinin nomi, yaʼni `USER` çap etiladi.
 
-To get the variable's value, you must put a dollar sign `$` in front of it. Typing 
+Özgaruvçi qiymatini oliş uçun uning oldiga `$` dollar belgisini qöyiş kerak. Quyidagini kiritsangiz:
 
 ```{shell}
 echo $USER
 ```
 
-prints
+quyidagi natija çap etiladi:
 
 ```
 repl
 ```
 
-This is true everywhere:
-to get the value of a variable called `X`,
-you must write `$X`.
-(This is so that the shell can tell whether you mean "a file named X"
-or "the value of a variable named X".)
+Bu qoida hamma joyda amal qiladi:
+`X` nomli özgaruvçinin qiymatini oliş uçun
+`$X` deb yoziş kerak.
+(Bu shell "X nomli fayl" nazarda tutilyaptimi
+yoki "X nomli özgaruvçinin qiymati" nazarda tutilyaptimi, farqlaşi uçun kerak.)
 
 `@instructions`
-The variable `OSTYPE` holds the name of the kind of operating system you are using.
-Display its value using `echo`.
+`OSTYPE` özgaruvçisida siz foydalanayotgan operatsion tizim turining nomi saqlanadi.
+Uning qiymatini `echo` yordamida körsating.
 
 `@hint`
-Call `echo` with the variable `OSTYPE` prepended by `$`.
+`OSTYPE` özgaruvçisidan oldin `$` belgisini qöyib, `echo` buyruğini çaqiring.
 
 `@pre_exercise_code`
 ```{python}
@@ -135,18 +135,18 @@ Ex().multi(
     check_correct(
         has_expr_output(strict = True),
         multi(
-            has_code('echo', incorrect_msg="Did you call `echo`?"),
-            has_code('OSTYPE', incorrect_msg="Did you print the `OSTYPE` environment variable?"),
-            has_code(r'\$OSTYPE', incorrect_msg="Make sure to prepend `OSTYPE` by a `$`.")
+            has_code('echo', incorrect_msg="`echo` buyrug‘idan foydalandingizmi?"),
+            has_code('OSTYPE', incorrect_msg="`OSTYPE` muhit o‘zgaruvchisini chop etdingizmi?"),
+            has_code(r'\$OSTYPE', incorrect_msg="`OSTYPE` oldiga `$` belgisini qo‘yganingizga ishonch hosil qiling.")
         )
     )
 )
-Ex().success_msg("Excellent echoing of environment variables! You're off to a good start. Let's carry on!")
+Ex().success_msg("Muhit o‘zgaruvchilarini a’lo darajada chop etdingiz! Juda yaxshi boshladingiz. Davom etamiz!")
 ```
 
 ---
 
-## How else does the shell store information?
+## Shell maʼlumotni yana qanday saqlaydi?
 
 ```yaml
 type: BulletConsoleExercise
@@ -154,19 +154,18 @@ key: e925da48e4
 xp: 100
 ```
 
-The other kind of variable is called a **shell variable**,
-which is like a local variable in a programming language.
+Özgaruvçinin yana bir turi **shell özgaruvçisi** deb ataladi.
+U dasturlaş tilidagi mahalliy özgaruvçiga öxşaydi.
 
-To create a shell variable,
-you simply assign a value to a name:
+Shell özgaruvçisini yaratiş uçun
+tözgaruvçi nomiga qiymat beriş kifoya:
 
 ```{shell}
 training=seasonal/summer.csv
 ```
 
-*without* any spaces before or after the `=` sign.
-Once you have done this,
-you can check the variable's value with:
+Bunda `=` belgisidan oldin ham, keyin ham böş joy *qoldirmang*.
+Şundan söng özgaruvçi qiymatini quyidagiça tekşirishingiz mumkin:
 
 ```{shell}
 echo $training
@@ -189,10 +188,10 @@ xp: 50
 ```
 
 `@instructions`
-Define a variable called `testing` with the value `seasonal/winter.csv`.
+`testing` nomli özgaruvçi yarating va unga `seasonal/winter.csv` qiymatini bering.
 
 `@hint`
-There should *not* be spaces between the variable's name and its value.
+Özgaruvçi nomi va qiymati orasida böş joy *bölmasligi* kerak.
 
 `@solution`
 ```{shell}
@@ -214,9 +213,9 @@ testing=seasonal/winter.csv
 Ex().multi(
     has_cwd('/home/repl'),
     multi(
-        has_code('testing', incorrect_msg='Did you define a shell variable named `testing`?'),
-        has_code('testing=', incorrect_msg='Did you write `=` directly after testing, with no spaces?'),
-        has_code('=seasonal/winter\.csv', incorrect_msg='Did you set the value of `testing` to `seasonal/winter.csv`?')
+        has_code('testing', incorrect_msg='`testing` nomli shell o‘zgaruvchisini aniqladingizmi?'),
+        has_code('testing=', incorrect_msg='`testing` dan keyin bo‘sh joy qoldirmasdan, bevosita `=` belgisini yozdingizmi?'),
+        has_code('=seasonal/winter\.csv', incorrect_msg='`testing` qiymatini `seasonal/winter.csv` qilib belgiladingizmi?')
     )
 )
 
@@ -231,12 +230,12 @@ xp: 50
 ```
 
 `@instructions`
-Use `head -n 1 SOMETHING` to get the first line from `seasonal/winter.csv`
-using the value of the variable `testing` instead of the name of the file.
+`seasonal/winter.csv` faylining birinçi qatorini oliş uçun `head -n 1 SOMETHING` buyruğidan foydalaning.
+Fayl nomi örniga `testing` özgaruvçisining qiymatini işlating.
 
 `@hint`
-Remember to use `$testing` rather than just `testing`
-(the `$` is needed to get the value of the variable).
+Faqat `testing` emas, balki `$testing` işlatişni unutmang
+(özgaruvçi qiymatini oliş uçun `$` kerak).
 
 `@solution`
 ```{shell}
@@ -251,23 +250,22 @@ head -n 1 $testing
 ```{python}
 Ex().multi(
     has_cwd('/home/repl'),
-    has_code(r'\$testing', incorrect_msg="Did you reference the shell variable using `$testing`?"),
+    has_code(r'\$testing', incorrect_msg="Qobiq o‘zgaruvchisi `$testing`dan foydalanishni ko‘rsatdingizmi?"),
     check_correct(
         has_output('^Date,Tooth\s*$'),
         multi(
-            has_code('head', incorrect_msg="Did you call `head`?"),
-            has_code('-n', incorrect_msg="Did you limit the number of lines with `-n`?"),
-            has_code(r'-n\s+1', incorrect_msg="Did you elect to keep 1 line with `-n 1`?")     
+            has_code('head', incorrect_msg="`head` buyrug‘ini chaqirdingizmi?"),
+            has_code('-n', incorrect_msg="Qatorlar sonini `-n` yordamida chekladingizmi?"),
+            has_code(r'-n\s+1', incorrect_msg="`-n 1` yordamida 1 ta qatorni qoldirishni tanladingizmi?")     
         )
     )
 )
-Ex().success_msg("Stellar! Let's see how you can repeat commands easily.")
-
+Ex().success_msg("Ajoyib! Endi buyruqlarni qanday oson takrorlash mumkinligini ko‘rib chiqamiz.")
 ```
 
 ---
 
-## How can I repeat a command many times?
+## Buyruqni qanday qilib köp marta takrorlaş mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -275,15 +273,15 @@ key: 920d1887e3
 xp: 100
 ```
 
-Shell variables are also used in **loops**,
-which repeat commands many times.
-If we run this command:
+Shell özgaruvçilari buyruqlarni köp marta takrorlaydigan
+**sikllarda** ham işlatiladi.
+Agar quyidagi buyruqni bajarsak:
 
 ```{shell}
 for filetype in gif jpg png; do echo $filetype; done
 ```
 
-it produces:
+quyidagi natijani olamiz:
 
 ```
 gif
@@ -291,21 +289,21 @@ jpg
 png
 ```
 
-Notice these things about the loop:
+Siklning quyidagi jihatlariga eʼtibor bering:
 
-1. The structure is `for` ...variable... `in` ...list... `; do` ...body... `; done`
-2. The list of things the loop is to process (in our case, the words `gif`, `jpg`, and `png`).
-3. The variable that keeps track of which thing the loop is currently processing (in our case, `filetype`).
-4. The body of the loop that does the processing (in our case, `echo $filetype`).
+1. Tuzilma: `for` ...özgaruvçi... `in` ...röyxat... `; do` ...sikl tanasi... `; done`
+2. Siklda işlov beriladigan elementlar röyxati (bizning misolimizda `gif`, `jpg` va `png` sözlari).
+3. Sikl ayni paytda qaysi elementga işlov berayotganini saqlovçi özgaruvçi (bizning misolimizda `filetype`).
+4. İşlov berişni bajaradigan sikl tanasi (bizning misolimizda `echo $filetype`).
 
-Notice that the body uses `$filetype` to get the variable's value instead of just `filetype`,
-just like it does with any other shell variable.
-Also notice where the semi-colons go:
-the first one comes between the list and the keyword `do`,
-and the second comes between the body and the keyword `done`.
+Eʼtibor bering, sikl tanasida özgaruvçi qiymatini oliş uçun `filetype` emas, `$filetype` işlatiladi,
+bu boşqa shell özgaruvçilarida ham şunday.
+Nuqtali vergullar qayerga qöyilganiga ham eʼtibor bering:
+birinçisi röyxat bilan `do` kalit sözi orasiga,
+ikkinçisi esa sikl tanasi bilan `done` kalit sözi orasiga qöyiladi.
 
 `@instructions`
-Modify the loop so that it prints:
+Siklni quyidagilarni çiqaradigan qilib özgartiring:
 
 ```
 docx
@@ -313,10 +311,10 @@ odt
 pdf
 ```
 
-Please use `filetype` as the name of the loop variable.
+Sikl özgaruvçisining nomi sifatida `filetype` dan foydalaning.
 
 `@hint`
-Use the code structure in the introductory text, swapping the image file types for document file types.
+Kiriş matnidagi kod tuzilmasidan foydalaning, rasm fayli turlarini hujjat fayli turlariga almashtiring.
 
 `@pre_exercise_code`
 ```{python}
@@ -335,25 +333,25 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code('for', incorrect_msg='Did you call `for`?'),
-      has_code('filetype', incorrect_msg='Did you use `filetype` as the loop variable?'),
-      has_code('in', incorrect_msg='Did you use `in` before the list of file types?'),
-      has_code('docx odt pdf', incorrect_msg='Did you loop over `docx`, `odt` and `pdf` in that order?'),
-      has_code(r'pdf\s*;', incorrect_msg='Did you put a semi-colon after the last loop element?'),
-      has_code(r';\s*do', incorrect_msg='Did you use `do` after the first semi-colon?'),
-      has_code('echo', incorrect_msg='Did you call `echo`?'),
-      has_code(r'\$filetype', incorrect_msg='Did you echo `$filetype`?'),
-      has_code(r'filetype\s*;', incorrect_msg='Did you put a semi-colon after the loop body?'),
-      has_code('; done', incorrect_msg='Did you finish with `done`?')
+      has_code('for', incorrect_msg='`for` deb yozdingizmi?'),
+      has_code('filetype', incorrect_msg='Sikl o‘zgaruvchisi sifatida `filetype`dan foydalandingizmi?'),
+      has_code('in', incorrect_msg='Fayl turlari ro‘yxatidan oldin `in`dan foydalandingizmi?'),
+      has_code('docx odt pdf', incorrect_msg='`docx`, `odt` va `pdf` bo‘ylab aynan shu tartibda sikl bajardingizmi?'),
+      has_code(r'pdf\s*;', incorrect_msg='Siklning oxirgi elementidan keyin nuqtali vergul qo‘ydingizmi?'),
+      has_code(r';\s*do', incorrect_msg='Birinchi nuqtali verguldan keyin `do`dan foydalandingizmi?'),
+      has_code('echo', incorrect_msg='`echo` buyrug‘ini bajardingizmi?'),
+      has_code(r'\$filetype', incorrect_msg='`$filetype`ni chiqarib berdingizmi?'),
+      has_code(r'filetype\s*;', incorrect_msg='Sikl tanasidan keyin nuqtali vergul qo‘ydingizmi?'),
+      has_code('; done', incorrect_msg='`done` bilan yakunladingizmi?')
     )
   )
 )
-Ex().success_msg("First-rate for looping! Loops are brilliant if you want to do the same thing hundreds or thousands of times.")
+Ex().success_msg("Sikl yozishda zo‘r ish! Bir xil ishni yuzlab yoki minglab marta bajarish kerak bo‘lsa, sikllar juda qo‘l keladi.")
 ```
 
 ---
 
-## How can I repeat a command once for each file?
+## Buyruqni har bir fayl uchun qanday takrorlash mumkin?
 
 ```yaml
 type: ConsoleExercise
@@ -361,15 +359,15 @@ key: 8468b70a71
 xp: 100
 ```
 
-You can always type in the names of the files you want to process when writing the loop,
-but it's usually better to use wildcards.
-Try running this loop in the console:
+Sikl yozishda ishlov bermoqchi bo'lgan fayllar nomlarini kiritishingiz mumkin,
+ammo odatda niqob belgilaridan foydalanish yaxshiroq.
+Konsolda ushbu siklni ishga tushirib ko'ring:
 
 ```{shell}
 for filename in seasonal/*.csv; do echo $filename; done
 ```
 
-It prints:
+U quyidagilarni chiqaradi:
 
 ```
 seasonal/autumn.csv
@@ -378,14 +376,14 @@ seasonal/summer.csv
 seasonal/winter.csv
 ```
 
-because the shell expands `seasonal/*.csv` to be a list of four filenames
-before it runs the loop.
+Chunki shell siklni bajarishdan oldin `seasonal/*.csv` ifodasini
+shu to'rtta fayl nomi ro'yxatiga kengaytiradi.
 
 `@instructions`
-Modify the wildcard expression to `people/*`
-so that the loop prints the names of the files in the `people` directory
-regardless of what suffix they do or don't have.
-Please use `filename` as the name of your loop variable.
+Niqob ifodasini `people/*` ga o'zgartiring.
+Shunda sikl `people` katalogidagi fayllar nomlarini,
+ularda qanday suffiks borligi yoki yo'qligidan qatʼi nazar, chiqaradi.
+Sikl o'zgaruvchisi nomi sifatida `filename` dan foydalaning.
 
 `@hint`
 
@@ -407,25 +405,25 @@ Ex().multi(
   check_correct(
     has_expr_output(),
     multi(
-      has_code('for', incorrect_msg='Did you call `for`?'),
-      has_code('filename', incorrect_msg='Did you use `filename` as the loop variable?'),
-      has_code('in', incorrect_msg='Did you use `in` before the list of file types?'),
-      has_code('people/\*', incorrect_msg='Did you specify a list of files with `people/*`?'),
-      has_code(r'people/\*\s*;', incorrect_msg='Did you put a semi-colon after the list of files?'),
-      has_code(r';\s*do', incorrect_msg='Did you use `do` after the first semi-colon?'),
-      has_code('echo', incorrect_msg='Did you call `echo`?'),
-      has_code(r'\$filename', incorrect_msg='Did you echo `$filename`?'),
-      has_code(r'filename\s*;', incorrect_msg='Did you put a semi-colon after the loop body?'),
-      has_code('; done', incorrect_msg='Did you finish with `done`?')
+      has_code('for', incorrect_msg='`for` ni chaqirdingizmi?'),
+      has_code('filename', incorrect_msg='Sikl o‘zgaruvchisi sifatida `filename` dan foydalandingizmi?'),
+      has_code('in', incorrect_msg='Fayl turlari ro‘yxatidan oldin `in` dan foydalandingizmi?'),
+      has_code('people/\*', incorrect_msg='`people/*` bilan fayllar ro‘yxatini ko‘rsatdingizmi?'),
+      has_code(r'people/\*\s*;', incorrect_msg='Fayllar ro‘yxatidan keyin nuqtali vergul qo‘ydingizmi?'),
+      has_code(r';\s*do', incorrect_msg='Birinchi nuqtali verguldan keyin `do` dan foydalandingizmi?'),
+      has_code('echo', incorrect_msg='`echo` ni chaqirdingizmi?'),
+      has_code(r'\$filename', incorrect_msg='`$filename` ni chiqardingizmi?'),
+      has_code(r'filename\s*;', incorrect_msg='Sikl tanasidan keyin nuqtali vergul qo‘ydingizmi?'),
+      has_code('; done', incorrect_msg='`done` bilan yakunladingizmi?')
     )
   )
 )
-Ex().success_msg("Loopy looping! Wildcards and loops make a powerful combination.")
+Ex().success_msg("Sikl ichidagi sikl! Jokersimvollar va sikllar kuchli uyg‘unlikni hosil qiladi.")
 ```
 
 ---
 
-## How can I record the names of a set of files?
+## Bir neçta fayl nomini qanday saqlaşim mumkin?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -433,26 +431,26 @@ key: 153ca10317
 xp: 50
 ```
 
-People often set a variable using a wildcard expression to record a list of filenames.
-For example,
-if you define `datasets` like this:
+Fayl nomlari röyxatini saqlaş uçun köpinça özgaruvçiga şablon belgili ifoda qiymat sifatida beriladi.
+Masalan,
+`datasets` özgaruvçisini quyidagiça belgilasangiz:
 
 ```{shell}
 datasets=seasonal/*.csv
 ```
 
-you can display the files' names later using:
+keyinçalik fayl nomlarini quyidagi buyruq bilan körsatişingiz mumkin:
 
 ```{shell}
 for filename in $datasets; do echo $filename; done
 ```
 
-This saves typing and makes errors less likely.
+Bu kamroq matn terişga va xatolarni kamaytirişga yordam beradi.
 
 <hr>
 
-If you run these two commands in your home directory,
-how many lines of output will they print?
+Agar bu ikki buyruqni boş katalogingizda bajarsangiz,
+çiqişda neçta satr körinadi?
 
 ```{shell}
 files=seasonal/*.csv
@@ -460,12 +458,12 @@ for f in $files; do echo $f; done
 ```
 
 `@possible_answers`
-- None: since `files` is defined on a separate line, it has no value in the second line.
-- One: the word "files".
-- Four: the names of all four seasonal data files.
+- Heç qaysi: `files` alohida satrda belgilangani uçun ikkinçi satrda qiymatga ega bölmaydi.
+- Bitta: "files" sözi.
+- Törtta: törttala mavsumiy maʼlumot faylining nomi.
 
 `@hint`
-Remember that `X` on its own is just "X", while `$X` is the value of the variable `X`.
+Esda tuting: `X` ning özi şunçaki "X", `$X` esa `X` özgaruvçisining qiymati.
 
 `@pre_exercise_code`
 ```{python}
@@ -474,15 +472,15 @@ Remember that `X` on its own is just "X", while `$X` is the value of the variabl
 
 `@sct`
 ```{python}
-err1 = "No: you do not have to define a variable on the same line you use it."
-err2 = "No: this example defines and uses the variable `files` in the same shell."
-correct3 = "Correct. The command is equivalent to `for f in seasonal/*.csv; do echo $f; done`."
+err1 = "Yo‘q: o‘zgaruvchini ishlatadigan qatorning o‘zida aniqlashingiz shart emas."
+err2 = "Yo‘q: bu misolda `files` o‘zgaruvchisi ayni bir qobiqda aniqlanadi va ishlatiladi."
+correct3 = "To‘g‘ri. Buyruq `for f in seasonal/*.csv; do echo $f; done` buyrug‘iga teng."
 Ex().has_chosen(3, [err1, err2, correct3])
 ```
 
 ---
 
-## A variable's name versus its value
+## Özgaruvçinin nomi va qiymati
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -490,56 +488,56 @@ key: 4fcfb63c4f
 xp: 50
 ```
 
-A common mistake is to forget to use `$` before the name of a variable.
-When you do this,
-the shell uses the name you have typed
-rather than the value of that variable.
+Köp uçraydigan xatolardan biri – özgaruvçi nomidan oldin `$` belgisini qöyişni unutib qoldiriş.
+Bunday holda
+shell özgaruvçinin qiymati örniga
+siz kiritgan nomni işlatadi.
 
-A more common mistake for experienced users is to mis-type the variable's name.
-For example,
-if you define `datasets` like this:
+Tajribali foydalanuvçilar esa köproq özgaruvçi nomini xato terişadi.
+Masalan,
+`datasets` özgaruvçisini quyidagiça belgilasangiz:
 
 ```{shell}
 datasets=seasonal/*.csv
 ```
 
-and then type:
+söng quyidagini kiritsangiz:
 
 ```{shell}
 echo $datsets
 ```
 
-the shell doesn't print anything,
-because `datsets` (without the second "a") isn't defined.
+shell heç narsa chiqarmaydi,
+çunki `datsets` (ikkinçi "a" harfisiz) belgilanmagan.
 
 <hr>
 
-If you were to run these two commands in your home directory,
-what output would be printed?
+Agar bu ikki buyruqni uy katalogingizda bajarsangiz,
+qanday natija chiqadi?
 
 ```{shell}
 files=seasonal/*.csv
 for f in files; do echo $f; done
 ```
 
-(Read the first part of the loop carefully before answering.)
+(Javob berişdan oldin siklning birinçi qismini diqqat bilan öqing.)
 
 `@hint`
-Remember that `X` on its own is just "X", while `$X` is the value of the variable `X`.
+Esda tuting: `X` öz holiça "X" sözidir, `$X` esa `X` özgaruvçisining qiymatidir.
 
 `@possible_answers`
-- [One line: the word "files".]
-- Four lines: the names of all four seasonal data files.
-- Four blank lines: the variable `f` isn't assigned a value.
+- [Bitta qator: "files" sözi.]
+- Törtta qator: seasonal katalogidagi törtta maʼlumot faylining nomi.
+- Törtta boş qator: `f` özgaruvçisiga qiymat berilmagan.
 
 `@feedback`
-- Correct: the loop uses `files` instead of `$files`, so the list consists of the word "files".
-- No: the loop uses `files` instead of `$files`, so the list consists of the word "files" rather than the expansion of `files`.
-- No: the variable `f` is defined automatically by the `for` loop.
+- Töğri: siklda `$files` örniga `files` işlatilgan, şuning uçun röyxat "files" sözidan iborat.
+- Yöq: siklda `$files` örniga `files` işlatilgan, şuning uçun röyxat `files` kengaytmasidan emas, "files" sözidan iborat.
+- Yöq: `f` özgaruvçisi `for` sikli tomonidan avtomatik belgilanadi.
 
 ---
 
-## How can I run many commands in a single loop?
+## Bitta siklda bir neçta buyruqni qanday işga tuşiraman?
 
 ```yaml
 type: ConsoleExercise
@@ -547,28 +545,28 @@ key: 39b5dcf81a
 xp: 100
 ```
 
-Printing filenames is useful for debugging,
-but the real purpose of loops is to do things with multiple files.
-This loop prints the second line of each data file:
+Fayl nomlarini çap etiş xatolarni tuzatişda foydali,
+ammo sikllarning asl maqsadi bir neçta fayl ustida işlaşdir.
+Bu sikl har bir maʼlumot faylining ikkinçi qatorini çap etadi:
 
 ```{shell}
 for file in seasonal/*.csv; do head -n 2 $file | tail -n 1; done
 ```
 
-It has the same structure as the other loops you have already seen:
-all that's different is that its body is a pipeline of two commands instead of a single command.
+U siz avval körgan sikllar bilan bir xil tuzilişga ega:
+yagona farqi – uning tanasi bitta buyruq örniga ikkita buyruqdan iborat konveyerdir.
 
 `@instructions`
-Write a loop that prints the last entry from July 2017 (`2017-07`) in every seasonal file. It should produce a similar output to:
+Har bir mavsumiy fayldan 2017-yil iyul oyiga (`2017-07`) oid oxirgi yozuvni çap etadigan sikl yozing. Natija quyidagiga öxşaş bölişi kerak:
 
 ```{shell}
 grep 2017-07 seasonal/winter.csv | tail -n 1
 ```
 
-but for **_each_** seasonal file separately. Please use `file` as the name of the loop variable, and remember to loop through the list of files `seasonal/*.csv` (_instead of 'seasonal/winter.csv' as in the example_).
+lekin **_har bir_** mavsumiy fayl uçun alohida bölsin. Sikl özgaruvçisi nomi sifatida `file` dan foydalaning va `seasonal/*.csv` fayllar röyxatini siklda işlaşni unutmang (_misoldagi 'seasonal/winter.csv' örniga_).
 
 `@hint`
-The loop body is the grep command shown in the instructions, with `seasonal/winter.csv` replaced by `$file`.
+Sikl tanasi körsatmalarda berilgan grep buyrğidir, faqat `seasonal/winter.csv` örniga `$file` qöyiladi.
 
 `@pre_exercise_code`
 ```{python}
@@ -585,31 +583,31 @@ for file in seasonal/*.csv; do grep 2017-07 $file | tail -n 1; done
 Ex().multi(
   has_cwd('/home/repl'),
   # Enforce use of for loop, so students can't just use grep -h 2017-07 seasonal/*.csv
-  has_code('for', incorrect_msg='Did you call `for`?'),
+  has_code('for', incorrect_msg='`for` dan foydalandingizmi?'),
   check_correct(
     has_expr_output(),
     multi(
-      has_code('file', incorrect_msg='Did you use `file` as the loop variable?'),
-      has_code('in', incorrect_msg='Did you use `in` before the list of files?'),
-      has_code('seasonal/\*', incorrect_msg='Did you specify a list of files with `seasonal/*`?'),
-      has_code(r'seasonal\/\*\.csv\s*;', incorrect_msg='Did you put a semi-colon after the list of files?'),
-      has_code(r';\s*do', incorrect_msg='Did you use `do` after the first semi-colon?'),
-      has_code('grep', incorrect_msg='Did you call `grep`?'),
-      has_code('2017-07', incorrect_msg='Did you match on `2017-07`?'),
-      has_code(r'\$file', incorrect_msg='Did you use `$file` as the name of the loop variable?'),
-      has_code(r'file\s*|', incorrect_msg='Did you use a pipe to connect your second command?'),
-      has_code(r'tail\s*-n\s*1', incorrect_msg='Did you use `tail -n 1` to print the last entry of each search in your second command?'),
-      has_code('; done', incorrect_msg='Did you finish with `done`?')
+      has_code('file', incorrect_msg='Sikl o‘zgaruvchisi sifatida `file` dan foydalandingizmi?'),
+      has_code('in', incorrect_msg='Fayllar ro‘yxatidan oldin `in` dan foydalandingizmi?'),
+      has_code('seasonal/\*', incorrect_msg='`seasonal/*` bilan fayllar ro‘yxatini ko‘rsatdingizmi?'),
+      has_code(r'seasonal\/\*\.csv\s*;', incorrect_msg='Fayllar ro‘yxatidan keyin nuqtali vergul qo‘ydingizmi?'),
+      has_code(r';\s*do', incorrect_msg='Birinchi nuqtali verguldan keyin `do` dan foydalandingizmi?'),
+      has_code('grep', incorrect_msg='`grep` ni chaqirdingizmi?'),
+      has_code('2017-07', incorrect_msg='`2017-07` ni qidirdingizmi?'),
+      has_code(r'\$file', incorrect_msg='Sikl o‘zgaruvchisining nomi sifatida `$file` dan foydalandingizmi?'),
+      has_code(r'file\s*|', incorrect_msg='Ikkinchi buyruqni ulash uchun quvurdan foydalandingizmi?'),
+      has_code(r'tail\s*-n\s*1', incorrect_msg='Ikkinchi buyruqda har bir qidiruvning oxirgi yozuvini chiqarish uchun `tail -n 1` dan foydalandingizmi?'),
+      has_code('; done', incorrect_msg='Buyruqni `done` bilan yakunladingizmi?')
     )
   )
 )
 
-Ex().success_msg("Loopy looping! Wildcards and loops make a powerful combination.")
+Ex().success_msg("Ajoyib sikl! Joker belgilar va sikllar kuchli uyg‘unlik hosil qiladi.")
 ```
 
 ---
 
-## Why shouldn't I use spaces in filenames?
+## Nega fayl nomlarida böş joy işlatmaslik kerak?
 
 ```yaml
 type: PureMultipleChoiceExercise
@@ -617,24 +615,24 @@ key: b974b7f45a
 xp: 50
 ```
 
-It's easy and sensible to give files multi-word names like `July 2017.csv`
-when you are using a graphical file explorer.
-However,
-this causes problems when you are working in the shell.
-For example,
-suppose you wanted to rename `July 2017.csv` to be `2017 July data.csv`.
-You cannot type:
+Grafik fayl menejeridan foydalanganda fayllarga `July 2017.csv` kabi
+bir neça sözli nom beriş oson va qulay.
+Ammo
+shell bilan işlaganda bu muammo tuğdiradi.
+Masalan,
+`July 2017.csv` faylini `2017 July data.csv` deb qayta nomlamoqçisiz.
+Quyidagini kirita olmaysiz:
 
 ```{shell}
 mv July 2017.csv 2017 July data.csv
 ```
 
-because it looks to the shell as though you are trying to move
-four files called `July`, `2017.csv`, `2017`, and `July` (again)
-into a directory called `data.csv`.
-Instead,
-you have to quote the files' names
-so that the shell treats each one as a single parameter:
+Çunki shell buni `July`, `2017.csv`, `2017` va `July` (yana bir bor)
+deb nomlangan törtta faylni `data.csv` nomli katalogga köçirişga
+uriniş deb tuşunadi.
+Buning örniga,
+shell har bir fayl nomini bitta parametr sifatida qabul qilişi uçun
+ularni tirnoq içiga olişingiz kerak:
 
 ```{shell}
 mv 'July 2017.csv' '2017 July data.csv'
@@ -642,34 +640,34 @@ mv 'July 2017.csv' '2017 July data.csv'
 
 <hr>
 
-If you have two files called `current.csv` and `last year.csv`
-(with a space in its name)
-and you type:
+Agar sizda `current.csv` va `last year.csv` nomli ikkita fayl bölsa
+(ikkinçisining nomida böş joy bor)
+va siz quyidagini kiritsangiz:
 
 ```{shell}
 rm current.csv last year.csv
 ```
 
-what will happen:
+nima böladi:
 
 `@hint`
-What would you think was going to happen if someone showed you the command and you didn't know what files existed?
+Agar kimdir sizga bu buyruqni körsatsa va siz qanday fayllar borligini bilmasangiz, nima bölişini kutgan bölardingiz?
 
 `@possible_answers`
-- The shell will print an error message because `last` and `year.csv` do not exist.
-- The shell will delete `current.csv`.
-- [Both of the above.]
-- Nothing.
+- Shell xatolik xabarini çiqaradi, çunki `last` va `year.csv` fayllari mavjud emas.
+- Shell `current.csv` faylini öçiradi.
+- [Yuqoridagi ikkala holat ham yuz beradi.]
+- Heç narsa.
 
 `@feedback`
-- Yes, but that's not all.
-- Yes, but that's not all.
-- Correct. You can use single quotes, `'`, or double quotes, `"`, around the file names.
-- Unfortunately not.
+- Ha, lekin bu hammasi emas.
+- Ha, lekin bu hammasi emas.
+- Töğri. Fayl nomlarini bir tirnoq, `'`, yoki qöş tirnoq, `"`, içiga olişingiz mumkin.
+- Afsuski, notöğri.
 
 ---
 
-## How can I do many things in a single loop?
+## Bitta siklda bir neçta amalni qanday bajaraman?
 
 ```yaml
 type: MultipleChoiceExercise
@@ -677,10 +675,10 @@ key: f6d0530991
 xp: 50
 ```
 
-The loops you have seen so far all have a single command or pipeline in their body,
-but a loop can contain any number of commands.
-To tell the shell where one ends and the next begins,
-you must separate them with semi-colons:
+Hozirgaça körgan sikllaringizning tanasida faqat bitta buyruq yoki buyruqlar zanjiri bor edi,
+ammo sikl istalgança buyruqni öz içiga olişi mumkin.
+Shell bir buyruq qayerda tugab, keyingisi qayerda boşlanişini bilişi uçun
+ularni nuqtali vergul bilan ajratişingiz kerak:
 
 ```{shell}
 for f in seasonal/*.csv; do echo $f; head -n 2 $f | tail -n 1; done
@@ -699,23 +697,23 @@ seasonal/winter.csv
 
 <hr>
 
-Suppose you forget the semi-colon between the `echo` and `head` commands in the previous loop,
-so that you ask the shell to run:
+Faraz qiling, oldingi siklda `echo` va `head` buyruqlari orasidagi nuqtali vergulni unutdingiz
+va shellʼga quyidagini bajarişni buyurdingiz:
 
 ```{shell}
 for f in seasonal/*.csv; do echo $f head -n 2 $f | tail -n 1; done
 ```
 
-What will the shell do?
+Shell nima qiladi?
 
 `@possible_answers`
-- Print an error message.
-- Print one line for each of the four files.
-- Print one line for `autumn.csv` (the first file).
-- Print the last line of each file.
+- Xatolik xabarini çiqaradi.
+- Törtta faylning har biri uçun bittadan qator çiqaradi.
+- `autumn.csv` (birinçi fayl) uçun bitta qator çiqaradi.
+- Har bir faylning oxirgi qatorini çiqaradi.
 
 `@hint`
-You can pipe the output of `echo` to `tail`.
+`echo` natijasini `tail` ga uzatishingiz mumkin.
 
 `@pre_exercise_code`
 ```{python}
@@ -724,9 +722,9 @@ You can pipe the output of `echo` to `tail`.
 
 `@sct`
 ```{python}
-err1 = "No: the loop will run, it just won't do something sensible."
-correct2 = "Yes: `echo` produces one line that includes the filename twice, which `tail` then copies."
-err3 = "No: the loop runs one for each of the four filenames."
-err4 = "No: the input of `tail` is the output of `echo` for each filename."
+err1 = "Yo‘q: sikl bajariladi, shunchaki mantiqli biror ish qilmaydi."
+correct2 = "Ha: `echo` fayl nomini ikki marta o‘z ichiga olgan bitta qator chiqaradi, `tail` esa uni nusxalaydi."
+err3 = "Yo‘q: sikl to‘rtta fayl nomining har biri uchun bir martadan bajariladi."
+err4 = "Yo‘q: `tail` uchun kirish ma’lumoti har bir fayl nomi uchun `echo` chiqargan natijadir."
 Ex().has_chosen(2, [err1, correct2, err3, err4])
 ```
